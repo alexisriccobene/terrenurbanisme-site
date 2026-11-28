@@ -1,52 +1,27 @@
-[3s] parcelles 18389 bâtiments cadastre 18529
+[4s] parcelles 18389 bâtiments cadastre 18529
 /home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:37: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   def proj(g): return transform(L93, g)
-[20s] zones 659 documents {'DU_2A288': 6636, 'DU_2A041': 3866, 'DU_2A247': 16920, 'DU_2A142': 3355, 'DU_2A139': 2701, 'DU_2A362': 11939}
-[22s] document retenu DU_2A247 zones 340 ['1AUB', '1AUBa', '1AUC', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', '2AUC', '2AUEa', '2AUEc', '2AUEm', '2AUV', '2AUVb', 'A', 'AL', 'AR', 'N', 'NL', 'NR', 'Nc', 'Ncamp', 'Nce', 'Neq', 'Ner', 'Nh', 'NhL', 'Np', 'Npl', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UCamp', 'UD', 'UDa', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
-[58s] prescriptions 804
-[121s] bâtiments BD TOPO 26446
-[127s] parcelles de personnes morales 3672
-[128s] zones sans règles ['1AUB', '1AUBa', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', 'UA', 'UAb', 'UAc', 'UB', 'UBa', 'UCL', 'UCamp', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
-[129s] analyse demandée 1AUB AK 367 401
-[150s] analyse demandée 1AUBa C 2587 401
-[171s] analyse demandée 1AUD D 1050 401
-[192s] analyse demandée 1AUEc C 1752 401
-[212s] analyse demandée 1AUEm BY 136 401
-[233s] analyse demandée 1AUV AT 400 401
-[254s] analyse demandée 1AUVa AT 149 401
-[275s] analyse demandée UA AD 178 401
-[295s] analyse demandée UAb AE 604 401
-[316s] analyse demandée UAc AE 328 401
-[337s] analyse demandée UB AK 221 401
-[358s] analyse demandée UBa AE 439 401
-[378s] analyse demandée UCL AK 575 401
-[399s] analyse demandée UCamp D 1505 401
-[420s] analyse demandée UEa C 2789 401
-[440s] analyse demandée UEc C 2125 401
-[461s] analyse demandée UEm G 1297 401
-[481s] analyse demandée UEv AT 1007 401
-[502s] analyse demandée UH F 2068 401
-[524s] analyse demandée UV AO 333 401
-[545s] analyse demandée UVa AP 382 401
-[565s] analyse demandée UVb C 349 401
-[586s] analyse demandée Ueq D 1912 401
-[667s] règles reçues 0 / 23
-[728s] règles reçues 0 / 23
-[788s] règles reçues 0 / 23
-[849s] règles reçues 0 / 23
-[910s] règles reçues 0 / 23
-[970s] règles reçues 0 / 23
-[1031s] règles reçues 0 / 23
-[1092s] règles reçues 0 / 23
-[1152s] règles reçues 0 / 23
-[1212s] règles reçues 0 / 23
-[1273s] règles reçues 0 / 23
-[1334s] règles reçues 0 / 23
-[1394s] règles reçues 0 / 23
-[1455s] règles reçues 0 / 23
-[1516s] règles reçues 0 / 23
-[1576s] règles reçues 0 / 23
-[1637s] règles reçues 0 / 23
-[1698s] règles reçues 0 / 23
-[1759s] règles reçues 0 / 23
-[1819s] règles reçues 0 / 23
+[28s] zones 659 documents {'DU_2A288': 6636, 'DU_2A041': 3866, 'DU_2A247': 16920, 'DU_2A142': 3355, 'DU_2A139': 2701, 'DU_2A362': 11939}
+[30s] document retenu DU_2A247 zones 340 ['1AUB', '1AUBa', '1AUC', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', '2AUC', '2AUEa', '2AUEc', '2AUEm', '2AUV', '2AUVb', 'A', 'AL', 'AR', 'N', 'NL', 'NR', 'Nc', 'Ncamp', 'Nce', 'Neq', 'Ner', 'Nh', 'NhL', 'Np', 'Npl', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UCamp', 'UD', 'UDa', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
+[77s] prescriptions 804
+[158s] bâtiments BD TOPO 26446
+[166s] parcelles de personnes morales 3672
+[168s] zones sans règles ['1AUB', '1AUBa', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', 'UA', 'UAb', 'UAc', 'UB', 'UBa', 'UCL', 'UCamp', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
+[171s] analyse demandée 1AUBa C 2589 401
+[191s] analyse demandée 1AUV BI 154 401
+[212s] analyse demandée UA AD 188 401
+[233s] analyse demandée UAb AE 604 401
+[253s] analyse demandée UAc AE 286 401
+[274s] analyse demandée UB AE 527 401
+[294s] analyse demandée UBa AE 427 401
+[316s] analyse demandée UCL AK 488 401
+[336s] analyse demandée UEa C 597 401
+[357s] analyse demandée UEm BY 48 401
+[378s] analyse demandée UEv AT 814 401
+[399s] analyse demandée UH I 1453 401
+[419s] analyse demandée UV AO 333 401
+[440s] analyse demandée UVa AW 95 401
+[460s] analyse demandée UVb AT 1028 401
+[481s] analyse demandée Ueq D 247 401
+[562s] règles reçues 0 / 16
+[623s] règles reçues 0 / 16
