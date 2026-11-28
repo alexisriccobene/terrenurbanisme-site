@@ -245,30 +245,62 @@ for f, g in zip(par, g4):
         if isinstance(r_['emprise'], float): rec['emprise_max_m2'] = round(rec['libre_m2'] * r_['emprise'] / 100)
     res.append(rec)
 log('stats', stats, 'retenus', len(res), 'libres', sum(1 for r in res if r['type'] == 'libre'), 'divisibles', sum(1 for r in res if r['type'] == 'divisible'))
-# Vignettes : vue aérienne IGN avec le contour de la parcelle
+# Occupation du sol (OpenStreetMap) : parkings, chantiers, dépôts, cimetières, campings, terrains de sport
+occ = []
+try:
+    q = f"""[out:json][timeout:180];(way["amenity"="parking"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["landuse"~"construction|industrial|cemetery|garages|depot|railway|military|quarry|landfill"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["leisure"~"pitch|stadium|sports_centre|golf_course|park"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["tourism"~"camp_site|caravan_site"]({BB[0]},{BB[1]},{BB[2]},{BB[3]}););out geom;"""
+    oj = requests.post('https://overpass-api.de/api/interpreter', data={'data': q}, headers=H, timeout=240).json()
+    from shapely.geometry import Polygon
+    for e in oj.get('elements', []):
+        pts = [(p['lon'], p['lat']) for p in e.get('geometry') or []]
+        if len(pts) >= 4 and pts[0] == pts[-1]:
+            try: occ.append(proj(Polygon(pts).buffer(0)))
+            except Exception: pass
+except Exception as e: log('OSM', str(e)[:120])
+log('occupations OSM', len(occ))
+if occ:
+    otree = STRtree(occ); keep = []
+    for r in res:
+        G = proj(GEO[r['id']])
+        a = sum(occ[k].intersection(G).area for k in otree.query(G)) / max(G.area, 1)
+        if a > 0.3: stats['occupe'] = stats.get('occupe', 0) + 1; continue
+        keep.append(r)
+    res = keep
+
+# Vignettes : vue aérienne IGN avec le contour de la parcelle ; part de sol revêtu ou occupé
+import numpy as np
 from PIL import Image, ImageDraw
-os.makedirs('/tmp/out/img', exist_ok=True)
-res.sort(key=lambda r: (r['type'] != 'libre', -r['libre_m2']))
+IMG = '/tmp/img'; os.makedirs(IMG, exist_ok=True)
 def vignette(r):
     g = GEO[r['id']]; x0, y0, x1, y1 = g.bounds
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; k = math.cos(math.radians(cy))
     half = max((x1 - x0) * k, (y1 - y0)) / 2 * 1.35 + 0.00025
     bb = (cx - half / k, cy - half, cx + half / k, cy + half)
     u = f"https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HR.ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={bb[1]},{bb[0]},{bb[3]},{bb[2]}&WIDTH=480&HEIGHT=480&FORMAT=image/jpeg"
-    try:
-        im = Image.open(io.BytesIO(get(u, timeout=60, tries=2).content)).convert('RGB')
+    try: im = Image.open(io.BytesIO(get(u, timeout=60, tries=2).content)).convert('RGB')
     except Exception: return False
+    polys = list(getattr(g, 'geoms', None) or [g])
+    P = [[((x - bb[0]) / (bb[2] - bb[0]) * 480, (bb[3] - y) / (bb[3] - bb[1]) * 480) for x, y in p.exterior.coords] for p in polys]
+    mk = Image.new('L', (480, 480), 0); dm = ImageDraw.Draw(mk)
+    for pts in P: dm.polygon(pts, fill=255)
+    m = np.array(mk) > 0
+    if m.sum() > 200:
+        a = np.array(im).astype(int); mx = a.max(2); mn = a.min(2); sat = (mx - mn) / (mx + 1)
+        r['gris'] = round(float(((sat < 0.18) & (mx > 110) & m).sum() / m.sum()), 2)
     d = ImageDraw.Draw(im)
-    for poly in (getattr(g, 'geoms', None) or [g]):
-        pts = [((x - bb[0]) / (bb[2] - bb[0]) * 480, (bb[3] - y) / (bb[3] - bb[1]) * 480) for x, y in poly.exterior.coords]
-        d.line(pts + [pts[0]], fill=(255, 214, 0), width=4)
-    im.save(f"/tmp/out/img/{r['id']}.jpg", quality=82); return True
+    for pts in P: d.line(pts + [pts[0]], fill=(255, 214, 0), width=4)
+    im.save(f"{IMG}/{r['id']}.jpg", quality=84); return True
 from concurrent.futures import ThreadPoolExecutor
-NV = int(D.get('vignettes', 400))
-with ThreadPoolExecutor(8) as ex: okv = list(ex.map(vignette, res[:NV]))
-log('vignettes', sum(okv))
+with ThreadPoolExecutor(8) as ex: okv = list(ex.map(vignette, res))
+log('vignettes', sum(okv), '/', len(res))
 zr = {lib: regle_de(lib) for lib in sorted(set(r['zone'] for r in res))}
 os.makedirs('/tmp/out', exist_ok=True)
 json.dump({'insee': INSEE, 'document': best, 'date_plu': next((z['date'] for z in zones if z['date']), None), 'stats': stats, 'zones': {l: {'long': next((z['long'] for z in zones if z['lib'] == l), ''), 'regle': zr[l]} for l in zr}, 'terrains': res},
           open(f'/tmp/out/terrains-{INSEE}.json', 'w'), ensure_ascii=False)
+import subprocess
+env = dict(os.environ, TU_SHEETS='1', TU_FONTS='.github/foncier/fonts/', TU_LOGO='favicon-512.png')
+nom = D.get('commune') or INSEE
+fn = '/tmp/out/Terrains-constructibles-' + re.sub(r'[^A-Za-z0-9]+', '-', nom).strip('-') + '.pdf'
+p = subprocess.run(['python3', '.github/foncier/terrains_pdf.py', f'/tmp/out/terrains-{INSEE}.json', IMG, fn, nom, str(D.get('fiches', 150))], env=env, capture_output=True, text=True)
+log('pdf', p.stdout[-400:], p.stderr[-1500:])
 log('fini')
