@@ -1,22 +1,21 @@
-[4s] parcelles 18389 bâtiments cadastre 18529
+[3s] parcelles 18389 bâtiments cadastre 18529
 /home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:37: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   def proj(g): return transform(L93, g)
-[32s] zones 659 documents {'DU_2A288': 6636, 'DU_2A041': 3866, 'DU_2A247': 16920, 'DU_2A142': 3355, 'DU_2A139': 2701, 'DU_2A362': 11939}
-[33s] document retenu DU_2A247 zones 340 ['1AUB', '1AUBa', '1AUC', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', '2AUC', '2AUEa', '2AUEc', '2AUEm', '2AUV', '2AUVb', 'A', 'AL', 'AR', 'N', 'NL', 'NR', 'Nc', 'Ncamp', 'Nce', 'Neq', 'Ner', 'Nh', 'NhL', 'Np', 'Npl', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UCamp', 'UD', 'UDa', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
-[78s] prescriptions 804
-[152s] bâtiments BD TOPO 26446
-[171s] parcelles de personnes morales 3672
-[173s] zones sans règles ['1AUB', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUVa', 'UCamp', 'UE', 'UEc']
-[173s] zones avec règles analysées ['1AUBa', '1AUC', '1AUV', 'A', 'N', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UD', 'UDa', 'UEa', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
+[22s] zones 659 documents {'DU_2A288': 6636, 'DU_2A041': 3866, 'DU_2A247': 16920, 'DU_2A142': 3355, 'DU_2A139': 2701, 'DU_2A362': 11939}
+[24s] document retenu DU_2A247 zones 340 ['1AUB', '1AUBa', '1AUC', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', '2AUC', '2AUEa', '2AUEc', '2AUEm', '2AUV', '2AUVb', 'A', 'AL', 'AR', 'N', 'NL', 'NR', 'Nc', 'Ncamp', 'Nce', 'Neq', 'Ner', 'Nh', 'NhL', 'Np', 'Npl', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UCamp', 'UD', 'UDa', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
+[61s] prescriptions 804
+[116s] bâtiments BD TOPO 26446
+[121s] parcelles de personnes morales 3672
+[123s] zones sans règles ['1AUB', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUVa', 'UCamp', 'UE', 'UEc']
+[123s] zones avec règles analysées ['1AUBa', '1AUC', '1AUV', 'A', 'N', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UD', 'UDa', 'UEa', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
 /home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:228: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   c = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, G.representative_point())
 /home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:243: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   FREE[idu] = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, big)
-[384s] stats {'u_au': 4477, 'trop_petit': 0, 'forme': 103, 'public': 82, 'ebc_er': 48, 'au_fermee': 38, 'bati_sans_reste': 2090, 'risque_fort': 82, 'collectif': 801} retenus 1233 libres 747 divisibles 486
-[385s] OSM Expecting value: line 1 column 1 (char 0)
-[385s] occupations OSM 0
-[558s] vignettes 1233 / 1233
-[562s] pdf pdf /tmp/out/Terrains-constructibles-Porto-Vecchio.pdf 56 pages fiches 150
-xlsx /tmp/out/Terrains-constructibles-Porto-Vecchio.xlsx 1148
+[332s] stats {'u_au': 4477, 'trop_petit': 0, 'forme': 103, 'public': 82, 'ebc_er': 48, 'au_fermee': 38, 'bati_sans_reste': 2252, 'risque_fort': 82, 'collectif': 481} retenus 1391 libres 747 divisibles 644
+[374s] occupations OSM 334
+[521s] vignettes 1355 / 1355
+[524s] pdf pdf /tmp/out/Terrains-constructibles-Porto-Vecchio.pdf 56 pages fiches 150
+xlsx /tmp/out/Terrains-constructibles-Porto-Vecchio.xlsx 1266
  
-[562s] fini
+[524s] fini
