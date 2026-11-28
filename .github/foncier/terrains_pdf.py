@@ -192,7 +192,7 @@ def fiche(t, y, idx):
     yy -= 15; c.setFont('R', 9); c.setFillColor(MUTE); c.drawString(x, yy, f"Zone {t['zone']} · parcelle de {nb(t['surface'])} m²")
     yy -= 18
     rows = []
-    if t['type'] == 'libre': rows.append(('Surface libre', f"{nb(t['libre_m2'])} m², sans construction"))
+    if t['type'] == 'libre': rows.append(('Surface libre', f"{nb(t['libre_m2'])} m², sans construction" if (t.get('bati') or 0) < 20 else f"{nb(t['libre_m2'])} m², seulement un petit abri de {nb(t['bati'])} m²"))
     else: rows.append(('Partie libre', f"{nb(t['libre_m2'])} m² détachables (maison existante de {nb(t['bati'])} m² au sol)"))
     e = emprise(t); n = niveaux(t)
     if e:
@@ -238,7 +238,7 @@ st = D['stats']
 for k, v in [('Zonage', f"Plan local d'urbanisme publié sur le Géoportail de l'urbanisme ({D['document']}), avec ses prescriptions (risques, hauteurs, servitudes)."),
              ('Parcelles', "Plan cadastral (DGFiP, Etalab). Une parcelle est retenue quand au moins 60 % de sa surface est en zone U ou 1AU."),
              ('Constructions', "Bâtiments du cadastre et de la BD TOPO de l'IGN, qui ajoute les constructions récentes vues sur les photos aériennes."),
-             ('Terrain libre', "Moins de 20 m² construits, au moins 300 m², et assez large pour bâtir (10 m au minimum)."),
+             ('Terrain libre', "Moins de 60 m² construits (au plus un abri ou une annexe), au moins 300 m², et assez large pour bâtir (10 m au minimum)."),
              ('Terrain divisible', "Parcelle d'au moins 1 200 m² dont la partie libre, située d'un seul côté de la maison et à plus de 5 m de celle-ci, fait au moins 600 m² et 16 m de large."),
              ('Propriétaires', "Fichier des parcelles des personnes morales (DGFiP, 2026). Les terrains de l'État, des intercommunalités, des copropriétés et des associations syndicales sont écartés."),
              ('Écartés', f"{nb(st.get('ebc_er', 0))} terrains en espace boisé classé ou emplacement réservé, {nb(st.get('risque_fort', 0))} en zone de risque fort, {nb(st.get('au_fermee', 0))} en zone 2AU fermée, {nb(st.get('public', 0))} publics ou collectifs, {nb(st.get('forme', 0))} trop étroits, {nb(st.get('occupe', 0))} occupés (parking, chantier, dépôt, équipement), {nb(st.get('collectif', 0) + st.get('piscine', 0))} parcelles bâties sans vrai jardin détachable (résidence, piscine).")]:

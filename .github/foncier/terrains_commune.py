@@ -227,7 +227,7 @@ for f, g in zip(par, g4):
     GEO[idu] = g
     c = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, G.representative_point())
     rec['lat'], rec['lon'] = round(c.y, 6), round(c.x, 6)
-    if bati < 20:
+    if bati < 60:
         # terrain libre : forme utilisable (au moins ~10 m de large)
         if pp(G) < 0.2 or G.buffer(-5).is_empty: stats['forme'] += 1; continue
         rec['type'] = 'libre'; rec['libre_m2'] = round(G.area)
