@@ -1,0 +1,215 @@
+# Terrains constructibles d'une commune : parcelles libres en zone U/AU + grandes parcelles bâties divisibles
+# Sortie : /tmp/out/terrains-<insee>.json (puis PDF par terrains_pdf.py)
+import requests, json, os, re, io, csv, gzip, zipfile, time, math, sys
+from shapely.geometry import shape, mapping
+from shapely.ops import transform, unary_union
+from shapely.strtree import STRtree
+from pyproj import Transformer
+
+D = json.load(open('.github/foncier/demande.json'))
+INSEE = D['insee'].upper(); DEP = INSEE[:2] if not INSEE.startswith('97') else INSEE[:3]
+H = {'User-Agent': 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)'}
+WFS = 'https://data.geopf.fr/wfs/ows?service=WFS&version=2.0.0&request=GetFeature&outputFormat=application/json'
+SR, REF = os.environ.get('SR', ''), os.environ.get('REF', '')
+t0 = time.time()
+def log(*a): print(f'[{int(time.time()-t0)}s]', *a, flush=True)
+def get(u, timeout=240, tries=5, stream=False):
+    for i in range(tries):
+        try:
+            r = requests.get(u, headers=H, timeout=timeout, stream=stream); r.raise_for_status(); return r
+        except Exception as e:
+            log('  nouvel essai', i, str(e)[:120]); time.sleep(8 * (i + 1))
+    raise RuntimeError('échec ' + u[:160])
+def wfs_all(typ, bb, count=1000, extra=''):
+    out, st = [], 0
+    while True:
+        u = f"{WFS}&typeNames={typ}&count={count}&startIndex={st}{extra}&bbox={bb[0]},{bb[1]},{bb[2]},{bb[3]},urn:ogc:def:crs:EPSG::4326"
+        try: fs = get(u, tries=3).json().get('features', [])
+        except Exception as e:
+            log('WFS', typ, str(e)[:100]); my, mx = (bb[0]+bb[2])/2, (bb[1]+bb[3])/2
+            if (bb[2]-bb[0]) < 0.005: return out
+            for q in ((bb[0],bb[1],my,mx),(bb[0],mx,my,bb[3]),(my,bb[1],bb[2],mx),(my,mx,bb[2],bb[3])): out += wfs_all(typ, q, count, extra)
+            return out
+        out += fs
+        if len(fs) < count: return out
+        st += count
+L93 = Transformer.from_crs(4326, 2154, always_xy=True).transform
+def proj(g): return transform(L93, g)
+def gz_json(u):
+    return json.loads(gzip.decompress(get(u).content))
+
+# 1. Cadastre de la commune
+base = f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{DEP}/{INSEE}/cadastre-{INSEE}-'
+par = gz_json(base + 'parcelles.json.gz')['features']
+bat_cad = gz_json(base + 'batiments.json.gz')['features']
+log('parcelles', len(par), 'bâtiments cadastre', len(bat_cad))
+g4 = [shape(f['geometry']) for f in par]
+minx = min(g.bounds[0] for g in g4); miny = min(g.bounds[1] for g in g4); maxx = max(g.bounds[2] for g in g4); maxy = max(g.bounds[3] for g in g4)
+BB = (miny, minx, maxy, maxx)
+# découpage en tuiles ~ 2 km pour les WFS
+def tiles(bb, step=0.02):
+    ny = max(1, math.ceil((bb[2]-bb[0])/step)); nx = max(1, math.ceil((bb[3]-bb[1])/step))
+    dy, dx = (bb[2]-bb[0])/ny, (bb[3]-bb[1])/nx
+    return [(bb[0]+i*dy, bb[1]+j*dx, bb[0]+(i+1)*dy, bb[1]+(j+1)*dx) for i in range(ny) for j in range(nx)]
+
+# 2. Zonage du PLU (Géoportail de l'urbanisme)
+zones, seen = [], set()
+for bb in tiles(BB, 0.05):
+    for f in wfs_all('wfs_du:zone_urba', bb, 1000):
+        p = f['properties']; gid = p.get('gid') or f.get('id')
+        if gid in seen: continue
+        seen.add(gid)
+        part = str(p.get('partition') or '')
+        try: g = proj(shape(f['geometry']).buffer(0))
+        except Exception: continue
+        zones.append({'g': g, 'lib': (p.get('libelle') or '').strip(), 'tz': (p.get('typezone') or '').upper(), 'long': (p.get('libelong') or '').strip(), 'part': part, 'date': p.get('datappro')})
+parts = {}
+for z in zones: parts[z['part']] = parts.get(z['part'], 0) + z['g'].area
+log('zones', len(zones), 'documents', {k: int(v/1e4) for k, v in parts.items()})
+# On garde le document qui couvre le plus la commune
+commune_geom = proj(unary_union(g4).buffer(0))
+def cov(part): return unary_union([z['g'] for z in zones if z['part'] == part]).intersection(commune_geom).area
+best = max(parts, key=cov) if parts else None
+zones = [z for z in zones if z['part'] == best]
+log('document retenu', best, 'zones', len(zones), sorted(set(z['lib'] for z in zones)))
+ztree = STRtree([z['g'] for z in zones]) if zones else None
+
+# 3. Prescriptions surfaciques (EBC, emplacements réservés...)
+presc = []
+for bb in tiles(BB, 0.05):
+    for f in wfs_all('wfs_du:prescription_surf', bb, 1000):
+        p = f['properties']
+        if str(p.get('partition') or '') != best: continue
+        try: presc.append({'g': proj(shape(f['geometry']).buffer(0)), 'typ': str(p.get('typepsc') or ''), 'lib': (p.get('libelle') or '')[:80]})
+        except Exception: pass
+log('prescriptions', len(presc))
+ptree = STRtree([x['g'] for x in presc]) if presc else None
+
+# 4. Bâtiments : cadastre + BD TOPO (constructions récentes)
+bats = []
+for f in bat_cad:
+    try: bats.append(proj(shape(f['geometry']).buffer(0)))
+    except Exception: pass
+nb_bdt = 0
+for bb in tiles(BB, 0.02):
+    for f in wfs_all('BDTOPO_V3:batiment', bb, 5000, '&propertyName=geometrie,etat_de_l_objet'):
+        if (f['properties'].get('etat_de_l_objet') or 'En service') not in ('En service', 'En construction', ''): continue
+        try: bats.append(proj(shape(f['geometry']).buffer(0))); nb_bdt += 1
+        except Exception: pass
+log('bâtiments BD TOPO', nb_bdt)
+btree = STRtree(bats)
+
+# 5. Propriétaires personnes morales (DGFiP)
+dn = int(DEP[:2]) if DEP[:2].isdigit() else 20
+att = 'fichiers_des_parcelles_dpts_1_a_30_situation_2026zip' if dn <= 30 else 'fichier_des_parcelles_31_a_60_situation_2026zip' if dn <= 60 else 'fichiers_des_parcelles_dpts_61_a_976_situation_2026zip'
+pm = {}
+try:
+    zp = '/tmp/pm.zip'
+    with get('https://data.economie.gouv.fr/api/v2/catalog/datasets/fichiers-des-locaux-et-des-parcelles-des-personnes-morales/attachments/' + att, timeout=1800, stream=True) as r:
+        with open(zp, 'wb') as f:
+            for c in r.iter_content(1 << 20): f.write(c)
+    z = zipfile.ZipFile(zp); pref = DEP if len(DEP) == 2 else DEP[:2]
+    for i in z.infolist():
+        if not re.search(r'PM_\d+_NB_' + pref + r'\d?\.csv$', i.filename, re.I): continue
+        with z.open(i) as f:
+            rd = csv.reader(io.TextIOWrapper(f, encoding='latin-1'), delimiter=';'); next(rd)
+            for r in rd:
+                try:
+                    idu = r[0] + r[2].zfill(3) + ((r[4] or '').strip() or '000').zfill(3) + r[5].strip().rjust(2, '0') + r[6].strip().zfill(4)
+                    if not idu.startswith(INSEE): continue
+                    siren = r[19].strip()
+                    pm[idu] = {'siren': siren if re.fullmatch(r'\d{9}', siren) else None, 'grp': r[20].strip(), 'den': r[23].strip()}
+                except Exception: pass
+except Exception as e: log('personnes morales', str(e)[:150])
+log('parcelles de personnes morales', len(pm))
+PUBLIC = re.compile(r"\bETAT\b|MINISTERE|ARMEE|DEFENSE|MILITAIRE|GENDARMERIE|CONSERVATOIRE|SNCF|RESEAU FERRE|OFFICE NATIONAL DES FORETS|\bONF\b|AEROPORT|PORT |CENTRE HOSPITALIER|UNIVERSITE|RECTORAT|\bLYCEE\b|\bCOLLEGE\b|OFFICE PUBLIC|HABITAT|DEPARTEMENT|COLLECTIVITE DE CORSE|REGION", re.I)
+
+# 6. Règles de zone déjà analysées (rapports TerrenUrbanisme)
+regles = {}
+if SR:
+    try:
+        r = requests.get(f'https://{REF}.supabase.co/rest/v1/analyses_reglement?select=doc_key,zone,analysis&doc_key=like.*{best}*', headers={'apikey': SR, 'Authorization': 'Bearer ' + SR}, timeout=60)
+        for x in r.json():
+            a = x.get('analysis') or {}
+            if a.get('zone_trouvee') is False: continue
+            regles[x['zone'].split('|')[0]] = a
+    except Exception as e: log('règles', str(e)[:100])
+log('zones avec règles analysées', sorted(regles))
+def num(txt, pat):
+    m = re.search(pat, txt or '', re.I)
+    return float(m.group(1).replace(',', '.')) if m else None
+def regle_de(lib):
+    a = regles.get(lib)
+    if not a: return None
+    R = {x.get('critere'): x.get('regle') or '' for x in a.get('regles') or []}
+    e = R.get('Emprise au sol') or ''; h = R.get('Hauteur maximale') or ''; s = R.get('Surface minimale ou caractéristiques du terrain') or ''
+    emp = num(e, r'(\d+(?:[.,]\d+)?)\s*%')
+    if emp is None and re.search(r"non r[ée]glement|sans objet|pas d.emprise|n.est pas r[ée]glement", e, re.I): emp = 'libre'
+    hm = num(h, r'(\d+(?:[.,]\d+)?)\s*(?:m\b|m[eè]tres)')
+    return {'emprise': emp, 'hauteur': hm, 'emprise_txt': e[:400], 'hauteur_txt': h[:300], 'surf_min_txt': s[:200]}
+
+# 7. Analyse parcelle par parcelle
+def pp(g):
+    return 4 * math.pi * g.area / (g.length ** 2) if g.length else 0
+res, stats = [], {'u_au': 0, 'trop_petit': 0, 'forme': 0, 'public': 0, 'ebc_er': 0, 'au_fermee': 0, 'bati_sans_reste': 0}
+for f, g in zip(par, g4):
+    pr = f['properties']; cont = int(pr.get('contenance') or 0)
+    if cont < 300: continue
+    try: G = proj(g.buffer(0))
+    except Exception: continue
+    if G.area < 250: continue
+    # zone majoritaire
+    zs = []
+    if ztree is not None:
+        for k in ztree.query(G):
+            a = zones[k]['g'].intersection(G).area
+            if a > 0: zs.append((a, zones[k]))
+    if not zs: continue
+    zs.sort(key=lambda x: -x[0]); za, zn = zs[0]
+    if not (zn['tz'].startswith('U') or zn['tz'].startswith('AU')) or za / G.area < 0.6: continue
+    stats['u_au'] += 1
+    lib = zn['lib']; idu = pr['id']
+    if zn['tz'].startswith('AU') and re.match(r'^\s*2\s*AU|^AUs|^AU\s*$', lib, re.I): stats['au_fermee'] += 1; continue
+    info = pm.get(idu)
+    if info and (PUBLIC.search(info['den']) or re.match(r'^\s*(1|5|9)\b', info['grp'] or '')) and not re.search(r'COMMUNE', info['den'], re.I): stats['public'] += 1; continue
+    # prescriptions
+    pres = []
+    if ptree is not None:
+        for k in ptree.query(G):
+            a = presc[k]['g'].intersection(G).area / G.area
+            if a > 0.02: pres.append((presc[k]['typ'], presc[k]['lib'], round(a, 2)))
+    bloq = sum(a for t, l, a in pres if t.startswith('01') or t.startswith('05'))
+    if bloq > 0.5: stats['ebc_er'] += 1; continue
+    # bâti
+    bl = [bats[k] for k in btree.query(G)]
+    bl = [b for b in bl if b.intersection(G).area > 4]
+    bu = unary_union(bl).intersection(G) if bl else None
+    bati = round(bu.area) if bu is not None else 0
+    rec = {'id': idu, 'section': pr.get('section'), 'numero': pr.get('numero'), 'surface': cont, 'zone': lib, 'zone_long': zn['long'][:140], 'typezone': zn['tz'],
+           'bati': bati, 'proprio': info['den'] if info else None, 'siren': info['siren'] if info else None,
+           'prescriptions': pres or None}
+    c = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, G.representative_point())
+    rec['lat'], rec['lon'] = round(c.y, 6), round(c.x, 6)
+    if bati < 20:
+        # terrain libre : forme utilisable (au moins ~10 m de large)
+        if pp(G) < 0.2 or G.buffer(-5).is_empty: stats['forme'] += 1; continue
+        rec['type'] = 'libre'; rec['libre_m2'] = round(G.area)
+    else:
+        if cont < 900: stats['bati_sans_reste'] += 1; continue
+        # partie libre : hors bâti + 4 m de recul, ouverte à 6 m (bandes étroites retirées)
+        free = G.difference(unary_union(bl).buffer(4)).buffer(-6).buffer(6).intersection(G)
+        parts_ = [p for p in (getattr(free, 'geoms', None) or [free]) if not p.is_empty]
+        big = max(parts_, key=lambda p: p.area) if parts_ else None
+        if big is None or big.area < 450 or big.buffer(-7.5).is_empty: stats['bati_sans_reste'] += 1; continue
+        rec['type'] = 'divisible'; rec['libre_m2'] = round(big.area)
+    r_ = regle_de(lib)
+    if r_:
+        rec['regle'] = {k: r_[k] for k in ('emprise', 'hauteur')}
+        if isinstance(r_['emprise'], float): rec['emprise_max_m2'] = round(rec['libre_m2'] * r_['emprise'] / 100)
+    res.append(rec)
+log('stats', stats, 'retenus', len(res), 'libres', sum(1 for r in res if r['type'] == 'libre'), 'divisibles', sum(1 for r in res if r['type'] == 'divisible'))
+zr = {lib: regle_de(lib) for lib in sorted(set(r['zone'] for r in res))}
+os.makedirs('/tmp/out', exist_ok=True)
+json.dump({'insee': INSEE, 'document': best, 'date_plu': next((z['date'] for z in zones if z['date']), None), 'stats': stats, 'zones': {l: {'long': next((z['long'] for z in zones if z['lib'] == l), ''), 'regle': zr[l]} for l in zr}, 'terrains': res},
+          open(f'/tmp/out/terrains-{INSEE}.json', 'w'), ensure_ascii=False)
+log('fini')
