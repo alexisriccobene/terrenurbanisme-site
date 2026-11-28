@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"sans_abonnement_assistant.py","demande":"sans-abonnement"}
+{"fonction":"stripe-webhook","script":"zones_regles.py","demande":"zones-regles"}
