@@ -141,18 +141,18 @@ regles = charger_regles()
 manq = sorted(set(z['lib'] for z in zones if (z['tz'].startswith('U') or z['tz'].startswith('AU')) and z['lib'] not in regles and not re.match(r'^\s*2\s*AU', z['lib'], re.I)))
 log('zones sans règles', manq)
 if SR and manq and D.get('analyser', True):
-    ptree0 = STRtree([proj(g) for g in g4])
-    gP = [None] * len(g4)
+    gP = [proj(g) for g in g4]; ptree0 = STRtree(gP)
     asked = []
+    from shapely.prepared import prep
     for lib in manq:
-        zg = unary_union([z['g'] for z in zones if z['lib'] == lib])
+        zl = [z['g'] for z in zones if z['lib'] == lib]
         best_k, best_a = None, 0
-        for k in ptree0.query(zg.buffer(-15)):
-            if gP[k] is None: gP[k] = proj(g4[k])
-            G0 = gP[k]
-            if G0.area < 300: continue
-            a = G0.intersection(zg).area / G0.area
-            if a > 0.98 and G0.area > best_a: best_k, best_a = k, G0.area
+        for zg0 in sorted(zl, key=lambda g: -g.area)[:3]:
+            pz = prep(zg0.buffer(-2))
+            for k in ptree0.query(zg0):
+                G0 = gP[k]
+                if 400 < G0.area < 20000 and G0.area > best_a and pz.contains(G0): best_k, best_a = k, G0.area
+            if best_k is not None: break
         if best_k is None: continue
         pr = par[best_k]['properties']
         try:
