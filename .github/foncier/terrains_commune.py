@@ -233,7 +233,7 @@ for f, g in zip(par, g4):
         rec['type'] = 'libre'; rec['libre_m2'] = round(G.area)
     else:
         if cont < 1200: stats['bati_sans_reste'] += 1; continue
-        if bati > 500 or len(bl) > 4: stats['collectif'] = stats.get('collectif', 0) + 1; continue
+        if bati > 500 or len(getattr(unary_union(bl), 'geoms', [1])) > 4: stats['collectif'] = stats.get('collectif', 0) + 1; continue
         # partie libre : hors bâti + 4 m de recul, ouverte à 6 m (bandes étroites retirées)
         free = G.difference(unary_union(bl).buffer(4)).buffer(-6).buffer(6).intersection(G)
         parts_ = [p for p in (getattr(free, 'geoms', None) or [free]) if not p.is_empty]
@@ -251,7 +251,15 @@ log('stats', stats, 'retenus', len(res), 'libres', sum(1 for r in res if r['type
 occ = []
 try:
     q = f"""[out:json][timeout:180];(way["amenity"="parking"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["landuse"~"construction|industrial|cemetery|garages|depot|railway|military|quarry|landfill"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["leisure"~"pitch|stadium|sports_centre|golf_course|park"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["tourism"~"camp_site|caravan_site"]({BB[0]},{BB[1]},{BB[2]},{BB[3]}););out geom;"""
-    oj = requests.post('https://overpass-api.de/api/interpreter', data={'data': q}, headers=H, timeout=240).json()
+    oj = None
+    for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'] * 2:
+        try:
+            rr = requests.post(ep, data={'data': q}, headers=H, timeout=240)
+            if rr.ok and rr.text.lstrip().startswith('{'): oj = rr.json(); break
+            log('OSM', ep, rr.status_code)
+        except Exception as e2: log('OSM', ep, str(e2)[:80])
+        time.sleep(20)
+    oj = oj or {}
     from shapely.geometry import Polygon
     for e in oj.get('elements', []):
         pts = [(p['lon'], p['lat']) for p in e.get('geometry') or []]
