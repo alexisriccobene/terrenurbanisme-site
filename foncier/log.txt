@@ -1,27 +1,33 @@
-[4s] parcelles 18389 bâtiments cadastre 18529
+[3s] parcelles 18389 bâtiments cadastre 18529
 /home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:37: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
   def proj(g): return transform(L93, g)
-[28s] zones 659 documents {'DU_2A288': 6636, 'DU_2A041': 3866, 'DU_2A247': 16920, 'DU_2A142': 3355, 'DU_2A139': 2701, 'DU_2A362': 11939}
-[30s] document retenu DU_2A247 zones 340 ['1AUB', '1AUBa', '1AUC', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', '2AUC', '2AUEa', '2AUEc', '2AUEm', '2AUV', '2AUVb', 'A', 'AL', 'AR', 'N', 'NL', 'NR', 'Nc', 'Ncamp', 'Nce', 'Neq', 'Ner', 'Nh', 'NhL', 'Np', 'Npl', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UCamp', 'UD', 'UDa', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
-[77s] prescriptions 804
-[158s] bâtiments BD TOPO 26446
-[166s] parcelles de personnes morales 3672
-[168s] zones sans règles ['1AUB', '1AUBa', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', 'UA', 'UAb', 'UAc', 'UB', 'UBa', 'UCL', 'UCamp', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
-[171s] analyse demandée 1AUBa C 2589 401
-[191s] analyse demandée 1AUV BI 154 401
-[212s] analyse demandée UA AD 188 401
-[233s] analyse demandée UAb AE 604 401
-[253s] analyse demandée UAc AE 286 401
-[274s] analyse demandée UB AE 527 401
-[294s] analyse demandée UBa AE 427 401
-[316s] analyse demandée UCL AK 488 401
-[336s] analyse demandée UEa C 597 401
-[357s] analyse demandée UEm BY 48 401
-[378s] analyse demandée UEv AT 814 401
-[399s] analyse demandée UH I 1453 401
-[419s] analyse demandée UV AO 333 401
-[440s] analyse demandée UVa AW 95 401
-[460s] analyse demandée UVb AT 1028 401
-[481s] analyse demandée Ueq D 247 401
-[562s] règles reçues 0 / 16
-[623s] règles reçues 0 / 16
+[26s] zones 659 documents {'DU_2A288': 6636, 'DU_2A041': 3866, 'DU_2A247': 16920, 'DU_2A142': 3355, 'DU_2A139': 2701, 'DU_2A362': 11939}
+[28s] document retenu DU_2A247 zones 340 ['1AUB', '1AUBa', '1AUC', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', '2AUC', '2AUEa', '2AUEc', '2AUEm', '2AUV', '2AUVb', 'A', 'AL', 'AR', 'N', 'NL', 'NR', 'Nc', 'Ncamp', 'Nce', 'Neq', 'Ner', 'Nh', 'NhL', 'Np', 'Npl', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UCamp', 'UD', 'UDa', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
+[73s] prescriptions 804
+[138s] bâtiments BD TOPO 26446
+[144s] parcelles de personnes morales 3672
+[145s] zones sans règles ['1AUB', '1AUBa', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', 'UA', 'UAb', 'UAc', 'UB', 'UBa', 'UCL', 'UCamp', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
+[148s] analyse demandée 1AUBa C 2589 200
+[168s] analyse demandée 1AUV BI 154 200
+[189s] analyse demandée UA AD 188 200
+[210s] analyse demandée UAb AE 604 200
+[230s] analyse demandée UAc AE 286 200
+[251s] analyse demandée UB AE 527 200
+[272s] analyse demandée UBa AE 427 200
+[293s] analyse demandée UCL AK 488 200
+[313s] analyse demandée UEa C 597 200
+[334s] analyse demandée UEm BY 48 200
+[355s] analyse demandée UEv AT 814 200
+[376s] analyse demandée UH I 1453 200
+[397s] analyse demandée UV AO 333 200
+[417s] analyse demandée UVa AW 95 200
+[438s] analyse demandée UVb AT 1028 200
+[458s] analyse demandée Ueq D 247 200
+[539s] règles reçues 16 / 16
+[539s] zones avec règles analysées ['1AUBa', '1AUC', '1AUV', 'A', 'N', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UD', 'UDa', 'UEa', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
+/home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:228: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
+  c = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, G.representative_point())
+[795s] stats {'u_au': 4477, 'trop_petit': 0, 'forme': 103, 'public': 82, 'ebc_er': 48, 'au_fermee': 38, 'bati_sans_reste': 2566, 'risque_fort': 82} retenus 1558 libres 747 divisibles 811
+[852s]   nouvel essai 0 502 Server Error: Bad Gateway for url: https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=H
+[861s] vignettes 500
+[861s] fini
