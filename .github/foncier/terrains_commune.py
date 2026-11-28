@@ -257,9 +257,9 @@ occ = []
 try:
     q = f"""[out:json][timeout:180];(way["amenity"="parking"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["landuse"~"construction|industrial|cemetery|garages|depot|railway|military|quarry|landfill"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["leisure"~"pitch|stadium|sports_centre|golf_course|park"]({BB[0]},{BB[1]},{BB[2]},{BB[3]});way["tourism"~"camp_site|caravan_site"]({BB[0]},{BB[1]},{BB[2]},{BB[3]}););out geom;"""
     oj = None
-    for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'] * 2:
+    for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter']:
         try:
-            rr = requests.post(ep, data={'data': q}, headers=H, timeout=240)
+            rr = requests.post(ep, data={'data': q}, headers=H, timeout=90)
             if rr.ok and rr.text.lstrip().startswith('{'): oj = rr.json(); break
             log('OSM', ep, rr.status_code)
         except Exception as e2: log('OSM', ep, str(e2)[:80])
@@ -273,6 +273,19 @@ try:
             except Exception: pass
 except Exception as e: log('OSM', str(e)[:120])
 log('occupations OSM', len(occ))
+# Occupations IGN (BD TOPO) : parkings, cimetières, terrains de sport, campings et zones d'équipement
+for typ, flt in (('BDTOPO_V3:equipement_de_transport', lambda p: 'parking' in str(p.get('nature') or '').lower()),
+                 ('BDTOPO_V3:cimetiere', lambda p: True), ('BDTOPO_V3:terrain_de_sport', lambda p: True),
+                 ('BDTOPO_V3:zone_d_activite_ou_d_interet', lambda p: re.search(r'camping|d[ée]ch[eè]terie|station|enseignement|sant[ée]|sport|loisir|cimeti|parking|caserne|stade|gendarmerie|mairie', str(p.get('nature') or '') + ' ' + str(p.get('categorie') or ''), re.I))):
+    nb0 = len(occ)
+    for bb in tiles(BB, 0.05):
+        for f in wfs_all(typ, bb, 2000):
+            try:
+                if not flt(f['properties']): continue
+                g_ = shape(f['geometry'])
+                if g_.geom_type in ('Polygon', 'MultiPolygon'): occ.append(proj(g_.buffer(0)))
+            except Exception: pass
+    log('occupations', typ, len(occ) - nb0)
 if occ:
     otree = STRtree(occ); keep = []
     for r in res:
