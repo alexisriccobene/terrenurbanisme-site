@@ -184,7 +184,7 @@ def regle_de(lib):
 # 7. Analyse parcelle par parcelle
 def pp(g):
     return 4 * math.pi * g.area / (g.length ** 2) if g.length else 0
-GEO = {}
+GEO, FREE = {}, {}
 res, stats = [], {'u_au': 0, 'trop_petit': 0, 'forme': 0, 'public': 0, 'ebc_er': 0, 'au_fermee': 0, 'bati_sans_reste': 0}
 for f, g in zip(par, g4):
     pr = f['properties']; cont = int(pr.get('contenance') or 0)
@@ -233,12 +233,14 @@ for f, g in zip(par, g4):
         rec['type'] = 'libre'; rec['libre_m2'] = round(G.area)
     else:
         if cont < 1200: stats['bati_sans_reste'] += 1; continue
+        if bati > 500 or len(bl) > 4: stats['collectif'] = stats.get('collectif', 0) + 1; continue
         # partie libre : hors bâti + 4 m de recul, ouverte à 6 m (bandes étroites retirées)
         free = G.difference(unary_union(bl).buffer(4)).buffer(-6).buffer(6).intersection(G)
         parts_ = [p for p in (getattr(free, 'geoms', None) or [free]) if not p.is_empty]
         big = max(parts_, key=lambda p: p.area) if parts_ else None
         if big is None or big.area < 600 or big.area < 0.3 * G.area or big.buffer(-8).is_empty: stats['bati_sans_reste'] += 1; continue
         rec['type'] = 'divisible'; rec['libre_m2'] = round(big.area)
+        FREE[idu] = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, big)
     r_ = regle_de(lib)
     if r_:
         rec['regle'] = {k: r_[k] for k in ('emprise', 'hauteur')}
@@ -287,12 +289,25 @@ def vignette(r):
     if m.sum() > 200:
         a = np.array(im).astype(int); mx = a.max(2); mn = a.min(2); sat = (mx - mn) / (mx + 1)
         r['gris'] = round(float(((sat < 0.18) & (mx > 110) & m).sum() / m.sum()), 2)
+    fr = FREE.get(r['id'])
+    if fr is not None:
+        FP = [[((x - bb[0]) / (bb[2] - bb[0]) * 480, (bb[3] - y) / (bb[3] - bb[1]) * 480) for x, y in p.exterior.coords] for p in (getattr(fr, 'geoms', None) or [fr])]
+        fm = Image.new('L', (480, 480), 0); df = ImageDraw.Draw(fm)
+        for pts in FP: df.polygon(pts, fill=255)
+        fmask = np.array(fm) > 0
+        a = np.array(im).astype(int); R_, G_, B_ = a[..., 0], a[..., 1], a[..., 2]
+        cyan = (B_ > 140) & (G_ > 120) & (R_ < 130) & (B_ > R_ + 40) & fmask
+        if cyan.sum() > 40: r['piscine'] = True
+        ov = Image.new('RGBA', (480, 480), (0, 0, 0, 0)); do = ImageDraw.Draw(ov)
+        for pts in FP: do.polygon(pts, fill=(232, 120, 60, 85), outline=(232, 120, 60, 255))
+        im = Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
     d = ImageDraw.Draw(im)
     for pts in P: d.line(pts + [pts[0]], fill=(255, 214, 0), width=4)
     im.save(f"{IMG}/{r['id']}.jpg", quality=84); return True
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(8) as ex: okv = list(ex.map(vignette, res))
 log('vignettes', sum(okv), '/', len(res))
+npis = sum(1 for r in res if r.get('piscine')); res = [r for r in res if not r.get('piscine')]; stats['piscine'] = npis
 zr = {lib: regle_de(lib) for lib in sorted(set(r['zone'] for r in res))}
 os.makedirs('/tmp/out', exist_ok=True)
 json.dump({'insee': INSEE, 'document': best, 'date_plu': next((z['date'] for z in zones if z['date']), None), 'stats': stats, 'zones': {l: {'long': next((z['long'] for z in zones if z['lib'] == l), ''), 'regle': zr[l]} for l in zr}, 'terrains': res},
