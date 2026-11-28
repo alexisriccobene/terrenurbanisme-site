@@ -89,7 +89,7 @@ def points(t):
         elif typ.startswith('01'): P.append(('risque', 'Espace boisé classé : partie inconstructible' + part))
         elif typ.startswith('39'): continue
         else: P.append(('info', l + part))
-    if (t.get('gris') or 0) >= 0.5: P.insert(0, ('risque', 'Sol en grande partie revêtu ou occupé sur la vue aérienne (parking, dépôt, chantier ?) : à vérifier sur place'))
+    if (t.get('gris') or 0) >= 0.38: P.insert(0, ('risque', 'Sol en grande partie revêtu ou occupé sur la vue aérienne (parking, dépôt, chantier ?) : à vérifier sur place'))
     seen, out_ = set(), []
     for k, v in P:
         if v not in seen: seen.add(v); out_.append((k, v))
@@ -99,7 +99,7 @@ def score(t):
     s -= 12 * sum(1 for k, v in points(t) if k == 'risque')
     if t['type'] == 'libre': s += 25
     if (t.get('proprio') or '').upper().startswith('COMMUNE'): s -= 40
-    if (t.get('gris') or 0) >= 0.5: s -= 80
+    if (t.get('gris') or 0) >= 0.38: s -= 80
     return s
 for t in T: t['_s'] = score(t)
 sel_l = sorted(lib, key=lambda t: -t['_s']); sel_d = sorted(div, key=lambda t: -t['_s'])
@@ -239,7 +239,7 @@ for k, v in [('Zonage', f"Plan local d'urbanisme publié sur le Géoportail de l
              ('Parcelles', "Plan cadastral (DGFiP, Etalab). Une parcelle est retenue quand au moins 60 % de sa surface est en zone U ou 1AU."),
              ('Constructions', "Bâtiments du cadastre et de la BD TOPO de l'IGN, qui ajoute les constructions récentes vues sur les photos aériennes."),
              ('Terrain libre', "Moins de 20 m² construits, au moins 300 m², et assez large pour bâtir (10 m au minimum)."),
-             ('Terrain divisible', "Parcelle d'au moins 1 200 m² dont la partie libre, à plus de 4 m des constructions, fait au moins 600 m² et 16 m de large."),
+             ('Terrain divisible', "Parcelle d'au moins 1 200 m² dont la partie libre, située d'un seul côté de la maison et à plus de 5 m de celle-ci, fait au moins 600 m² et 16 m de large."),
              ('Propriétaires', "Fichier des parcelles des personnes morales (DGFiP, 2026). Les terrains de l'État, des intercommunalités, des copropriétés et des associations syndicales sont écartés."),
              ('Écartés', f"{nb(st.get('ebc_er', 0))} terrains en espace boisé classé ou emplacement réservé, {nb(st.get('risque_fort', 0))} en zone de risque fort, {nb(st.get('au_fermee', 0))} en zone 2AU fermée, {nb(st.get('public', 0))} publics ou collectifs, {nb(st.get('forme', 0))} trop étroits, {nb(st.get('occupe', 0))} occupés (parking, chantier, dépôt, équipement), {nb(st.get('collectif', 0) + st.get('piscine', 0))} parcelles bâties sans vrai jardin détachable (résidence, piscine).")]:
     c.setFont('B', 10); c.setFillColor(INK); c.drawString(M, y, k)

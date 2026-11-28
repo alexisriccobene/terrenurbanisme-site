@@ -234,11 +234,16 @@ for f, g in zip(par, g4):
     else:
         if cont < 1200: stats['bati_sans_reste'] += 1; continue
         if bati > 500 or len(getattr(unary_union(bl), 'geoms', [1])) > 4: stats['collectif'] = stats.get('collectif', 0) + 1; continue
-        # partie libre : hors bâti + 4 m de recul, ouverte à 6 m (bandes étroites retirées)
-        free = G.difference(unary_union(bl).buffer(4)).buffer(-6).buffer(6).intersection(G)
-        parts_ = [p for p in (getattr(free, 'geoms', None) or [free]) if not p.is_empty]
-        big = max(parts_, key=lambda p: p.area) if parts_ else None
-        if big is None or big.area < 600 or big.area < 0.3 * G.area or big.buffer(-8).is_empty: stats['bati_sans_reste'] += 1; continue
+        # partie détachable : d'un seul côté de la maison (au-delà de son emprise + 5 m), ouverte à 7 m
+        from shapely.geometry import box as _box
+        hb = unary_union(bl).buffer(5); hx0, hy0, hx1, hy1 = hb.bounds; X0, Y0, X1, Y1 = G.bounds
+        cands = []
+        for hp in (_box(hx1, Y0 - 1, X1 + 1, Y1 + 1), _box(X0 - 1, Y0 - 1, hx0, Y1 + 1), _box(X0 - 1, hy1, X1 + 1, Y1 + 1), _box(X0 - 1, Y0 - 1, X1 + 1, hy0)):
+            pc = G.intersection(hp).difference(hb).buffer(-7).buffer(7).intersection(G)
+            for p in (getattr(pc, 'geoms', None) or [pc]):
+                if not p.is_empty and p.geom_type == 'Polygon': cands.append(p)
+        big = max(cands, key=lambda p: p.area) if cands else None
+        if big is None or big.area < 600 or big.buffer(-8).is_empty: stats['bati_sans_reste'] += 1; continue
         rec['type'] = 'divisible'; rec['libre_m2'] = round(big.area)
         FREE[idu] = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, big)
     r_ = regle_de(lib)
