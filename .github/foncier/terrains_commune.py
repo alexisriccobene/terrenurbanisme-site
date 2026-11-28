@@ -125,15 +125,48 @@ log('parcelles de personnes morales', len(pm))
 PUBLIC = re.compile(r"\bETAT\b|MINISTERE|ARMEE|DEFENSE|MILITAIRE|GENDARMERIE|CONSERVATOIRE|SNCF|RESEAU FERRE|OFFICE NATIONAL DES FORETS|\bONF\b|AEROPORT|PORT |CENTRE HOSPITALIER|UNIVERSITE|RECTORAT|\bLYCEE\b|\bCOLLEGE\b|OFFICE PUBLIC|HABITAT|DEPARTEMENT|COLLECTIVITE DE CORSE|REGION", re.I)
 
 # 6. Règles de zone déjà analysées (rapports TerrenUrbanisme)
-regles = {}
-if SR:
+def charger_regles():
+    R_ = {}
+    if not SR: return R_
     try:
         r = requests.get(f'https://{REF}.supabase.co/rest/v1/analyses_reglement?select=doc_key,zone,analysis&doc_key=like.*{best}*', headers={'apikey': SR, 'Authorization': 'Bearer ' + SR}, timeout=60)
         for x in r.json():
             a = x.get('analysis') or {}
-            if a.get('zone_trouvee') is False: continue
-            regles[x['zone'].split('|')[0]] = a
+            if a.get('zone_trouvee') is False or not a.get('regles'): continue
+            R_[x['zone'].split('|')[0]] = a
     except Exception as e: log('règles', str(e)[:100])
+    return R_
+regles = charger_regles()
+# Zones U/AU sans règles analysées : analyse demandée sur une parcelle bien centrée dans la zone
+manq = sorted(set(z['lib'] for z in zones if (z['tz'].startswith('U') or z['tz'].startswith('AU')) and z['lib'] not in regles and not re.match(r'^\s*2\s*AU', z['lib'], re.I)))
+log('zones sans règles', manq)
+if SR and manq and D.get('analyser', True):
+    ptree0 = STRtree([proj(g) for g in g4])
+    gP = [None] * len(g4)
+    asked = []
+    for lib in manq:
+        zg = unary_union([z['g'] for z in zones if z['lib'] == lib])
+        best_k, best_a = None, 0
+        for k in ptree0.query(zg.buffer(-15)):
+            if gP[k] is None: gP[k] = proj(g4[k])
+            G0 = gP[k]
+            if G0.area < 300: continue
+            a = G0.intersection(zg).area / G0.area
+            if a > 0.98 and G0.area > best_a: best_k, best_a = k, G0.area
+        if best_k is None: continue
+        pr = par[best_k]['properties']
+        try:
+            r = requests.post(f'https://{REF}.supabase.co/functions/v1/stripe-webhook?zones_regles=1', headers={'Authorization': 'Bearer ' + SR, 'content-type': 'application/json'},
+                              json={'parcelle': {'insee': INSEE, 'section': pr['section'], 'numero': pr['numero'], 'commune': D.get('commune', '')}}, timeout=60)
+            log('analyse demandée', lib, pr['section'], pr['numero'], r.status_code); asked.append(lib)
+        except Exception as e: log('analyse', lib, str(e)[:100])
+        time.sleep(20)
+    t1 = time.time()
+    while asked and time.time() - t1 < 1500:
+        time.sleep(60); regles = charger_regles()
+        rest = [l for l in asked if l not in regles]
+        log('règles reçues', len(asked) - len(rest), '/', len(asked))
+        if not rest: break
 log('zones avec règles analysées', sorted(regles))
 def num(txt, pat):
     m = re.search(pat, txt or '', re.I)
@@ -151,6 +184,7 @@ def regle_de(lib):
 # 7. Analyse parcelle par parcelle
 def pp(g):
     return 4 * math.pi * g.area / (g.length ** 2) if g.length else 0
+GEO = {}
 res, stats = [], {'u_au': 0, 'trop_petit': 0, 'forme': 0, 'public': 0, 'ebc_er': 0, 'au_fermee': 0, 'bati_sans_reste': 0}
 for f, g in zip(par, g4):
     pr = f['properties']; cont = int(pr.get('contenance') or 0)
@@ -171,7 +205,7 @@ for f, g in zip(par, g4):
     lib = zn['lib']; idu = pr['id']
     if zn['tz'].startswith('AU') and re.match(r'^\s*2\s*AU|^AUs|^AU\s*$', lib, re.I): stats['au_fermee'] += 1; continue
     info = pm.get(idu)
-    if info and (PUBLIC.search(info['den']) or re.match(r'^\s*(1|5|9)\b', info['grp'] or '')) and not re.search(r'COMMUNE', info['den'], re.I): stats['public'] += 1; continue
+    if info and (PUBLIC.search(info['den']) or re.search(r'COPROPRIETE|SYNDICA|\bASL\b|\bAFUL?\b|COMMUNAUTE|SYNDICAT|SIVOM|SIVU', info['den'], re.I) or (re.match(r'^\s*(1|5|9)\b', info['grp'] or '') and not re.match(r'^\s*COMMUNE', info['den'], re.I))): stats['public'] += 1; continue
     # prescriptions
     pres = []
     if ptree is not None:
@@ -180,6 +214,8 @@ for f, g in zip(par, g4):
             if a > 0.02: pres.append((presc[k]['typ'], presc[k]['lib'], round(a, 2)))
     bloq = sum(a for t, l, a in pres if t.startswith('01') or t.startswith('05'))
     if bloq > 0.5: stats['ebc_er'] += 1; continue
+    fort = sum(a for t, l, a in pres if t.startswith('02') and re.search(r'fort', l, re.I) and not re.search(r'mod[ée]r|faible', l, re.I))
+    if fort > 0.5: stats['risque_fort'] = stats.get('risque_fort', 0) + 1; continue
     # bâti
     bl = [bats[k] for k in btree.query(G)]
     bl = [b for b in bl if b.intersection(G).area > 4]
@@ -188,6 +224,7 @@ for f, g in zip(par, g4):
     rec = {'id': idu, 'section': pr.get('section'), 'numero': pr.get('numero'), 'surface': cont, 'zone': lib, 'zone_long': zn['long'][:140], 'typezone': zn['tz'],
            'bati': bati, 'proprio': info['den'] if info else None, 'siren': info['siren'] if info else None,
            'prescriptions': pres or None}
+    GEO[idu] = g
     c = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, G.representative_point())
     rec['lat'], rec['lon'] = round(c.y, 6), round(c.x, 6)
     if bati < 20:
@@ -195,12 +232,12 @@ for f, g in zip(par, g4):
         if pp(G) < 0.2 or G.buffer(-5).is_empty: stats['forme'] += 1; continue
         rec['type'] = 'libre'; rec['libre_m2'] = round(G.area)
     else:
-        if cont < 900: stats['bati_sans_reste'] += 1; continue
+        if cont < 1200: stats['bati_sans_reste'] += 1; continue
         # partie libre : hors bâti + 4 m de recul, ouverte à 6 m (bandes étroites retirées)
         free = G.difference(unary_union(bl).buffer(4)).buffer(-6).buffer(6).intersection(G)
         parts_ = [p for p in (getattr(free, 'geoms', None) or [free]) if not p.is_empty]
         big = max(parts_, key=lambda p: p.area) if parts_ else None
-        if big is None or big.area < 450 or big.buffer(-7.5).is_empty: stats['bati_sans_reste'] += 1; continue
+        if big is None or big.area < 600 or big.area < 0.3 * G.area or big.buffer(-8).is_empty: stats['bati_sans_reste'] += 1; continue
         rec['type'] = 'divisible'; rec['libre_m2'] = round(big.area)
     r_ = regle_de(lib)
     if r_:
@@ -208,6 +245,28 @@ for f, g in zip(par, g4):
         if isinstance(r_['emprise'], float): rec['emprise_max_m2'] = round(rec['libre_m2'] * r_['emprise'] / 100)
     res.append(rec)
 log('stats', stats, 'retenus', len(res), 'libres', sum(1 for r in res if r['type'] == 'libre'), 'divisibles', sum(1 for r in res if r['type'] == 'divisible'))
+# Vignettes : vue aérienne IGN avec le contour de la parcelle
+from PIL import Image, ImageDraw
+os.makedirs('/tmp/out/img', exist_ok=True)
+res.sort(key=lambda r: (r['type'] != 'libre', -r['libre_m2']))
+def vignette(r):
+    g = GEO[r['id']]; x0, y0, x1, y1 = g.bounds
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2; k = math.cos(math.radians(cy))
+    half = max((x1 - x0) * k, (y1 - y0)) / 2 * 1.35 + 0.00025
+    bb = (cx - half / k, cy - half, cx + half / k, cy + half)
+    u = f"https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HR.ORTHOIMAGERY.ORTHOPHOTOS&STYLES=&CRS=EPSG:4326&BBOX={bb[1]},{bb[0]},{bb[3]},{bb[2]}&WIDTH=480&HEIGHT=480&FORMAT=image/jpeg"
+    try:
+        im = Image.open(io.BytesIO(get(u, timeout=60, tries=2).content)).convert('RGB')
+    except Exception: return False
+    d = ImageDraw.Draw(im)
+    for poly in (getattr(g, 'geoms', None) or [g]):
+        pts = [((x - bb[0]) / (bb[2] - bb[0]) * 480, (bb[3] - y) / (bb[3] - bb[1]) * 480) for x, y in poly.exterior.coords]
+        d.line(pts + [pts[0]], fill=(255, 214, 0), width=4)
+    im.save(f"/tmp/out/img/{r['id']}.jpg", quality=82); return True
+from concurrent.futures import ThreadPoolExecutor
+NV = int(D.get('vignettes', 400))
+with ThreadPoolExecutor(8) as ex: okv = list(ex.map(vignette, res[:NV]))
+log('vignettes', sum(okv))
 zr = {lib: regle_de(lib) for lib in sorted(set(r['zone'] for r in res))}
 os.makedirs('/tmp/out', exist_ok=True)
 json.dump({'insee': INSEE, 'document': best, 'date_plu': next((z['date'] for z in zones if z['date']), None), 'stats': stats, 'zones': {l: {'long': next((z['long'] for z in zones if z['lib'] == l), ''), 'regle': zr[l]} for l in zr}, 'terrains': res},
