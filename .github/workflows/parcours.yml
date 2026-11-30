@@ -1,0 +1,37 @@
+name: Parcours client (test en ligne)
+# Ouvre le site en ligne sur téléphone, lance un diagnostic et photographie chaque étape (sans payer).
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null
+      - run: |
+          mkdir -p /tmp/p
+          python3 - <<'P'
+          import asyncio, json
+          from playwright.async_api import async_playwright
+          async def main():
+              async with async_playwright() as pw:
+                  b = await pw.chromium.launch()
+                  ctx = await b.new_context(**pw.devices['iPhone 13'])
+                  pg = await ctx.new_page(); logs = []
+                  pg.on('console', lambda m: logs.append(m.type + ' ' + m.text[:300]))
+                  pg.on('pageerror', lambda e: logs.append('ERREUR ' + str(e)[:300]))
+                  await pg.goto('https://terrenurbanisme.com/?commune=Porto-Vecchio&section=D&numero=1203', wait_until='networkidle', timeout=60000)
+                  await pg.wait_for_timeout(9000)
+                  await pg.screenshot(path='/tmp/p/1-diagnostic.png', full_page=True)
+                  info = await pg.evaluate("""() => { const B=[...document.querySelectorAll('button,a')].filter(e=>/rapport|commander|obtenir|acheter/i.test(e.textContent||'')).map(e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return {t:(e.textContent||'').trim().slice(0,60),vis:r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none',y:Math.round(r.top+scrollY),dis:!!e.disabled}}); return {url:location.href, h:document.body.scrollHeight, boutons:B.slice(0,25), texte:document.body.innerText.slice(0,2500)} }""")
+                  json.dump({'info': info, 'console': logs[-60:]}, open('/tmp/p/info.json', 'w'), ensure_ascii=False, indent=1)
+                  await b.close()
+          asyncio.run(main())
+          P
+      - run: |
+          git fetch -q origin tests-rapports && git checkout -q tests-rapports
+          rm -rf parcours && mkdir -p parcours && cp /tmp/p/* parcours/
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add parcours && git commit -qm "parcours [skip ci]" && git push -q origin tests-rapports
