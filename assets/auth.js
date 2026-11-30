@@ -102,7 +102,8 @@
       if (!sb) return;
       try {
         Auth.user().then(function(u){
-          return sb.from('essais_diagnostic').insert({ etape: etape, insee: p && p.insee || null, commune: p && p.commune ? String(p.commune).slice(0,80) : null, connecte: !!u });
+          var src = SRC ? (/gclid/.test(SRC.utm || '') ? 'google-ads' : /fbclid/.test(SRC.utm || '') ? 'meta' : (SRC.utm ? SRC.utm.slice(0, 60) : SRC.ref)) : null;
+          return sb.from('essais_diagnostic').insert({ etape: etape, insee: p && p.insee || null, commune: p && p.commune ? String(p.commune).slice(0,80) : null, connecte: !!u, source: src ? String(src).slice(0, 80) : null });
         }).catch(function(){});
       } catch(e){}
     },
