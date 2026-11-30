@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"zones_regles2.py","demande":"zones-regles-2"}
+{"fonction":"create-checkout","script":"prix_v4.py","demande":"prix-v4"}
