@@ -33,9 +33,11 @@
   var POP = [['Moins de 2\u00a0000 habitants', 79], ['2\u00a0000 à 10\u00a0000 habitants', 149], ['10\u00a0000 à 50\u00a0000 habitants', 249], ['50\u00a0000 à 200\u00a0000 habitants', 490], ['Plus de 200\u00a0000 habitants', 990]];
   function cout(m, n, pop) {
     if (m === 'mairie') return { p: POP[pop == null ? 2 : pop][1], lib: 'Offre communale' };
-    if (n <= 3) return { p: n === 1 ? 19.9 : n === 2 ? 29.8 : 38.7, lib: n === 1 ? 'Rapport à l’unité' : 'Lot de ' + n + ' rapports' };
-    // Crédits professionnels, sans abonnement : 14,90 € (10), 11,90 € dès 30, 7,90 € dès 100
-    var r = n >= 100 ? 7.9 : n >= 30 ? 11.9 : 14.9;
+    if (n <= 2) return { p: n * 14.9, lib: n === 1 ? 'Rapport à l’unité' : '2 rapports à l’unité' };
+    if (n <= 3) return { p: 34.9, lib: 'Lot de 3 rapports' };
+    if (n <= 5) return { p: 49.9, lib: 'Lot de 5 rapports' };
+    // Lot de 10 (8,90 €), crédits professionnels dès 30 (7,97 €) et dès 100 (6,90 €), sans abonnement
+    var r = n >= 100 ? 6.9 : n >= 30 ? 239 / 30 : 8.9;
     return { p: n * r, lib: 'Crédits professionnels' };
   }
   function build(el) {
