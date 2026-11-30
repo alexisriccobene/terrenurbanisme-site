@@ -1,1 +1,1 @@
-{"fonction":"create-checkout","script":"prix_v4.py","demande":"prix-v4"}
+{"fonction":"stripe-webhook","script":"prix_v4_assistant.py","demande":"prix-v4-assistant"}
