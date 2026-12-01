@@ -19,14 +19,20 @@ jobs:
               async with async_playwright() as pw:
                   b = await pw.chromium.launch()
                   ctx = await b.new_context(**pw.devices['iPhone 13'])
-                  pg = await ctx.new_page(); logs = []
+                  pg = await ctx.new_page(); logs = []; reqs = []
+                  pg.on('request', lambda r: reqs.append(r.url[:160]) if any(h in r.url for h in ('googletagmanager','googleadservices','doubleclick','google.com/pagead','google.com/ccm','gtag')) else None)
                   pg.on('console', lambda m: logs.append(m.type + ' ' + m.text[:300]))
                   pg.on('pageerror', lambda e: logs.append('ERREUR ' + str(e)[:300]))
                   await pg.goto('https://terrenurbanisme.com/?commune=Porto-Vecchio&section=D&numero=1203', wait_until='networkidle', timeout=60000)
-                  await pg.wait_for_timeout(9000)
+                  await pg.wait_for_timeout(3000)
+                  try:
+                      await pg.click('[data-ck=accept]', timeout=5000)
+                  except Exception as e: logs.append('pas de bandeau ' + str(e)[:80])
+                  await pg.wait_for_timeout(8000)
                   await pg.screenshot(path='/tmp/p/1-diagnostic.png', full_page=True)
                   info = await pg.evaluate("""() => { const B=[...document.querySelectorAll('button,a')].filter(e=>/rapport|commander|obtenir|acheter/i.test(e.textContent||'')).map(e=>{const r=e.getBoundingClientRect();const s=getComputedStyle(e);return {t:(e.textContent||'').trim().slice(0,60),vis:r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none',y:Math.round(r.top+scrollY),dis:!!e.disabled}}); return {url:location.href, h:document.body.scrollHeight, boutons:B.slice(0,25), texte:document.body.innerText.slice(0,2500)} }""")
-                  json.dump({'info': info, 'console': logs[-60:]}, open('/tmp/p/info.json', 'w'), ensure_ascii=False, indent=1)
+                  info['gtag'] = await pg.evaluate("() => ({cfg: !!window.TU_CONFIG, gtag: typeof window.gtag, dl: (window.dataLayer||[]).length, dlx: JSON.stringify((window.dataLayer||[]).slice(0,12)).slice(0,1500)})")
+                  json.dump({'info': info, 'console': logs[-60:], 'reqs': reqs[:60]}, open('/tmp/p/info.json', 'w'), ensure_ascii=False, indent=1)
                   await b.close()
           asyncio.run(main())
           P
