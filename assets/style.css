@@ -1364,3 +1364,8 @@ s.old{color:#E5584B;font-weight:600}
 @media (max-width:1100px){.plans.plans-4{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.plans.plans-4{grid-template-columns:1fr}}
 .plans.plans-4 .amt{font-size:clamp(30px,3vw,40px)}.plans.plans-4 .amt small{white-space:nowrap}
+.v-plus{margin:18px 0 14px;padding:16px 18px;border:1.5px solid #A3462C;border-radius:14px;background:#FBF4F1}
+.v-plus b{display:block;font-size:16px;color:#A3462C;margin-bottom:8px}
+.v-plus ul{margin:0 0 8px;padding-left:20px}
+.v-plus li{margin:4px 0;line-height:1.45}
+.v-plus span{display:block;font-size:13.5px;color:#6E6760}
