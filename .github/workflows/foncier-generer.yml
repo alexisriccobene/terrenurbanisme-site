@@ -48,7 +48,7 @@ jobs:
           for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:8000/ && break; sleep 2; done
           code=$(curl -s -m 3000 -o r.json -w '%{http_code}' -X POST http://localhost:8000/ -H "x-tu-admin: $KEY" -H "Content-Type: application/json" -d "{\"action\":\"generer\",\"id\":$ID,\"mail\":false,\"force\":true}")
           echo "HTTP $code"; cat r.json; echo
-          grep -iv "^\s*$" srv.log | grep -i "error\|erreur\|secteur" | tail -20 || true
+          grep -iv "^\s*$" srv.log | grep -iE "error|erreur|secteur|georisques|icpe|dvf|enrichissement|analyse|règles|verif" | cut -c1-2500 | tail -40 || true
           [ "$code" = "200" ] || exit 1
       - name: Envoyer
         if: env.MAIL == 'oui'
