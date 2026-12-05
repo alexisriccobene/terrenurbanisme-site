@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"prospection_v5.py","demande":"prospection-v5-version-client"}
+{"fonction":"foncier","script":"foncier_v2.py","demande":"foncier-v2-plu-risques-prix"}

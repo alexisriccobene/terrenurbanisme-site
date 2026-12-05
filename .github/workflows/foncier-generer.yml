@@ -15,7 +15,7 @@ concurrency:
 jobs:
   g:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 55
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       KEY: ${{ secrets.TU_ADMIN_KEY }}
@@ -46,7 +46,7 @@ jobs:
           export SUPABASE_SERVICE_ROLE_KEY="$SR" ADMIN_KEY="$KEY" TU_LOCAL=1
           deno run -A --no-check fn/index.ts > srv.log 2>&1 &
           for i in $(seq 1 60); do curl -s -o /dev/null http://localhost:8000/ && break; sleep 2; done
-          code=$(curl -s -m 900 -o r.json -w '%{http_code}' -X POST http://localhost:8000/ -H "x-tu-admin: $KEY" -H "Content-Type: application/json" -d "{\"action\":\"generer\",\"id\":$ID,\"mail\":false,\"force\":true}")
+          code=$(curl -s -m 3000 -o r.json -w '%{http_code}' -X POST http://localhost:8000/ -H "x-tu-admin: $KEY" -H "Content-Type: application/json" -d "{\"action\":\"generer\",\"id\":$ID,\"mail\":false,\"force\":true}")
           echo "HTTP $code"; cat r.json; echo
           grep -iv "^\s*$" srv.log | grep -i "error\|erreur\|secteur" | tail -20 || true
           [ "$code" = "200" ] || exit 1
