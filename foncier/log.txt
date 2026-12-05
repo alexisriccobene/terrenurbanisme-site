@@ -1,28 +1,4 @@
-[4s] parcelles 18389 bâtiments cadastre 18529
-/home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:37: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  def proj(g): return transform(L93, g)
-[30s] zones 659 documents {'DU_2A288': 6636, 'DU_2A041': 3866, 'DU_2A247': 16920, 'DU_2A142': 3355, 'DU_2A139': 2701, 'DU_2A362': 11939}
-[31s] document retenu DU_2A247 zones 340 ['1AUB', '1AUBa', '1AUC', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUV', '1AUVa', '2AUC', '2AUEa', '2AUEc', '2AUEm', '2AUV', '2AUVb', 'A', 'AL', 'AR', 'N', 'NL', 'NR', 'Nc', 'Ncamp', 'Nce', 'Neq', 'Ner', 'Nh', 'NhL', 'Np', 'Npl', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UCamp', 'UD', 'UDa', 'UE', 'UEa', 'UEc', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
-[72s] prescriptions 804
-[144s] bâtiments BD TOPO 26446
-[151s] parcelles de personnes morales 3672
-[153s] zones sans règles ['1AUB', '1AUD', '1AUEb', '1AUEbL', '1AUEc', '1AUEm', '1AUVa', 'UCamp', 'UE', 'UEc']
-[153s] zones avec règles analysées ['1AUBa', '1AUC', '1AUV', 'A', 'N', 'UA', 'UAb', 'UAc', 'UB', 'UBL', 'UBa', 'UBb', 'UC', 'UCL', 'UD', 'UDa', 'UEa', 'UEm', 'UEv', 'UH', 'UV', 'UVa', 'UVb', 'Ueq']
-/home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:228: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  c = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, G.representative_point())
-/home/runner/work/terrenurbanisme-site/terrenurbanisme-site/.github/foncier/terrains_commune.py:248: DeprecationWarning: The 'shapely.ops.transform()' function is deprecated. Use 'shapely.transform()' or 'shapely.transform_coordseq()' instead. See https://shapely.readthedocs.io/en/latest/manual.html#shapely.ops.transform for more details.
-  FREE[idu] = transform(Transformer.from_crs(2154, 4326, always_xy=True).transform, big)
-[301s] stats {'u_au': 4477, 'trop_petit': 0, 'forme': 128, 'public': 82, 'ebc_er': 48, 'au_fermee': 38, 'bati_sans_reste': 2366, 'risque_fort': 82, 'collectif': 481} retenus 1252 libres 952 divisibles 300
-[302s] OSM https://overpass-api.de/api/interpreter 502
-[413s] OSM https://overpass.private.coffee/api/interpreter HTTPSConnectionPool(host='overpass.private.coffee', port=443): Read timed out. (
-[433s] occupations OSM 0
-[450s] occupations BDTOPO_V3:equipement_de_transport 39
-[462s] occupations BDTOPO_V3:cimetiere 23
-[476s] occupations BDTOPO_V3:terrain_de_sport 86
-[491s] occupations BDTOPO_V3:zone_d_activite_ou_d_interet 169
-[563s]   nouvel essai 0 502 Server Error: Bad Gateway for url: https://data.geopf.fr/wms-r/wms?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=H
-[652s] vignettes 1230 / 1230
-[654s] pdf pdf /tmp/out/Terrains-constructibles-Porto-Vecchio.pdf 56 pages fiches 150
-xlsx /tmp/out/Terrains-constructibles-Porto-Vecchio.xlsx 1181
- 
-[654s] fini
+/home/runner/.local/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+téléchargement 200 555609
+pages 14
