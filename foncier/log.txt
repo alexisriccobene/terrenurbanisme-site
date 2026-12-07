@@ -1,4 +1,1 @@
-/home/runner/.local/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
-  warnings.warn(
-téléchargement 200 555609
-pages 14
+dépôt du logo 200
