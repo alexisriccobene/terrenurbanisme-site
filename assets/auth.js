@@ -10,7 +10,7 @@
   var SRC = null;
   try {
     SRC = JSON.parse(localStorage.getItem('tu_src') || 'null');
-    var qs0 = new URLSearchParams(location.search), utm0 = ['utm_source','utm_medium','utm_campaign','fbclid','gclid','ttclid'].filter(function(k){ return qs0.get(k); }).map(function(k){ return k + '=' + qs0.get(k).slice(0, 60); }).join('&');
+    var qs0 = new URLSearchParams(location.search), utm0 = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid','ttclid'].filter(function(k){ return qs0.get(k); }).map(function(k){ return k + '=' + qs0.get(k).slice(0, 60); }).join('&');
     var ref0 = ''; try { ref0 = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
     if (ref0 === location.hostname) ref0 = '';
     if (!SRC || utm0){ SRC = { ref: ref0 || (SRC && SRC.ref) || 'direct', page: location.pathname.slice(0, 120), utm: utm0 || (SRC && SRC.utm) || '', d: Date.now() }; localStorage.setItem('tu_src', JSON.stringify(SRC)); }
