@@ -1,5 +1,3 @@
-/guides/:slug  /guides/:slug.html  301
-/blog/:slug  /blog/:slug.html  301
 /exemple-rapport-agence.pdf  https://nmoigruxnhsidrhqtzid.supabase.co/storage/v1/object/public/exemples/rapport-exemple-agence.pdf  200!
 /comparatif-docurbanisme.html  /tarifs.html  301
 /mairie  /espace-mairie.html  200
