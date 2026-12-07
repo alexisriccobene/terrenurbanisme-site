@@ -8,3 +8,4 @@ Disallow: /r/
 Disallow: /rapport/
 
 Sitemap: https://terrenurbanisme.com/sitemap.xml
+Sitemap: https://terrenurbanisme.com/sitemap-prioritaire.xml
