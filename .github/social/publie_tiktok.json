@@ -889,6 +889,11 @@
    "id": "6b13065b2120f52e6dccb1a5",
    "mode": "programmé dans Zernio pour 2026-12-07T18:00:00",
    "statut": "scheduled"
+  },
+  "tiktok": {
+   "id": "6b178a1591ef156bc3e13702",
+   "mode": "publication publique (Zernio)",
+   "statut": "publishing"
   }
  },
  "j-2026-12-08": {
@@ -902,6 +907,13 @@
   "youtube": {
    "id": "6b15e88c64b3dc347d5f6422",
    "mode": "programmé dans Zernio pour 2026-12-09T18:00:00",
+   "statut": "scheduled"
+  }
+ },
+ "j-2026-12-10": {
+  "youtube": {
+   "id": "6b178a1a91ef156bc3e13711",
+   "mode": "programmé dans Zernio pour 2026-12-10T18:00:00",
    "statut": "scheduled"
   }
  }
