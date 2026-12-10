@@ -1,1 +1,1 @@
-{"fonction":"foncier","script":"foncier_v7.py","demande":"foncier-v7-ventes-aberrantes"}
+{"fonction":"stripe-webhook","script":"abonnements_webhook_v1.py","demande":"abonnements-pros-webhook"}
