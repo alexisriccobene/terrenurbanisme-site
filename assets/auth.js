@@ -324,7 +324,7 @@
     Auth.user().then(function(u){
       // Mesure de la vente (Google Ads, Meta), envoyée une seule fois et seulement avec le consentement du visiteur
       if (sid && /^cs_/.test(sid) && window.TU_conversion){
-        var PRIX = { synth:9.9, upgrade:10, unit:14.9, pack2:29.8, pack3:34.9, pack5:49.9, pack10:89, pro10:89, pro30:239, pro100:690, ab10:129, ab30:297, pro50:250, pro250:1000, pro500:1750, ab50:175, ab100:299, ab250:690, ab500:1190, ab10_an:390, ab50_an:1750, ab100_an:2990, ab250_an:6900, ab500_an:11900, essentiel:29, pro:55, cabinet:139, essentiel_an:290, pro_an:550, cabinet_an:1390 };
+        var PRIX = { synth:9.9, upgrade:10, unit:14.9, pack2:29.8, pack3:34.9, pack5:49.9, pack10:89, pro10:89, pro30:239, pro100:690, ab1:9.9, ab5:19.9, ab15:39.9, abil:99.9, ab10:129, ab30:69.9, pro50:250, pro250:1000, pro500:1750, ab50:175, ab100:299, ab250:690, ab500:1190, ab10_an:390, ab50_an:1750, ab100_an:2990, ab250_an:6900, ab500_an:11900, essentiel:29, pro:55, cabinet:139, essentiel_an:290, pro_an:550, cabinet_an:1390 };
         var once = true; try { once = !localStorage.getItem('tu_conv_' + sid); localStorage.setItem('tu_conv_' + sid, '1'); } catch (e) {}
         if (once) window.TU_conversion(PRIX[achat || qs.get('k') || 'unit'] || 14.9, sid);
       }
@@ -410,7 +410,7 @@
     var box = $('esp-offre'); if (!box) return;
     Auth.account().then(function(c){
       c = c || { total:0 };
-      var plan = c.formule ? (/^ab(\d+)(_an)?$/.test(c.formule) ? 'Abonnement ' + c.formule.replace(/^ab(\d+).*/, '$1') + ' rapports par mois' + (/_an$/.test(c.formule) ? ', annuel' : '') : ({ essentiel:'Solo', pro:'Agence', cabinet:'Réseau', essentiel_an:'Solo annuel', pro_an:'Agence annuel', cabinet_an:'Réseau annuel' })[c.formule]) : null;
+      var plan = c.formule === 'abil' ? 'Abonnement illimité' : c.formule === 'ab1' ? 'Abonnement 1 rapport par mois' : c.formule ? (/^ab(\d+)(_an)?$/.test(c.formule) ? 'Abonnement ' + c.formule.replace(/^ab(\d+).*/, '$1') + ' rapports par mois' + (/_an$/.test(c.formule) ? ', annuel' : '') : ({ essentiel:'Solo', pro:'Agence', cabinet:'Réseau', essentiel_an:'Solo annuel', pro_an:'Agence annuel', cabinet_an:'Réseau annuel' })[c.formule]) : null;
       var fin = c.fin_periode ? new Date(c.fin_periode).toLocaleDateString('fr-FR') : '';
       var status = !c.abonne ? (c.pro ? 'Crédits sans limite de durée' : 'Sans abonnement') : c.statut_abonnement === 'past_due' ? 'Paiement à régulariser' : c.resiliation_prevue ? 'Résilié, actif jusqu\'au ' + fin : 'Renouvellement le ' + fin;
       if (c.membre){ box.innerHTML = '<div class="acct"><div><small>Rapports disponibles · crédits de l\'agence</small><b>' + (c.total >= 9999 ? 'Illimité' : c.total) + '</b></div><div><small>Votre accès</small><b>' + esc(c.membre.nom) + '</b><span>Collaborateur · ' + esc(c.membre.agence) + '</span></div><div class="acct-act"><a class="btn" href="/#recherche">Nouveau rapport</a><button type="button" class="btn ghost" id="dem-cred">Acheter des crédits</button></div></div><p id="dem-msg" role="status" style="margin:10px 2px 0;font-size:14px"></p>';

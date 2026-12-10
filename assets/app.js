@@ -842,7 +842,7 @@
   var KB = [
     { q: 'Mon terrain est-il constructible ?', k: ['constructible', 'construire', 'zone', 'plu', 'terrain', 'parcelle', 'batir'], a: 'Saisissez l\'adresse ou la référence cadastrale dans la recherche : la parcelle s\'affiche avec sa zone et ses principales contraintes avant tout paiement. Le rapport complet détaille ensuite ce que vous pouvez construire.', l: [['Vérifier mon terrain', '/#recherche']] },
     { q: 'Que contient le rapport ?', k: ['contient', 'contenu', 'rapport', 'pages', 'quoi', 'exemple', 'detail'], a: 'Environ 45 pages : verdict, plan de zonage, règlement de la zone lu pour vous avec les extraits officiels, surface constructible estimée, risques, servitudes, lois Littoral et Montagne, réseaux et fibre, taxe d\'aménagement, prix du marché, photos aériennes depuis 1950 et état des risques pré-rempli.', l: [['Voir un exemple', '/exemple.html']] },
-    { q: 'Combien ça coûte ?', k: ['prix', 'tarif', 'cout', 'coute', 'combien', 'euros', 'payer', 'lot'], a: '14,90 € le rapport complet. Lots : 3 rapports pour 34,90 €, 5 pour 49,90 €, 10 pour 89 €, utilisables sans limite de durée. Professionnels : crédits partagés avec votre logo sur les rapports, 30 rapports pour 239 €, 100 pour 690 €. Paiement unique, sans abonnement.', l: [['Voir les tarifs', '/tarifs.html']] },
+    { q: 'Combien ça coûte ?', k: ['prix', 'tarif', 'cout', 'coute', 'combien', 'euros', 'payer', 'lot'], a: '14,90 € le rapport complet. Lots : 3 rapports pour 34,90 €, 5 pour 49,90 €, 10 pour 89 €, utilisables sans limite de durée. Professionnels : abonnement mensuel avec votre logo sur les rapports, de 9,90 € (1 rapport) à 99,90 € (illimité) ; 15 rapports pour 39,90 € par mois.', l: [['Voir les tarifs', '/tarifs.html']] },
     { q: 'En combien de temps je le reçois ?', k: ['delai', 'temps', 'recevoir', 'quand', 'minutes', 'rapidement', 'vite'], a: 'Le rapport vous est envoyé par e-mail en quelques minutes après le paiement. Il reste disponible dans votre espace.', l: [] },
     { q: 'Le rapport a-t-il une valeur officielle ?', k: ['officiel', 'officielle', 'certificat', 'valeur', 'juridique', 'mairie', 'garantie'], a: 'Non. C\'est un document d\'information établi à partir des sources publiques officielles. Seul le certificat d\'urbanisme, délivré par la mairie, engage l\'administration : le rapport vous aide à décider avant de le demander.', l: [['Le certificat d\'urbanisme', '/guides/certificat-urbanisme.html']] },
     { q: 'Je n\'ai pas reçu mon rapport', k: ['recu', 'reçu', 'pas recu', 'mail', 'email', 'spam', 'introuvable', 'probleme'], a: 'Vérifiez vos courriers indésirables. Votre rapport est aussi disponible depuis votre espace, avec le bouton « Se connecter ». Sinon, écrivez-nous en indiquant la référence de la parcelle : contact@terrenurbanisme.com.', l: [['Se connecter', '/connexion.html']] },
@@ -903,7 +903,7 @@
   btn.addEventListener('click', function(){ open(pan.hidden); });
   cl.addEventListener('click', function(){ open(false); });
   /* Conseil de formule selon le nombre de rapports (prix fixes, calcul exact) */
-  var PK = [['unit', 1, 14.9, 'rapport à l\'unité'], ['pack3', 3, 34.9, 'lot de 3'], ['pack5', 5, 49.9, 'lot de 5'], ['pack10', 10, 89, 'lot de 10'], ['pro30', 30, 239, '30 crédits'], ['pro100', 100, 690, '100 crédits']];
+  var PK = [['unit', 1, 14.9, 'rapport à l\'unité'], ['pack3', 3, 34.9, 'lot de 3'], ['pack5', 5, 49.9, 'lot de 5'], ['pack10', 10, 89, 'lot de 10']];
   var eu = function(v){ var r = Math.round(v * 100) / 100, e = Math.floor(r), c = Math.round((r - e) * 100); return String(e).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + (c ? ',' + String(c).padStart(2, '0') : '') + '\u00a0€'; };
   var conseilVolume = function(n){
     var M = n + 100, best = [0], how = [[]];
@@ -916,7 +916,7 @@
     var up = PK.filter(function(k){ return k[1] >= 10 && k[1] >= n; })[0];
     var t, liens = [['Voir les tarifs', '/tarifs.html#pro']];
     if (n > 100) {
-      t = 'Pour ' + n + ' rapports, nous établissons une offre personnalisée, plus avantageuse que nos formules : faites votre demande, nous répondons sous 24 heures ouvrées. À titre indicatif, le pack de 100 crédits est à 690 €, soit 6,90 € le rapport, sans limite de durée.';
+      t = 'Pour ' + n + ' rapports, nous établissons une offre personnalisée, plus avantageuse que nos formules : faites votre demande, nous répondons sous 24 heures ouvrées. Pour un professionnel, l\'abonnement illimité à 99,90 € par mois couvre jusqu\'à 100 rapports par mois.';
       liens = [['Demander une offre', '/tarifs.html#offre']];
     } else if (up && up[2] <= P * 1.3 && up[3] !== desc(L)) {
       t = 'Notre conseil pour ' + n + ' rapports : le pack de ' + up[3] + ' à ' + eu(up[2]) + ', soit ' + eu(up[2] / up[1]) + ' le rapport' + (up[1] > n ? ' ; les ' + (up[1] - n) + ' rapports en plus restent sur votre compte, sans limite de durée' : '') + '. Au plus juste : ' + combo + '.';
@@ -925,9 +925,8 @@
       if (up && up[2] / up[1] < P / Q - 0.5) t += ' Si vous prévoyez d\'autres terrains : ' + up[3] + ' à ' + eu(up[2]) + ', soit ' + eu(up[2] / up[1]) + ' le rapport, sans limite de durée.';
     }
     if (n <= 100) {
-      var ab = n <= 10 ? [10, 129] : n <= 30 ? [30, 297] : null;
-      if (ab) t += ' Besoin chaque mois ? L\'abonnement de ' + ab[0] + ' rapports par mois revient à ' + eu(ab[1] / ab[0]) + ' le rapport (' + eu(ab[1]) + ' par mois, sans engagement).';
-      else { t += ' Pour un besoin régulier de plus de 30 rapports par mois, nous établissons une offre personnalisée.'; liens.push(['Demander une offre', '/tarifs.html#offre']); }
+      var ab = n <= 5 ? [5, 19.9] : n <= 15 ? [15, 39.9] : n <= 30 ? [30, 69.9] : [100, 99.9];
+      t += ' Professionnel avec un besoin chaque mois ? L\'abonnement ' + (ab[0] === 100 ? 'illimité (jusqu\'à 100 rapports par mois)' : 'de ' + ab[0] + ' rapports par mois') + ' revient à ' + eu(ab[1] / ab[0]) + ' le rapport (' + eu(ab[1]) + ' par mois, sans engagement).';
     }
     return [t, liens];
   };
