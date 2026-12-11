@@ -33,7 +33,7 @@
   var POP = [['Moins de 2\u00a0000 habitants', 79], ['2\u00a0000 à 10\u00a0000 habitants', 149], ['10\u00a0000 à 50\u00a0000 habitants', 249], ['50\u00a0000 à 200\u00a0000 habitants', 490], ['Plus de 200\u00a0000 habitants', 990]];
   function cout(m, n, pop) {
     if (m === 'mairie') return { p: POP[pop == null ? 2 : pop][1], lib: 'Offre communale' };
-    if (n <= 1) return { p: 9.9, lib: 'Abonnement 1 rapport par mois' };
+    if (n <= 1) return { p: 14.9, lib: 'Rapport à l\'unité' };
     if (n <= 5) return { p: 19.9, lib: 'Abonnement 5 rapports par mois' };
     // Abonnements professionnels mensuels : 15 rapports 39,90 €, 30 rapports 69,90 €, illimité (100) 99,90 €
     if (n <= 15) return { p: 39.9, lib: 'Abonnement 15 rapports par mois' };
