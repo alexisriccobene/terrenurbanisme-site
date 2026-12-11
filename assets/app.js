@@ -768,7 +768,7 @@
 /* ---------- Tarifs : Particuliers / Professionnels, paiement, offre personnalisée ---------- */
 (function(){
   var eur = function(v){ return (Math.round(v * 100) / 100).toLocaleString('fr-FR', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }).replace(/[\u202f\u00a0]/g, '\u00a0') + '\u00a0€'; };
-  var LIM = ['<strong>Votre logo et vos coordonnées sur chaque rapport</strong>', 'Rapports renouvelés chaque mois, au meilleur prix', 'Rapports non utilisés reportés sur le mois suivant', 'Sans engagement, résiliable en un clic'];
+  var LIM = ['<strong>Votre logo et vos coordonnées sur chaque rapport</strong>', 'Rapports renouvelés chaque mois, au meilleur prix', 'Rapports non utilisés cumulables sur 12 mois', 'Sans engagement, résiliable en un clic'];
   var LIY = ['<strong>Votre logo et vos coordonnées sur chaque rapport</strong>', 'Tous les rapports de l\'année disponibles dès le paiement', '10 mois payés pour 12, le prix le plus bas', 'Rappel par e-mail avant le renouvellement'];
   var aud = document.querySelector('.aud');
   if (aud) {
