@@ -1,1 +1,1 @@
-{"fonction":"create-checkout","script":"abonnements_checkout_v1.py","demande":"abonnements-pros-checkout"}
+{"fonction":"stripe-webhook","script":"abonnements_webhook_v2.py","demande":"cumul-12-mois-webhook"}
