@@ -532,14 +532,14 @@
 
   /* Projet du client : choisi dans le diagnostic, transmis au rapport */
   // Profil du demandeur (facultatif) : statistique de clientèle, le rapport est le même pour tous
-  var PROF = [['particulier', 'Particulier'], ['agent', 'Agent immobilier'], ['notaire', 'Notaire'], ['moe', 'Maître d\'œuvre ou architecte'], ['geometre', 'Géomètre']];
+  var PROF = [['particulier', 'Particulier'], ['agent', 'Agent immobilier'], ['notaire', 'Notaire'], ['geometre', 'Géomètre'], ['moe', 'Maître d\'œuvre ou architecte']];
   var profilV = null;
   function profil(v){
     if (v !== undefined){ profilV = v || ''; try { if (v) localStorage.setItem('tu_profil', v); } catch (e) {} return profilV; }
     if (profilV === null){ profilV = ''; try { profilV = localStorage.getItem('tu_profil') || ''; } catch (e) {} if (!PROF.some(function(x){ return x[0] === profilV; })) profilV = ''; }
     return profilV;
   }
-  var PROJ = [['maison', 'Construire une maison'], ['extension', 'Agrandir ou surélever'], ['piscine', 'Piscine'], ['annexe', 'Abri, garage ou annexe'], ['division', 'Diviser le terrain'], ['achat', 'Acheter ou vendre']];
+  var PROJ = [['maison', 'Construire une maison'], ['piscine', 'Piscine'], ['extension', 'Agrandir ou surélever'], ['annexe', 'Abri, garage ou annexe'], ['division', 'Diviser le terrain'], ['achat', 'Acheter ou vendre']];
   var projetV = null;
   function projet(v){
     if (v !== undefined){ projetV = v || ''; try { if (v) localStorage.setItem('tu_projet', v); else localStorage.removeItem('tu_projet'); } catch (e) {} return projetV; }
@@ -598,11 +598,11 @@
       '<ul class="v-found-list">' + found.map(function(f){ return '<li>' + (f[0] === 'warn' ? WARNI : OKI) + '<div><strong>' + esc(f[1]) + '</strong><span>' + esc(f[2]) + '</span></div></li>'; }).join('') + '</ul>' +
       (regNonLu ? '<p class="v-disc" style="background:#FBF1E1;border:1.5px solid #E2B66B;border-radius:12px;padding:12px 14px;color:#5A3A06"><strong>À savoir avant de commander.</strong><br>La zone de cette parcelle est connue, mais ' + regNonLu + '. Le rapport donne la zone, les risques, les servitudes, les réseaux et le marché ; pour les règles de construction de la zone (hauteur, reculs, emprise), il renvoie au règlement officiel, sans en faire la lecture détaillée.</p>' : '') + (noZone ? '<p class="v-disc" style="background:#FBF1E1;border:1.5px solid #E2B66B;border-radius:12px;padding:12px 14px;color:#5A3A06"><strong>Attention : la zone de cette parcelle n\'est pas disponible.</strong><br> cette commune dispose d\'un document d\'urbanisme mais ne l\'a pas encore mis en ligne sur le Géoportail de l\'Urbanisme, la plateforme officielle de l\'État. Aucun service ne peut donc lire sa zone automatiquement : elle est à vérifier en mairie (plan de zonage) ou par un certificat d\'urbanisme. Le rapport réunit toutes les autres données officielles de la parcelle (risques, servitudes, PADDUC, lois Littoral et Montagne, accès, réseaux, prix du marché) mais <strong>n\'indiquera pas la zone ni son règlement</strong>.</p>' : '') +
       '<div class="v-vig"><div class="v-vig-h">' + WARNI + '<b>' + vig.length + ' points à vérifier avant d\'acheter ou de construire</b></div><ul>' + vig.map(function(v){ return '<li><strong>' + esc(v[0]) + '</strong><span>' + esc(v[1]) + ' : ' + BL + '</span></li>'; }).join('') + '</ul><p>Le détail, les règles exactes et leurs conséquences pour votre projet sont dans le rapport complet.</p></div>' +
+      (window.TU_VILLE ? '' : '<div class="v-proj v-prof"><b>Vous êtes <span class="v-fac">(facultatif)</span></b><div class="v-chips v-chips-prof" role="radiogroup" aria-label="Vous êtes">' + PROF.map(function(x){ return '<button type="button" role="radio" data-r="' + x[0] + '" aria-checked="' + (x[0] === profil() ? 'true' : 'false') + '" aria-pressed="' + (x[0] === profil() ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></div>') +
+      '<div class="v-proj"><b>Quel est votre projet ?</b><span>Le rapport sera présenté pour lui.</span><div class="v-chips" role="group" aria-label="Votre projet">' + PROJ.map(function(x){ return '<button type="button" data-p="' + x[0] + '" aria-pressed="' + (x[0] === projet() ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<button type="button" class="v-cta v-cta-top buy">' + BTN + '</button>' +
       '<p class="v-reass">Rapport d\'environ 45 pages, envoyé par e-mail en quelques minutes · paiement sécurisé · <a href="/exemple.html">voir un exemple</a></p><p class="v-buy-err" role="alert"></p>' +
       OFFER +
-      (window.TU_VILLE ? '' : '<div class="v-proj v-prof"><b>Vous êtes <span class="v-fac">(facultatif)</span></b><div class="v-chips v-chips-prof" role="radiogroup" aria-label="Vous êtes">' + PROF.map(function(x){ return '<button type="button" role="radio" data-r="' + x[0] + '" aria-checked="' + (x[0] === profil() ? 'true' : 'false') + '" aria-pressed="' + (x[0] === profil() ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></div>') +
-      '<div class="v-proj"><b>Quel est votre projet ?</b><span>Le rapport sera présenté pour lui.</span><div class="v-chips" role="group" aria-label="Votre projet">' + PROJ.map(function(x){ return '<button type="button" data-p="' + x[0] + '" aria-pressed="' + (x[0] === projet() ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<ul class="v-locked">' + locked.map(function(t){ return '<li>' + LOCK + '<span>' + esc(t) + '</span><i class="blur" aria-hidden="true">████████</i></li>'; }).join('') + '</ul>' +
       '<button type="button" class="v-cta buy">' + BTN + '</button>' +
       '<p class="v-buy-note">Rapport complet d\'environ 45 pages, avec sommaire cliquable, envoyé par e-mail en quelques minutes · paiement sécurisé par Stripe<br><a href="/tarifs.html">Professionnels : abonnements dès 19,90 € par mois</a> · <a href="/exemple.html">Voir un exemple</a></p><p class="v-buy-err" role="alert"></p>' +
