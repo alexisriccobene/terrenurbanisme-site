@@ -561,40 +561,51 @@
     /* Règlement que sa collectivité ne publie qu'en consultation sur son propre site (lecture automatique impossible) : on le dit avant l'achat */
     var REG_NON_LU = { DU_2A198: 'le fichier du règlement déposé par la commune d\'Ota sur le Géoportail de l\'Urbanisme est vide' };
     var regNonLu = !noZone && (zones || []).some(function(z){ return REG_NON_LU[z.part]; }) ? REG_NON_LU[(zones || []).filter(function(z){ return REG_NON_LU[z.part]; })[0].part] : '';
+    /* Diagnostic gratuit : on donne la parcelle et la zone, on signale les points de vigilance sans les détailler (le détail est dans le rapport) */
+    var z0 = (zones || [])[0] || null, tz0 = z0 ? String(z0.tz || '').toUpperCase() : '';
+    var zType = !z0 ? '' : tz0 === 'U' ? 'U' : tz0.indexOf('AU') === 0 ? 'AU' : tz0.charAt(0) === 'N' ? 'N' : tz0.charAt(0) === 'A' ? 'A' : '';
+    var isCorse = /^2[AB]/.test(String(p.code_insee || ''));
+    var verdict = noZone ? ['warn', 'Zone à confirmer en mairie'] : muni.is_rnu ? ['warn', 'Règlement national : constructibilité limitée aux parties déjà urbanisées'] : zType === 'U' ? ['ok', 'Zone urbaine : constructible, sous conditions'] : zType === 'AU' ? ['warn', 'Zone à urbaniser : constructible sous conditions d\'ouverture'] : zType === 'A' ? ['non', 'Zone agricole : construction nouvelle très limitée'] : zType === 'N' ? ['non', 'Zone naturelle : construction nouvelle très limitée'] : ['warn', 'Constructibilité à confirmer'];
+    var BL = '<i class="blur" aria-hidden="true">████████</i>';
+    var vig = [];
+    if (noZone) vig.push(['Zonage non publié en ligne par la commune', 'la zone est à vérifier en mairie']);
+    if (zl.length > 1) vig.push(['Terrain à cheval sur ' + zl.length + ' zones', 'les règles changent selon la partie du terrain']);
+    if (muni.is_coastline) vig.push(['Loi Littoral', 'bande des 100 m, espaces proches du rivage']);
+    if (extra.mont) vig.push(['Loi Montagne', 'construction en continuité de l\'existant']);
+    if (isCorse) vig.push(['PADDUC', 'espaces remarquables et terres agricoles stratégiques']);
+    if (sups && sups.some(function(x){ return x === 'ac1'; })) vig.push(['Monument historique à proximité', 'avis de l\'architecte des Bâtiments de France']);
+    if (sups && sups.some(function(x){ return /^pm[1-3]/.test(x); })) vig.push(['Plan de prévention des risques', 'zone réglementée sur la parcelle']);
+    if (!noZone && z0) vig.push(['Règles de la zone ' + z0.code, 'hauteur, emprise au sol, reculs, aspect']);
+    vig.push(['Risques et coûts cachés', 'pente, accès, assainissement, réseaux']);
     var found = [
       ['ok', 'Parcelle identifiée au cadastre', fmt(p.contenance) + ' m² · ' + (p.idu || '')],
-      [noZone ? 'warn' : 'ok', 'Document d\'urbanisme', muni.is_rnu ? 'Règlement national d\'urbanisme' : noZone ? 'Document local non publié en ligne' : extra.local ? 'PLU communal : zonage relevé sur le plan officiel de la commune' : 'Document local publié'],
-      [noZone ? 'warn' : 'ok', zl.length > 1 ? 'Zones du PLU' : 'Zone du PLU', zl.length ? zl.join(' · ') : muni.is_rnu ? 'Pas de zonage : règlement national' : 'Zonage non publié en ligne par la commune : à vérifier en mairie'],
-      ['ok', 'Loi Littoral', muni.is_coastline ? 'Commune littorale : la loi s\'applique' : 'Commune non littorale']
+      [noZone ? 'warn' : 'ok', zl.length > 1 ? 'Zones du PLU' : 'Zone du PLU', zl.length ? zl.join(' · ') : muni.is_rnu ? 'Pas de zonage : règlement national' : 'Zonage non publié en ligne par la commune : à vérifier en mairie']
     ];
-    if (extra.mont != null) found.push(['ok', 'Loi Montagne', extra.mont ? 'Commune en zone de montagne : la loi s\'applique' : 'Commune hors zone de montagne']);
-    if (sups) {
-      found.push(['ok', 'Monuments historiques (ABF)', sups.some(function(x){ return x === 'ac1'; }) ? 'Dans les abords d\'un monument : avis de l\'architecte des Bâtiments de France' : 'Hors abords de monument historique recensés']);
-      found.push(['ok', 'Plan de prévention des risques', sups.some(function(x){ return /^pm[1-3]/.test(x); }) ? 'Parcelle concernée par un PPR : règles détaillées dans le rapport' : 'Aucun PPR recensé sur la parcelle']);
-    }
-    var locked = ['Verdict : constructible ou non, et pourquoi', 'Plan de zonage et chapitre officiel du règlement en annexe', 'Règlement de la zone : hauteur, reculs, aspect, avec extraits', 'Surface constructible estimée en m² et plan d\'implantation', (/^2[AB]/.test(String(parcel && parcel.properties && parcel.properties.code_insee || '')) ? 'PADDUC, distance au rivage, loi Montagne' : 'Loi Littoral, distance au rivage, loi Montagne'), 'Risques à la parcelle, arrêtés de catastrophe naturelle', 'Accès, pente, assainissement et fibre', 'Photos aériennes depuis 1950 et permis accordés autour', 'Prix au m² de la commune et ventes de terrains alentour', 'État des risques (ERP) pré-rempli et rapport officiel Géorisques', 'Démarches, délais et interlocuteurs'];
-    var OFF = { unit: { n: 1, u: '14,90 €', t: '14,90 €' }, pack3: { n: 3, u: '11,63 €', t: '34,90 €' }, pack5: { n: 5, u: '9,98 €', t: '49,90 €' }, pack10: { n: 10, u: '8,90 €', t: '89 €' } }, kind = 'unit';
-    var btnTxt = function(){ var o = OFF[kind]; return o.n > 1 ? 'Obtenir ' + o.n + ' rapports complets · ' + o.t : 'Obtenir le rapport complet · ' + o.t; };
+    var locked = ['Verdict détaillé : ce que vous pouvez construire, et pourquoi', 'Plan de zonage et chapitre officiel du règlement en annexe', 'Règlement de la zone : hauteur, reculs, aspect, avec extraits', 'Surface constructible estimée en m² et plan d\'implantation', (/^2[AB]/.test(String(parcel && parcel.properties && parcel.properties.code_insee || '')) ? 'PADDUC, distance au rivage, loi Montagne' : 'Loi Littoral, distance au rivage, loi Montagne'), 'Risques à la parcelle, arrêtés de catastrophe naturelle', 'Accès, pente, assainissement et fibre', 'Photos aériennes depuis 1950 et permis accordés autour', 'Prix au m² de la commune et ventes de terrains alentour', 'État des risques (ERP) pré-rempli et rapport officiel Géorisques', 'Démarches, délais et interlocuteurs'];
+    var OFF = { unit: { n: 1, u: '14,90 €', t: '14,90\u00a0€' }, pack3: { n: 3, u: '11,63 €', t: '34,90 €' }, pack5: { n: 5, u: '9,98 €', t: '49,90 €' }, pack10: { n: 10, u: '8,90 €', t: '89 €' } }, kind = 'unit';
+    var btnTxt = function(){ var o = OFF[kind]; return o.n > 1 ? 'Obtenir ' + o.n + ' rapports complets · ' + o.t : 'Voir ce que je peux construire\u00a0·\u00a0' + o.t; };
     var BTN = btnTxt();
     var opt = function(k, lbl, off, sub){ var o = OFF[k]; return '<label class="v-opt"><input type="radio" name="v-kind" value="' + k + '"' + (k === kind ? ' checked' : '') + '><span class="v-opt-l">' + lbl + (sub ? '<small class="v-opt-s">' + sub + '</small>' : '') + '</span>' + (off ? '<em>' + off + '</em>' : '') + '<b>' + o.u + (o.n > 1 ? '<small>/ rapport</small>' : '') + '</b></label>'; };
-    var OFFER = '<div class="v-offer" role="radiogroup" aria-label="Nombre de rapports"><div class="v-offer-top"><b class="v-offer-u">' + OFF[kind].u + '</b> <span>/ rapport</span><div class="v-offer-t"' + (OFF[kind].n > 1 ? '' : ' hidden') + '>Prix total ' + OFF[kind].t + '</div></div>' +
+    var OFFER = '<details class="v-more"><summary>Plusieurs terrains ? Lots dès 8,90 € le rapport</summary><div class="v-offer" role="radiogroup" aria-label="Nombre de rapports"><div class="v-offer-top"><b class="v-offer-u">' + OFF[kind].u + '</b> <span>/ rapport</span><div class="v-offer-t"' + (OFF[kind].n > 1 ? '' : ' hidden') + '>Prix total ' + OFF[kind].t + '</div></div>' +
       opt('unit', 'Rapport complet', '', 'Environ 45 pages pour décider en toute sécurité') + '<div class="v-opt-sep">Plusieurs biens ? Rapports complets moins chers</div>' + opt('pack3', '3 rapports complets', '−22 %') + opt('pack5', '5 rapports complets', '−33 %') + opt('pack10', '10 rapports complets', '−40 %') +
-      '<p class="v-opt-note">Lots : le premier rapport porte sur cette parcelle, les autres restent sur votre compte, sans limite de durée.</p></div>';
+      '<p class="v-opt-note">Lots : le premier rapport porte sur cette parcelle, les autres restent sur votre compte, sans limite de durée.</p></div></details>';
     resultEl.innerHTML =
       '<div class="v-ref">' + esc(ref) + '</div>' +
       '<span class="v-badge v-found"><i></i>Parcelle trouvée</span>' +
       '<div class="v-title">Votre diagnostic</div>' +
       '<p class="v-other">Ce n\'est pas la bonne parcelle ? Cliquez sur une autre parcelle de la carte.</p>' +
-      '<p class="v-why">Nous avons trouvé cette parcelle et les sources officielles qui la concernent. Le rapport complet répond à la question : peut-on construire, et à quelles conditions ?</p>' +
+      '<div class="v-verdict v-' + verdict[0] + '">' + esc(verdict[1]) + '</div>' +
       '<ul class="v-found-list">' + found.map(function(f){ return '<li>' + (f[0] === 'warn' ? WARNI : OKI) + '<div><strong>' + esc(f[1]) + '</strong><span>' + esc(f[2]) + '</span></div></li>'; }).join('') + '</ul>' +
       (regNonLu ? '<p class="v-disc" style="background:#FBF1E1;border:1.5px solid #E2B66B;border-radius:12px;padding:12px 14px;color:#5A3A06"><strong>À savoir avant de commander.</strong><br>La zone de cette parcelle est connue, mais ' + regNonLu + '. Le rapport donne la zone, les risques, les servitudes, les réseaux et le marché ; pour les règles de construction de la zone (hauteur, reculs, emprise), il renvoie au règlement officiel, sans en faire la lecture détaillée.</p>' : '') + (noZone ? '<p class="v-disc" style="background:#FBF1E1;border:1.5px solid #E2B66B;border-radius:12px;padding:12px 14px;color:#5A3A06"><strong>Attention : la zone de cette parcelle n\'est pas disponible.</strong><br> cette commune dispose d\'un document d\'urbanisme mais ne l\'a pas encore mis en ligne sur le Géoportail de l\'Urbanisme, la plateforme officielle de l\'État. Aucun service ne peut donc lire sa zone automatiquement : elle est à vérifier en mairie (plan de zonage) ou par un certificat d\'urbanisme. Le rapport réunit toutes les autres données officielles de la parcelle (risques, servitudes, PADDUC, lois Littoral et Montagne, accès, réseaux, prix du marché) mais <strong>n\'indiquera pas la zone ni son règlement</strong>.</p>' : '') +
-      '<div class="v-plus"><b>Ce que ce diagnostic ne vous dit pas encore</b><ul><li>Si vous pouvez construire, et à quelles conditions</li><li>Combien de m² vous pouvez construire, et où sur le terrain</li><li>La hauteur, les reculs et l\'aspect imposés par la mairie</li><li>Les risques et les coûts cachés : assainissement, accès, pente</li></ul><span>C\'est ce que contient le rapport complet, envoyé par e-mail en quelques minutes.</span></div>' +
-      OFFER + '<button type="button" class="v-cta v-cta-top buy">' + BTN + '</button><p class="v-buy-err" role="alert"></p>' +
+      '<div class="v-vig"><div class="v-vig-h">' + WARNI + '<b>' + vig.length + ' points à vérifier avant d\'acheter ou de construire</b></div><ul>' + vig.map(function(v){ return '<li><strong>' + esc(v[0]) + '</strong><span>' + esc(v[1]) + ' : ' + BL + '</span></li>'; }).join('') + '</ul><p>Le détail, les règles exactes et leurs conséquences pour votre projet sont dans le rapport complet.</p></div>' +
+      '<button type="button" class="v-cta v-cta-top buy">' + BTN + '</button>' +
+      '<p class="v-reass">Rapport d\'environ 45 pages, envoyé par e-mail en quelques minutes · paiement sécurisé · <a href="/exemple.html">voir un exemple</a></p><p class="v-buy-err" role="alert"></p>' +
+      OFFER +
       (window.TU_VILLE ? '' : '<div class="v-proj v-prof"><b>Vous êtes <span class="v-fac">(facultatif)</span></b><div class="v-chips v-chips-prof" role="radiogroup" aria-label="Vous êtes">' + PROF.map(function(x){ return '<button type="button" role="radio" data-r="' + x[0] + '" aria-checked="' + (x[0] === profil() ? 'true' : 'false') + '" aria-pressed="' + (x[0] === profil() ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></div>') +
       '<div class="v-proj"><b>Quel est votre projet ?</b><span>Le rapport sera présenté pour lui.</span><div class="v-chips" role="group" aria-label="Votre projet">' + PROJ.map(function(x){ return '<button type="button" data-p="' + x[0] + '" aria-pressed="' + (x[0] === projet() ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<ul class="v-locked">' + locked.map(function(t){ return '<li>' + LOCK + '<span>' + esc(t) + '</span><i class="blur" aria-hidden="true">████████</i></li>'; }).join('') + '</ul>' +
       '<button type="button" class="v-cta buy">' + BTN + '</button>' +
-      '<p class="v-buy-note">Rapport complet d\'environ 45 pages, avec sommaire cliquable, envoyé par e-mail en quelques minutes · paiement sécurisé par Stripe<br><a href="/tarifs.html">Professionnels : crédits dès 6,90 € le rapport</a> · <a href="/exemple.html">Voir un exemple</a></p><p class="v-buy-err" role="alert"></p>' +
+      '<p class="v-buy-note">Rapport complet d\'environ 45 pages, avec sommaire cliquable, envoyé par e-mail en quelques minutes · paiement sécurisé par Stripe<br><a href="/tarifs.html">Professionnels : abonnements dès 19,90 € par mois</a> · <a href="/exemple.html">Voir un exemple</a></p><p class="v-buy-err" role="alert"></p>' +
       '<p class="v-disc">Information indicative, établie à partir des sources publiques consultées à la date de la recherche. Elle ne vaut ni certificat d\'urbanisme, ni autorisation, ni avis juridique : seule la mairie peut confirmer la constructibilité de la parcelle.</p>' +
       '<a class="v-owner" href="https://france-cadastre.fr/" target="_blank" rel="noopener">Connaître le propriétaire de cette parcelle <span>via France Cadastre ↗</span></a>';
     var parcelRef = { insee:inseeOf(p), commune:(inseeOf(p) !== p.code_insee ? arrLabel(p) : p.nom_com), section:sec, numero:num };
@@ -626,12 +637,12 @@
     if (A && A.ready) Promise.all([A.account(), A.mairie ? A.mairie() : null]).then(function(v){
       var c = v[0], mr = v[1];
       credits = c ? c.total : 0;
-      if (mr && mr.illimite){ inclus = true; label = 'Générer le rapport complet · compte de démonstration'; setAll(label); if (offerEl) offerEl.hidden = true; return; }
-      if (mr && mr.insee && mr.insee.indexOf(parcelRef.insee) >= 0){ inclus = true; label = 'Générer le rapport complet · inclus dans l\'abonnement de ' + mr.mairie; setAll(label); if (offerEl) offerEl.hidden = true; return; }
+      if (mr && mr.illimite){ inclus = true; label = 'Générer le rapport complet · compte de démonstration'; setAll(label); if (offerEl) offerEl.closest('details').hidden = true; return; }
+      if (mr && mr.insee && mr.insee.indexOf(parcelRef.insee) >= 0){ inclus = true; label = 'Générer le rapport complet · inclus dans l\'abonnement de ' + mr.mairie; setAll(label); if (offerEl) offerEl.closest('details').hidden = true; return; }
       if (mr){ errs.forEach(function(e){ e.textContent = 'Votre abonnement couvre uniquement les parcelles de ' + mr.mairie + '. Cette parcelle est hors de la commune.'; }); }
       if (c && c.membre && !(c.total > 0)){ errs.forEach(function(e){ e.innerHTML = 'Les crédits de ' + esc(c.membre.agence) + ' sont épuisés. <a href="/espace.html" style="color:var(--t);font-weight:700">Demander des crédits à l\'agence</a>'; }); return; }
-      if (c && c.membre){ window.__TU_MEMBRE = c.membre.nom; inclus = true; label = 'Générer le rapport complet · à votre nom, crédits de ' + c.membre.agence; setAll(label); if (offerEl) offerEl.hidden = true; return; }
-      if (credits > 0){ label = 'Générer le rapport complet · 1 rapport (solde : ' + credits + ')'; setAll(label); if (offerEl) offerEl.hidden = true; }
+      if (c && c.membre){ window.__TU_MEMBRE = c.membre.nom; inclus = true; label = 'Générer le rapport complet · à votre nom, crédits de ' + c.membre.agence; setAll(label); if (offerEl) offerEl.closest('details').hidden = true; return; }
+      if (credits > 0){ label = 'Générer le rapport complet · 1 rapport (solde : ' + credits + ')'; setAll(label); if (offerEl) offerEl.closest('details').hidden = true; }
     }).then(function(){
       // Agence : le collaborateur qui demande le rapport (repris dans le tableau de bord)
       if (!(credits > 0 || inclus) || !A.agents) return;
@@ -674,7 +685,7 @@
         return credits > 0 || inclus ? A.generate(parcelRef) : A.checkout(kind, parcelRef);
       }).catch(function(e){
         err.textContent = e && e.code === 'hors_commune' ? 'Cette parcelle est hors de votre commune : elle n\'est pas couverte par l\'abonnement.' : e && e.code === 'solde' ? 'Votre solde de rapports est épuisé.' : 'L\'opération n\'a pas pu aboutir. Réessayez dans un instant.';
-        if (e && e.code === 'solde') { credits = 0; label = BTN; if (offerEl) offerEl.hidden = false; }
+        if (e && e.code === 'solde') { credits = 0; label = BTN; if (offerEl) offerEl.closest('details').hidden = false; }
         setAll(label, false);
       });
     }); });
