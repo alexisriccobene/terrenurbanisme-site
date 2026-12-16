@@ -1,48 +1,34 @@
 {
  "page": "TerrenUrbanisme",
  "instagram": "17841411573365600",
- "controle": "2026-11-27T12:26+01:00",
- "j-2026-11-25 instagram": {
-  "id": "18118258124162553",
-  "media_type": "IMAGE",
-  "permalink": "https://www.instagram.com/p/DgLrJCqkpSk/",
-  "timestamp": "2026-11-25T23:08:06+0000"
- },
- "j-2026-11-25 facebook": {
-  "id": "1391519434046151_122119992531511191",
-  "created_time": "2026-11-25T23:08:12+0000",
-  "permalink_url": "https://www.facebook.com/122115000003511191/posts/122119992531511191"
- },
- "j-2026-11-25 linkedin": "erreur : Meta 400 /urn:li:share:7531494000571379712 : {\"error\":{\"message\":\"Unsupported get request. Object with ID 'urn:li:share:7531494000571379712' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/developer",
- "story-2026-11-21 instagram": {
-  "id": "18112708400239937",
-  "media_type": "IMAGE",
-  "permalink": "https://www.instagram.com/stories/terrenurbanisme/4039000580865124383",
-  "timestamp": "2026-11-26T15:20:15+0000"
- },
- "story-2026-11-21 facebook": "erreur : Meta 400 /1135736559453455 : {\"error\":{\"message\":\"(#100) Tried accessing nonexisting field (id)\",\"type\":\"OAuthException\",\"code\":100,\"fbtrace_id\":\"AnpUtfbrzjyO3KU5KX9qWSC\"}}",
- "j-2026-11-26 instagram": {
-  "id": "18126339413516756",
+ "controle": "2026-12-16T16:22+01:00",
+ "j-2026-12-14 instagram": {
+  "id": "18361875073170532",
   "media_type": "VIDEO",
-  "permalink": "https://www.instagram.com/reel/DgOVvzqTkIy/",
-  "timestamp": "2026-11-26T23:59:09+0000"
+  "permalink": "https://www.instagram.com/reel/Dg97a4bhogf/",
+  "timestamp": "2026-12-15T11:32:39+0000"
  },
- "j-2026-11-26 facebook": {
-  "id": "2685245381934040",
-  "created_time": "2026-11-26T23:59:14+0000",
-  "permalink_url": "/reel/2685245381934040/"
+ "j-2026-12-14 facebook": {
+  "id": "2394829047951655",
+  "created_time": "2026-12-15T11:32:45+0000",
+  "permalink_url": "/reel/2394829047951655/"
  },
- "j-2026-11-26 linkedin": "erreur : Meta 400 /urn:li:ugcPost:7531869273095356416 : {\"error\":{\"message\":\"Unsupported get request. Object with ID 'urn:li:ugcPost:7531869273095356416' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/devel",
- "stories facebook de la page": [
-  {
-   "post_id": "1135736559453455",
-   "status": "published",
-   "creation_time": "1795706421",
-   "media_type": "photo",
-   "url": "https://facebook.com/stories/122107188999511191/UzpfSVNDOjExMzU3MzY1NjYxMjAxMjE=/?view_single=1",
-   "media_id": "122120157027511191"
-  }
- ],
+ "j-2026-12-14 linkedin": "erreur : Meta 400 /urn:li:ugcPost:7538566773097381888 : {\"error\":{\"message\":\"Unsupported get request. Object with ID 'urn:li:ugcPost:7538566773097381888' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/devel",
+ "story-2026-12-10 instagram": "erreur : Meta 400 /17896337850686100 : {\"error\":{\"message\":\"Unsupported get request. Object with ID '17896337850686100' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers.facebook.com/docs/graph-api\",\"",
+ "story-2026-12-10 facebook": "erreur : Meta 400 /1523897759808682 : {\"error\":{\"message\":\"Unsupported get request. Object with ID '1523897759808682' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/developers.facebook.com\\/docs\\/graph-api\"",
+ "j-2026-12-15 instagram": {
+  "id": "18132004748488702",
+  "media_type": "VIDEO",
+  "permalink": "https://www.instagram.com/reel/Dg_1FxlzcuU/",
+  "timestamp": "2026-12-16T05:15:47+0000"
+ },
+ "j-2026-12-15 facebook": {
+  "id": "1184430617315400",
+  "created_time": "2026-12-16T05:15:52+0000",
+  "permalink_url": "/reel/1184430617315400/"
+ },
+ "j-2026-12-15 linkedin": "erreur : Meta 400 /urn:li:ugcPost:7538834306262216704 : {\"error\":{\"message\":\"Unsupported get request. Object with ID 'urn:li:ugcPost:7538834306262216704' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https:\\/\\/devel",
+ "stories facebook de la page": [],
  "linkedin": {
   "page": "TerrenUrbanisme",
   "version_api": "202609",
