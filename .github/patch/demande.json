@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"diagmail.py","demande":"diagnostic par e-mail + relance -10 %"}
+{"fonction":"stripe-webhook","script":"remise10.py","demande":"remise de bienvenue 10 %"}

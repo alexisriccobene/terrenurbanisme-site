@@ -1093,14 +1093,14 @@
     });
   }
 
-  /* 2. Remise de bienvenue de 15 %, envoyée par e-mail */
+  /* 2. Remise de bienvenue de 10 %, envoyée par e-mail */
   var remTimer = null, remParcel = null;
   function remise(parcel){
     if (ls.get('tu_rem_vu')) return;
     ls.set('tu_rem_vu', String(Date.now()));
-    var m = modal('fm-rem', '<div class="fm-ic fm-ic-big">' + ICO.pct + '</div><div class="fm-s1"><h2>Souhaitez-vous recevoir 15 % de remise ?</h2><p>Sur le rapport complet de votre terrain, ou sur un lot de 3, 5 ou 10 rapports.</p><div class="fm-2"><button type="button" class="btn" data-s="oui">Oui</button><button type="button" class="btn ghost" data-s="tard">La garder pour plus tard</button></div><button type="button" class="fm-no" data-close>Non merci, je préfère payer le plein tarif</button></div>' +
-      '<form class="fm-s2" hidden novalidate><h2>−15 % dès maintenant</h2><p>Indiquez votre e-mail : nous vous envoyons votre remise, valable 14 jours.</p><label class="fm-in">' + ICO.mail + '<input type="email" name="email" placeholder="nom@exemple.fr" autocomplete="email" required></label><input type="text" name="site_web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button type="submit" class="btn">Obtenir −15 %</button><p class="fm-err" role="alert"></p><p class="fm-legal">En validant, vous acceptez de recevoir nos e-mails : remise, conseils et offres. Désinscription en un clic. <a href="/confidentialite.html" target="_blank">Confidentialité</a></p></form>' +
-      '<div class="fm-s3" hidden><div class="fm-ic fm-ic-ok">' + ICO.ok + '</div><h2>C\'est envoyé !</h2><p>Votre remise de 15 % vient d\'être envoyée à <b class="fm-to"></b>. Ouvrez l\'e-mail et cliquez sur « Activer ma remise ».</p><button type="button" class="btn" data-close>Fermer</button></div>');
+    var m = modal('fm-rem', '<div class="fm-ic fm-ic-big">' + ICO.pct + '</div><div class="fm-s1"><h2>Souhaitez-vous recevoir 10 % de remise ?</h2><p>Sur le rapport complet de votre terrain, ou sur un lot de 3, 5 ou 10 rapports.</p><div class="fm-2"><button type="button" class="btn" data-s="oui">Oui</button><button type="button" class="btn ghost" data-s="tard">La garder pour plus tard</button></div><button type="button" class="fm-no" data-close>Non merci, je préfère payer le plein tarif</button></div>' +
+      '<form class="fm-s2" hidden novalidate><h2>−10 % dès maintenant</h2><p>Indiquez votre e-mail : nous vous envoyons votre remise, valable 14 jours.</p><label class="fm-in">' + ICO.mail + '<input type="email" name="email" placeholder="nom@exemple.fr" autocomplete="email" required></label><input type="text" name="site_web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button type="submit" class="btn">Obtenir −10 %</button><p class="fm-err" role="alert"></p><p class="fm-legal">En validant, vous acceptez de recevoir nos e-mails : remise, conseils et offres. Désinscription en un clic. <a href="/confidentialite.html" target="_blank">Confidentialité</a></p></form>' +
+      '<div class="fm-s3" hidden><div class="fm-ic fm-ic-ok">' + ICO.ok + '</div><h2>C\'est envoyé !</h2><p>Votre remise de 10 % vient d\'être envoyée à <b class="fm-to"></b>. Ouvrez l\'e-mail et cliquez sur « Activer ma remise ».</p><button type="button" class="btn" data-close>Fermer</button></div>');
     var s1 = m.el.querySelector('.fm-s1'), s2 = m.el.querySelector('.fm-s2'), s3 = m.el.querySelector('.fm-s3');
     m.el.querySelectorAll('[data-s]').forEach(function(b){ b.addEventListener('click', function(){ s1.hidden = true; s2.hidden = false; s2.email.focus(); }); });
     s2.addEventListener('submit', function(e){
@@ -1112,8 +1112,8 @@
       post('remise=1', { email: em, site_web: s2.site_web.value, insee: p.insee, section: p.section, numero: p.numero, commune: p.commune, motif: ls.get('tu_motif') || '' }).then(function(j){
         if (j.ok){ ls.set('tu_email', em); s2.hidden = true; s3.hidden = false; s3.querySelector('.fm-to').textContent = em; if (A() && A().track) A().track('remise', { insee: p.insee }); return; }
         er.textContent = j.error === 'limite' ? 'Trop de demandes depuis cette connexion. Réessayez dans une heure.' : 'L\'envoi n\'a pas abouti. Vérifiez votre adresse et réessayez.';
-        bt.disabled = false; bt.textContent = 'Obtenir −15 %';
-      }).catch(function(){ er.textContent = 'L\'envoi n\'a pas abouti. Réessayez dans un instant.'; bt.disabled = false; bt.textContent = 'Obtenir −15 %'; });
+        bt.disabled = false; bt.textContent = 'Obtenir −10 %';
+      }).catch(function(){ er.textContent = 'L\'envoi n\'a pas abouti. Réessayez dans un instant.'; bt.disabled = false; bt.textContent = 'Obtenir −10 %'; });
     });
   }
   function armRemise(parcel){
