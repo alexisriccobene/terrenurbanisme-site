@@ -17,7 +17,11 @@ jobs:
       - name: Appel
         run: |
           set -euo pipefail
-          OP="${{ github.event.inputs.op }}"; case "$OP" in test|import|etat|sql) ;; *) echo "op invalide"; exit 1;; esac
+          OP="${{ github.event.inputs.op }}"; case "$OP" in test|import|etat|sql|mailtest) ;; *) echo "op invalide"; exit 1;; esac
+          if [ "$OP" = mailtest ]; then
+            curl -s -X POST "https://$REF.supabase.co/functions/v1/stripe-webhook?relance=test&to=contact@terrenurbanisme.com" -H "x-tu-admin: ${{ secrets.TU_ADMIN_KEY }}"; echo
+            curl -s -X POST "https://$REF.supabase.co/functions/v1/stripe-webhook?diagmail=1" -H "Content-Type: application/json" -d '{"email":"contact@terrenurbanisme.com","insee":"2A247","commune":"Porto-Vecchio","section":"I","numero":"1566","surface":"6330","zone":"UVb","v":"U","vig":["littoral","padduc","zone","risques"]}'; echo
+            exit 0; fi
           if [ "$OP" = sql ]; then jq -Rs '{query: .}' .github/sql/q.sql > q.json; curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @q.json; exit 0; fi
           if [ "$OP" = etat ]; then curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d '{"query":"select cible, statut, count(*) n, max(envoye_le) dernier from prospects where envoye_le > now() - interval '\''1 day'\'' group by 1,2"}'; exit 0; fi
           K=$(curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \

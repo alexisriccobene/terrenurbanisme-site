@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"prospection3.py","demande":"prospection e-mails visuels v2"}
+{"fonction":"stripe-webhook","script":"diagmail.py","demande":"diagnostic par e-mail + relance -10 %"}
