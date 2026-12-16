@@ -1,127 +1,39 @@
-// Modèles des e-mails de prospection TerrenUrbanisme (un par cible)
+// Modèles des e-mails de prospection TerrenUrbanisme (un par cible) : courts, visuels, orientés abonnement
 const PROSPECT_TPL = (() => {
   const H = v => String(v == null ? '' : v).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-  const btn = (href, t, ghost) => `<a href="${href}" style="display:inline-block;${ghost ? 'background:#fff;color:#A3462C;border:2px solid #A3462C;padding:12px 22px' : 'background:#A3462C;color:#fff;border:2px solid #A3462C;padding:12px 22px'};text-decoration:none;font-weight:700;font-size:15px;border-radius:12px;margin:0 8px 10px 0">${t}</a>`;
-  const li = a => `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 18px">${a.map(x => `<tr><td valign="top" style="padding:0 10px 9px 0;color:#A3462C;font-weight:800;font-size:15px">✓</td><td style="padding:0 0 9px;font-size:15px;line-height:1.55">${x}</td></tr>`).join('')}</table>`;
-  const P = t => `<p style="font-size:15px;line-height:1.65;margin:0 0 16px">${t}</p>`;
-  const box = t => `<div style="background:#FBF3EF;border-left:4px solid #A3462C;border-radius:10px;padding:14px 18px;margin:0 0 20px;font-size:15px;line-height:1.6">${t}</div>`;
-  const utm = (u, c) => u + (u.includes('?') ? '&' : '?') + 'utm_source=prospection&utm_medium=email&utm_campaign=' + c;
+  const SITE_ = 'https://terrenurbanisme.com';
+  const utm = (u, c) => SITE_ + u + (u.includes('?') ? '&' : '?') + 'utm_source=prospection&utm_medium=email&utm_campaign=' + c;
   const T = {
-    agence: c => ({
-      objet: 'Ce terrain est-il vraiment constructible ? Votre client vous le demandera',
-      pre: 'Rapport d\'urbanisme et avis de valeur à votre nom, prêts en quelques minutes.',
-      eyebrow: 'Agences immobilières',
-      titre: 'Un mandat mal renseigné peut vous coûter la vente',
-      corps: P('Bonjour,') +
-        P('Une servitude oubliée, une zone du PLU mal lue, un terrain en zone inondable : il suffit d\'une information erronée pour qu\'une vente tombe chez le notaire, ou qu\'un acquéreur se retourne contre l\'agence des mois plus tard.') +
-        P('<strong>TerrenUrbanisme</strong> établit en quelques minutes le rapport d\'urbanisme complet de n\'importe quelle parcelle en France : zone et règlement du PLU lus dans le texte, risques, servitudes, loi Littoral et loi Montagne, monuments historiques, réseaux et ventes réelles du secteur.') +
-        `<p style="font-size:15px;font-weight:700;margin:0 0 10px">Et pour votre agence, c'est votre document :</p>` +
-        li(['Votre logo et votre conseiller, avec sa photo, sur la couverture', 'Votre avis de valeur : fiche du bien, prix recommandé, honoraires et prix net vendeur, à côté de notre analyse des ventes', 'Vous choisissez les rubriques montrées au client, puis vous l\'envoyez en un clic, avec une alerte dès qu\'il l\'ouvre', 'Un tableau de bord pour suivre l\'activité de chaque collaborateur']) +
-        box('<strong>1 à 2 heures de recherches site par site, remplacées par 3 minutes.</strong> Abonnement sans engagement : 19,90 € par mois pour 5 rapports, 39,90 € pour 15 rapports, soit 2,66 € le rapport. Les rapports non utilisés se cumulent sur 12 mois. Bien moins qu\'une vente qui échoue.') +
-        `<p style="margin:0 0 8px">${btn(utm('https://terrenurbanisme.com/video-agences.html', 'agences'), 'Voir la vidéo (2 min)')}${btn('https://terrenurbanisme.com/exemple-rapport-agence.pdf', 'Voir un exemple de rapport', true)}</p>` +
-        P('Prêt à l\'essayer sur l\'un de vos mandats ? <a href="' + utm('https://terrenurbanisme.com/tarifs.html', 'agences') + '" style="color:#A3462C;font-weight:700">Créez votre espace agence</a> en deux minutes, ou répondez simplement à ce message.'),
-    }),
-    mandataire: c => ({
-      objet: 'Agent indépendant : un rapport d\'urbanisme à votre nom pour chaque mandat',
-      pre: 'Le niveau de sécurité d\'une grande agence, sans le service juridique.',
-      eyebrow: 'Agents immobiliers indépendants',
-      titre: 'Seul face au client, vous n\'avez pas le droit à l\'erreur',
-      corps: P('Bonjour,') +
-        P('En indépendant, pas de service juridique ni d\'assistante pour vérifier un PLU avant de rentrer un mandat. Pourtant, c\'est votre nom qui engage votre responsabilité si un terrain annoncé constructible ne l\'est pas.') +
-        P('<strong>TerrenUrbanisme</strong> établit en quelques minutes le rapport d\'urbanisme complet de la parcelle : zone et règlement du PLU, risques, servitudes, loi Littoral et loi Montagne, réseaux, ventes réelles du secteur.') +
-        li(['Votre nom, votre photo et vos coordonnées sur la couverture', 'Votre avis de valeur, vos honoraires et le prix net vendeur, à côté de notre analyse du marché', 'L\'envoi au client en un clic, avec une alerte dès qu\'il ouvre le rapport', 'Un document de plus de 40 pages qui vous place au niveau des grandes enseignes']) +
-        box('<strong>3 minutes au lieu d\'une demi-journée de recherches.</strong> Abonnement sans engagement : 19,90 € par mois pour 5 rapports, soit 3,98 € le rapport, et les rapports non utilisés se cumulent sur 12 mois. Le prix d\'un café pour un mandat sécurisé.') +
-        `<p style="margin:0 0 8px">${btn(utm('https://terrenurbanisme.com/video-agences.html', 'mandataires'), 'Voir la vidéo (2 min)')}${btn('https://terrenurbanisme.com/exemple-rapport-agence.pdf', 'Voir un exemple de rapport', true)}</p>` +
-        P('<a href="' + utm('https://terrenurbanisme.com/tarifs.html', 'mandataires') + '" style="color:#A3462C;font-weight:700">Créez votre espace</a> en deux minutes, ou répondez à ce message pour toute question.'),
-    }),
-    mairie: c => ({
-      objet: '« Mon terrain est-il constructible ? » : la réponse, directement sur le site de la mairie',
-      pre: 'Moins d\'appels au service urbanisme, des habitants mieux informés.',
-      eyebrow: 'Communes',
-      titre: 'Votre service urbanisme répond-il chaque jour à la même question ?',
-      corps: P('Madame, Monsieur,') +
-        P('« Mon terrain est-il constructible ? », « Puis-je faire une piscine ? », « Quelle est ma zone ? » : ces appels occupent chaque semaine des heures au service urbanisme. Et un habitant mal informé, c\'est un dossier incomplet, une construction non conforme, parfois un contentieux.') +
-        P('<strong>TerrenUrbanisme</strong> permet à vos habitants d\'obtenir, depuis le site de la mairie, le rapport d\'urbanisme complet de leur parcelle en quelques minutes : zone et règlement du PLU, risques, servitudes, réseaux, démarches à suivre.') +
-        li(['Un bouton « Analyser mon terrain » sur le site de la mairie, ou votre propre bouton avec notre lien', 'Un rapport aux couleurs de la commune : logo et coordonnées de la mairie', 'Un espace mairie pour suivre chaque demande, parcelle par parcelle', 'Les rapports couvrent uniquement les parcelles de votre commune']) +
-        box('<strong>Un service public de plus pour vos habitants, sans recrutement ni développement.</strong> La mise en place prend quelques minutes à votre webmaster, et le stock de rapports s\'adapte au nombre d\'habitants.') +
-        `<p style="margin:0 0 8px">${btn(utm('https://terrenurbanisme.com/video-mairies.html', 'mairies'), 'Voir la vidéo (1 min 20)')}${btn(utm('https://terrenurbanisme.com/mairies.html', 'mairies'), 'Découvrir l\'offre communale', true)}</p>` +
-        P('Nous pouvons vous présenter le service en visioconférence, sur une parcelle de votre commune : répondez simplement à ce message.'),
-    }),
-    notaire: c => ({
-      objet: 'Vente d\'un terrain : tout l\'urbanisme de la parcelle réuni en 3 minutes',
-      pre: 'PLU, servitudes, risques et loi Littoral, avec les sources officielles.',
-      eyebrow: 'Notaires',
-      titre: 'Une information d\'urbanisme incomplète peut remettre une vente en cause',
-      corps: P('Maître,') +
-        P('Un acquéreur qui découvre après la signature qu\'il ne pourra pas construire, une servitude ou une zone de risque passée inaperçue : c\'est la vente qui est contestée, et le devoir de conseil qui est interrogé.') +
-        P('<strong>TerrenUrbanisme</strong> réunit en quelques minutes tout l\'urbanisme d\'une parcelle, partout en France : zone et règlement du PLU lus dans le texte, prescriptions, servitudes d\'utilité publique, risques naturels et technologiques, loi Littoral et loi Montagne, monuments historiques, réseaux et ventes réelles du secteur.') +
-        li(['Un rapport clair à remettre à vos clients, vendeur comme acquéreur', 'Les sources officielles citées et les extraits du règlement de la zone', 'Un complément utile au certificat d\'urbanisme, disponible immédiatement', 'Votre logo et vos coordonnées sur chaque rapport, avec l\'abonnement']) +
-        box('<strong>Une à deux heures de recherches remplacées par 3 minutes.</strong> Abonnement sans engagement : 19,90 € par mois pour 5 rapports, 39,90 € pour 15 rapports, soit 2,66 € le rapport. Les rapports non utilisés se cumulent sur 12 mois. Une dépense sans commune mesure avec l\'enjeu d\'une vente.') +
-        `<p style="margin:0 0 8px">${btn(utm('https://terrenurbanisme.com/exemple.html', 'notaires'), 'Voir un exemple de rapport')}${btn(utm('https://terrenurbanisme.com/notaires.html', 'notaires'), 'Découvrir l\'offre notaires', true)}</p>` +
-        P('Une question, ou un essai sur l\'un de vos dossiers ? Répondez simplement à ce message.'),
-    }),
-    diagnostiqueur: c => ({
-      objet: 'L\'état des risques et l\'urbanisme de la parcelle, prêts en quelques minutes',
-      pre: 'Un service de plus pour vos clients, sans temps de recherche.',
-      eyebrow: 'Diagnostiqueurs immobiliers',
-      titre: 'Vos clients vous posent des questions qui dépassent le diagnostic',
-      corps: P('Bonjour,') +
-        P('« Mon terrain est-il en zone inondable ? », « Puis-je agrandir ? », « Quelle est ma zone du PLU ? » : vos clients attendent des réponses que le diagnostic ne couvre pas. Et une erreur sur l\'état des risques, c\'est votre responsabilité qui est engagée.') +
-        P('<strong>TerrenUrbanisme</strong> établit en quelques minutes le rapport complet de la parcelle : état des risques (ERP) pré-rempli, risques naturels et technologiques, retrait-gonflement des argiles, radon, sismicité, zone et règlement du PLU, servitudes et réseaux.') +
-        li(['Un état des risques pré-rempli à partir des données officielles', 'Toutes les règles d\'urbanisme de la parcelle, expliquées simplement', 'Un document professionnel à remettre à vos clients avec vos diagnostics', 'Votre logo et vos coordonnées sur chaque rapport, avec l\'abonnement']) +
-        box('<strong>Quelques minutes au lieu d\'une heure de recherches</strong>, pour un rapport à partir de 2,66 € avec l\'abonnement sans engagement : 19,90 € par mois pour 5 rapports, 39,90 € pour 15, les rapports non utilisés se cumulant sur 12 mois.') +
-        `<p style="margin:0 0 8px">${btn(utm('https://terrenurbanisme.com/exemple.html', 'diagnostiqueurs'), 'Voir un exemple de rapport')}${btn(utm('https://terrenurbanisme.com/diagnostiqueurs.html', 'diagnostiqueurs'), 'Découvrir l\'offre diagnostiqueurs', true)}</p>` +
-        P('Une question ? Répondez simplement à ce message.'),
-    }),
-    architecte: c => ({
-      objet: 'Avant l\'esquisse : toutes les règles de la parcelle en 3 minutes',
-      pre: 'Zone, emprise, hauteurs, reculs, ABF et risques, dans un seul rapport.',
-      eyebrow: 'Architectes',
-      titre: 'Un projet dessiné sur une règle mal lue, c\'est un permis refusé',
-      corps: P('Bonjour,') +
-        P('Une hauteur maximale mal relevée, un recul oublié, un périmètre de monument historique découvert à l\'instruction : ce sont des semaines de travail à reprendre, un client déçu et des honoraires difficiles à justifier.') +
-        P('<strong>TerrenUrbanisme</strong> réunit en quelques minutes toutes les contraintes de la parcelle : zone et règlement du PLU lus dans le texte (emprise au sol, hauteurs, implantation, aspect extérieur), architecte des Bâtiments de France, loi Littoral et loi Montagne, risques naturels, servitudes et réseaux.') +
-        li(['Les extraits du règlement applicables à la zone, page par page', 'Les périmètres patrimoniaux et les risques qui conditionnent le projet', 'Un rapport clair à partager avec votre client dès le premier rendez-vous', 'Votre logo et vos coordonnées sur chaque rapport, avec l\'abonnement']) +
-        box('<strong>Une à deux heures de lecture de PLU remplacées par 3 minutes</strong>, pour un rapport à partir de 2,66 € avec l\'abonnement sans engagement : 19,90 € par mois pour 5 rapports, 39,90 € pour 15, les rapports non utilisés se cumulant sur 12 mois. Combien vaut une heure de votre temps ?') +
-        `<p style="margin:0 0 8px">${btn(utm('https://terrenurbanisme.com/exemple.html', 'architectes'), 'Voir un exemple de rapport')}${btn(utm('https://terrenurbanisme.com/architectes.html', 'architectes'), 'Découvrir l\'offre architectes', true)}</p>` +
-        P('Une question, ou un essai sur l\'un de vos projets ? Répondez simplement à ce message.'),
-    }),
-    geometre: c => ({
-      objet: 'Division, bornage, implantation : l\'urbanisme de la parcelle en 3 minutes',
-      pre: 'Zone, reculs, accès, servitudes et risques, avant même de vous déplacer.',
-      eyebrow: 'Géomètres-experts',
-      titre: 'Une division de terrain se joue d\'abord dans le règlement du PLU',
-      corps: P('Bonjour,') +
-        P('Une division qui ne respecte pas les règles de la zone, un accès insuffisant, une servitude ignorée : le projet de votre client s\'arrête net, et c\'est souvent vers vous qu\'il se tourne.') +
-        P('<strong>TerrenUrbanisme</strong> réunit en quelques minutes l\'urbanisme complet de la parcelle : zone et règlement du PLU lus dans le texte, implantation et reculs, accès et réseaux, servitudes d\'utilité publique, risques naturels, loi Littoral et loi Montagne.') +
-        li(['Les règles de la zone utiles à la division et à l\'implantation', 'Les servitudes et les risques qui pèsent sur la parcelle', 'Un rapport clair à remettre à votre client avant tout déplacement', 'Votre logo et vos coordonnées sur chaque rapport, avec l\'abonnement']) +
-        box('<strong>Une à deux heures de recherches remplacées par 3 minutes</strong>, pour un rapport à partir de 2,66 € avec l\'abonnement sans engagement : 19,90 € par mois pour 5 rapports, 39,90 € pour 15, les rapports non utilisés se cumulant sur 12 mois.') +
-        `<p style="margin:0 0 8px">${btn(utm('https://terrenurbanisme.com/exemple.html', 'geometres'), 'Voir un exemple de rapport')}${btn(utm('https://terrenurbanisme.com/geometres.html', 'geometres'), 'Découvrir l\'offre géomètres', true)}</p>` +
-        P('Une question ? Répondez simplement à ce message.'),
-    }),
-    expert: c => ({
-      objet: 'Vos expertises : l\'urbanisme de la parcelle analysé en 3 minutes',
-      pre: 'PLU, servitudes, risques et ventes réelles du secteur, dans un seul rapport.',
-      eyebrow: 'Experts immobiliers',
-      titre: 'Une constructibilité mal évaluée fausse toute l\'expertise',
-      corps: P('Bonjour,') +
-        P('Entre un terrain constructible et un terrain qui ne l\'est pas, la valeur peut varier de un à dix. Une servitude, une zone de risque ou une règle du PADDUC oubliée, et c\'est la crédibilité de votre rapport d\'expertise qui est en jeu.') +
-        P('<strong>TerrenUrbanisme</strong> réunit en quelques minutes tout l\'urbanisme de la parcelle : zone et règlement du PLU lus dans le texte, prescriptions, servitudes d\'utilité publique, risques naturels et technologiques, loi Littoral et loi Montagne, monuments historiques, ainsi que les ventes réelles du secteur (DVF).') +
-        li(['Des sources officielles citées, que vous pouvez joindre en annexe de vos expertises', 'Les extraits du règlement de la zone, pour justifier vos hypothèses', 'Les ventes comparables autour de la parcelle', 'Votre logo et vos coordonnées sur chaque rapport, avec l\'abonnement']) +
-        box('<strong>Une à deux heures de recherches remplacées par 3 minutes</strong>, pour un rapport à partir de 2,66 € avec l\'abonnement sans engagement : 19,90 € par mois pour 5 rapports, 39,90 € pour 15, les rapports non utilisés se cumulant sur 12 mois.') +
-        `<p style="margin:0 0 8px">${btn('https://terrenurbanisme.com/exemple-rapport-agence.pdf', 'Voir un exemple de rapport')}${btn(utm('https://terrenurbanisme.com/tarifs.html', 'experts'), 'Voir les abonnements', true)}</p>` +
-        P('Une question, ou une démonstration sur l\'un de vos dossiers ? Répondez simplement à ce message.'),
-    }),
+    agence: { objet: 'Ce terrain est-il constructible ? Répondez en 3 minutes', pre: 'Le rapport d\'urbanisme à votre logo, prêt en 3 minutes. Dès 19,90 € par mois.', eyebrow: 'Agences immobilières', titre: 'Vendez vos terrains en connaissant leur constructibilité', salut: 'Bonjour,', accroche: 'Zone du PLU, risques, servitudes, ventes du secteur : un rapport de 45 pages à votre nom, prêt en 3 minutes.', points: ['Votre logo et votre conseiller en couverture', 'Votre avis de valeur intégré au rapport', 'Envoyé au client en un clic'], page: '/agences-immobilieres.html', label: 'Voir l\'offre agences', camp: 'agences', video: 'agences' },
+    mandataire: { objet: 'Un rapport d\'urbanisme à votre nom pour chaque mandat', pre: 'Le niveau d\'une grande enseigne, dès 19,90 € par mois.', eyebrow: 'Agents immobiliers indépendants', titre: 'Chaque mandat, sécurisé et à votre nom', salut: 'Bonjour,', accroche: 'Zone du PLU, risques, servitudes, ventes du secteur : un rapport de 45 pages à votre nom, prêt en 3 minutes.', points: ['Votre nom, votre photo et vos coordonnées en couverture', 'Votre avis de valeur intégré au rapport', 'Envoyé au client en un clic'], page: '/agences-immobilieres.html', label: 'Voir l\'offre', camp: 'mandataires', video: 'agences' },
+    notaire: { objet: 'Maître, l\'urbanisme d\'un terrain en 3 minutes', pre: 'PLU, servitudes, risques et loi Littoral, sources officielles citées.', eyebrow: 'Notaires', titre: 'Tout l\'urbanisme de la parcelle, avant le compromis', salut: 'Maître,', accroche: 'Zone du PLU, servitudes, risques, loi Littoral : un rapport de 45 pages, sources officielles citées, prêt en 3 minutes.', points: ['Sécurise votre devoir de conseil', 'Complète le certificat d\'urbanisme, sans délai', 'À votre logo, à remettre à vos clients'], page: '/notaires.html', label: 'Voir l\'offre notaires', camp: 'notaires', video: 'rapport' },
+    diagnostiqueur: { objet: 'Un service de plus à facturer à chaque diagnostic', pre: 'Les risques et l\'urbanisme du bien en 3 minutes, dès 19,90 € par mois.', eyebrow: 'Diagnostiqueurs immobiliers', titre: 'Les risques et l\'urbanisme du bien, en 3 minutes', salut: 'Bonjour,', accroche: 'Risques naturels et technologiques, argiles, radon, zone du PLU : un rapport complet à remettre avec vos diagnostics.', points: ['Un service de plus à facturer à vos clients', 'Données officielles, à jour', 'À votre logo et vos coordonnées'], page: '/diagnostiqueurs.html', label: 'Voir l\'offre diagnostiqueurs', camp: 'diagnostiqueurs', video: 'rapport' },
+    architecte: { objet: 'Les règles de la parcelle, avant la première esquisse', pre: 'Emprise, hauteurs, reculs, ABF et risques en 3 minutes.', eyebrow: 'Architectes', titre: 'Le cadre réglementaire du projet, avant la première esquisse', salut: 'Bonjour,', accroche: 'Emprise, hauteurs, reculs, ABF, risques : le règlement de la zone lu pour vous, avec les extraits officiels.', points: ['Extraits du règlement de la zone', 'Surface constructible et esquisse d\'implantation', 'Ensoleillement mois par mois'], page: '/architectes.html', label: 'Voir l\'offre architectes', camp: 'architectes', video: 'rapport' },
+    geometre: { objet: 'Qualifiez un terrain avant de vous déplacer', pre: 'Zone, reculs, accès, servitudes et implantation en 3 minutes.', eyebrow: 'Géomètres-experts', titre: 'Qualifiez chaque terrain avant de vous déplacer', salut: 'Bonjour,', accroche: 'Zone, reculs, accès, servitudes, risques et esquisse d\'implantation : tout l\'urbanisme de la parcelle en 3 minutes.', points: ['Division : règles de la zone et accès vérifiés', 'Surface constructible et esquisse d\'implantation', 'À votre logo, à remettre au client'], page: '/geometres.html', label: 'Voir l\'offre géomètres', camp: 'geometres', video: 'rapport' },
+    expert: { objet: 'Vos expertises : l\'urbanisme de la parcelle en 3 minutes', pre: 'PLU, servitudes, risques et ventes réelles du secteur.', eyebrow: 'Experts immobiliers', titre: 'Une constructibilité bien évaluée, une expertise solide', salut: 'Bonjour,', accroche: 'Zone du PLU, servitudes, risques et ventes comparables du secteur : un rapport de 45 pages, sources officielles citées.', points: ['Sources officielles à joindre en annexe', 'Extraits du règlement pour justifier vos hypothèses', 'Ventes comparables autour de la parcelle'], page: '/tarifs.html#pro', label: 'Voir les abonnements', camp: 'experts', video: 'rapport' },
+    mairie: { objet: '« Mon terrain est-il constructible ? » : la réponse, sur le site de la mairie', pre: 'Moins d\'appels au service urbanisme, des habitants mieux informés.', eyebrow: 'Communes', titre: 'Le rapport d\'urbanisme de chaque parcelle, depuis le site de la mairie', salut: 'Madame, Monsieur,', accroche: 'Vos habitants obtiennent en quelques minutes le rapport complet de leur parcelle, aux couleurs de la commune.', points: ['Moins d\'appels au service urbanisme', 'Logo et coordonnées de la mairie', 'Un espace pour suivre chaque demande'], page: '/mairies.html', label: 'Découvrir l\'offre communale', camp: 'mairies', video: 'mairies', mairie: true },
   };
+  const btn = (href, t) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 26px"><tr><td align="center" style="background:#A3462C;border-radius:14px"><a href="${href}" style="display:block;padding:16px 20px;color:#ffffff;text-decoration:none;font-weight:700;font-size:17px">${t}</a></td></tr></table>`;
+  const img = (href, src, alt, r) => `<a href="${href}" style="display:block;text-decoration:none"><img src="${SITE_}${src}" width="540" alt="${H(alt)}" style="display:block;width:100%;max-width:540px;height:auto;border:0;border-radius:${r || 14}px"></a>`;
   function build(cible, c) {
-    const t = (T[cible] || T.agence)(c || {});
-    const stop = c && c.stop ? c.stop : '#';
-    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${H(t.objet)}</title></head><body style="margin:0;background:#F9F2EE;font-family:Helvetica,Arial,sans-serif;color:#2A1D17"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${H(t.pre)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F9F2EE;padding:28px 12px"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border:1px solid #EFE6DF;border-radius:18px;overflow:hidden">
-<tr><td style="background:#2A1D17;padding:20px 30px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td><img src="https://terrenurbanisme.com/apple-touch-icon.png" width="36" height="36" alt="" style="display:block;border-radius:9px"></td><td style="padding-left:12px;font-size:18px;font-weight:700;color:#F6EEE9">TerrenUrbanisme</td></tr></table></td></tr>
-<tr><td style="padding:28px 30px 8px"><p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A3462C">${H(t.eyebrow)}</p><h1 style="font-size:24px;line-height:1.3;margin:0 0 18px">${H(t.titre)}</h1>${t.corps}
-<p style="font-size:15px;line-height:1.6;margin:8px 0 4px">Bien cordialement,</p><p style="font-size:15px;line-height:1.5;margin:0 0 24px"><strong>L'équipe TerrenUrbanisme</strong><br><span style="font-size:13.5px;color:#6E625A">Rapports d'urbanisme pour les professionnels de l'immobilier et les communes</span></p></td></tr>
-<tr><td style="padding:18px 30px 22px;background:#FBF8F6;border-top:1px solid #EFE6DF;font-size:12.5px;line-height:1.7;color:#8A7D74"><a href="https://terrenurbanisme.com/?utm_source=prospection&amp;utm_medium=email" style="color:#A3462C;font-weight:700;text-decoration:none">terrenurbanisme.com</a> · contact@terrenurbanisme.com<br>TerrenUrbanisme · SIREN 898 332 473<br>Vous recevez ce message en tant que professionnel. <a href="${stop}" style="color:#8A7D74">Ne plus recevoir nos messages</a></td></tr></table></td></tr></table></body></html>`;
-    const txt = (t.corps.replace(/<br>/g, '\n').replace(/<\/p>|<\/tr>|<\/div>/g, '\n\n').replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g, '$2 : $1').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/\n{3,}/g, '\n\n').trim()) + '\n\nBien cordialement,\nL\'équipe TerrenUrbanisme\ncontact@terrenurbanisme.com · terrenurbanisme.com\n\nNe plus recevoir nos messages : ' + stop;
+    const t = T[cible] || T.agence; c = c || {};
+    const stop = c.stop || '#';
+    const page = utm(t.page, t.camp), ex = utm('/exemple.html', t.camp), tarifs = utm('/tarifs.html#pro', t.camp);
+    const vid = t.video === 'agences' ? [utm('/video-agences.html', t.camp), '/assets/mail/mail-video-agences.jpg', 'La démonstration en vidéo (2 min)'] : t.video === 'mairies' ? [utm('/video-mairies.html', t.camp), '/assets/videos/mairies.jpg', 'La présentation en vidéo'] : [utm('/video-rapport.html', t.camp), '/assets/mail/mail-video.jpg', 'Le rapport en vidéo'];
+    const pts = t.points.map(x => `<tr><td valign="top" width="26" style="padding:0 0 10px;color:#2E7D4F;font-weight:800;font-size:17px">✓</td><td style="padding:0 0 10px;font-size:16px;font-weight:700;line-height:1.4">${H(x)}</td></tr>`).join('');
+    const prix = t.mairie ? '' : `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#2A1D17;border-radius:16px;margin:0 0 26px"><tr><td align="center" style="padding:26px 22px 8px;color:#F6EEE9"><p style="margin:0 0 4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E8987A;font-weight:700">Abonnement sans engagement</p><p style="margin:0;font-size:34px;font-weight:800;line-height:1.2">Dès 19,90 € <span style="font-size:18px;font-weight:600">/ mois</span></p><p style="margin:8px 0 18px;font-size:14.5px;line-height:1.5;color:#E9DDD5">5&nbsp;rapports par mois · jusqu'à 2,33&nbsp;€ le&nbsp;rapport<br>Rapports non utilisés cumulables sur 12&nbsp;mois</p></td></tr><tr><td style="padding:0 22px 22px">${btn(tarifs, 'Voir les abonnements').replace('margin:0 0 26px', 'margin:0')}</td></tr></table>`;
+    const corps = `<p style="margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#A3462C">${H(t.eyebrow)}</p><h1 style="font-size:26px;line-height:1.25;margin:0 0 12px;color:#2A1D17">${H(t.titre)}</h1><p style="font-size:16px;line-height:1.55;margin:0 0 6px;color:#4A3B33">${H(t.salut)}</p><p style="font-size:16px;line-height:1.55;margin:0 0 20px;color:#4A3B33">${H(t.accroche)}</p>`
+      + `<div style="margin:0 0 18px">${img(ex, '/assets/img/email-exemple-rapport.jpg', 'Exemple de rapport TerrenUrbanisme')}</div>`
+      + btn(page, H(t.label) + ' →')
+      + `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 20px">${pts}</table>`
+      + `<p style="margin:0 0 10px;font-size:17px;font-weight:800;color:#2A1D17">Dans chaque rapport</p><div style="margin:0 0 26px">${img(ex, '/assets/mail/mail-contenu.jpg', 'Zonage, implantation, ensoleillement, verdict')}</div>`
+      + prix
+      + `<div style="margin:0 0 8px">${img(vid[0], vid[1], vid[2])}</div>`;
+    const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${H(t.objet)}</title></head><body style="margin:0;background:#F9F2EE;font-family:Helvetica,Arial,sans-serif;color:#2A1D17"><div style="display:none;max-height:0;overflow:hidden;opacity:0">${H(t.pre)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F9F2EE;padding:20px 8px"><tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#fff;border:1px solid #EFE6DF;border-radius:18px;overflow:hidden">
+<tr><td style="background:#2A1D17;padding:16px 30px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td><img src="${SITE_}/apple-touch-icon.png" width="32" height="32" alt="" style="display:block;border-radius:8px"></td><td style="padding-left:12px;font-size:18px;font-weight:700;color:#F6EEE9">TerrenUrbanisme</td></tr></table></td></tr>
+<tr><td style="padding:26px 30px 18px">${corps}</td></tr>
+<tr><td style="padding:16px 30px 20px;background:#FBF8F6;border-top:1px solid #EFE6DF;font-size:12.5px;line-height:1.7;color:#8A7D74"><a href="${SITE_}/?utm_source=prospection&amp;utm_medium=email" style="color:#A3462C;font-weight:700;text-decoration:none">terrenurbanisme.com</a> · contact@terrenurbanisme.com<br>TerrenUrbanisme · SIREN 898 332 473<br>Vous recevez ce message en tant que professionnel. <a href="${stop}" style="color:#8A7D74">Ne plus recevoir nos messages</a></td></tr></table></td></tr></table></body></html>`;
+    const txt = `${t.salut}\n\n${t.titre}\n\n${t.accroche}\n\n${t.points.map(x => '- ' + x).join('\n')}\n\n${t.label} : ${page}\nExemple de rapport : ${ex}\n` + (t.mairie ? '' : `\nAbonnement sans engagement dès 19,90 € par mois (5 rapports), rapports non utilisés cumulables sur 12 mois : ${tarifs}\n`) + `\nLa vidéo : ${vid[0]}\n\nBien cordialement,\nL'équipe TerrenUrbanisme\ncontact@terrenurbanisme.com · terrenurbanisme.com\n\nNe plus recevoir nos messages : ${stop}`;
     return { objet: t.objet, html, txt };
   }
   return { build, cibles: Object.keys(T) };
