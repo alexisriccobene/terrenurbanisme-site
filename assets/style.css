@@ -1392,3 +1392,19 @@ s.old{color:#E5584B;font-weight:600}
 .v-more summary::-webkit-details-marker{display:none}
 .v-more[open] summary{margin-bottom:6px}
 @media(max-width:600px){.v-chips{gap:6px}.v-chips button{padding:7px 10px;font-size:13px}}
+
+/* Diagnostic : recevoir le résultat par e-mail */
+.v-mail{margin:6px 0 4px}
+.v-mail-f{border:1.5px dashed #D9C4B6;border-radius:14px;padding:14px 16px;background:#FBF8F6}
+.v-mail-f b{display:block;font-size:15px;color:#2A1D17;margin-bottom:10px}
+.v-mail-r{display:flex;gap:8px}
+.v-mail-r input[type=email]{flex:1;min-width:0;font:inherit;font-size:15px;padding:11px 14px;border:1.5px solid #D9C4B6;border-radius:10px;background:#fff;color:#2A1D17}
+.v-mail-r button{font:inherit;font-weight:700;font-size:15px;padding:11px 18px;border:0;border-radius:10px;background:#2A1D17;color:#fff;cursor:pointer;flex:none}
+.v-mail-r button:disabled{opacity:.6}
+.v-mail-err{color:#B3261E;font-size:13px;margin:6px 0 0}
+.v-mail-err:empty{display:none}
+.v-mail-l{font-size:12px;color:#8A7D74;margin:8px 0 0;line-height:1.45}
+.v-mail-l a{color:#8A7D74}
+.v-mail-ok{margin:0;padding:12px 16px;border-radius:12px;background:#E8F3EC;color:#1F6B42;font-size:14.5px}
+.v-mail .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:600px){.v-mail-f{padding:12px}.v-mail-r input[type=email]{font-size:16px}}

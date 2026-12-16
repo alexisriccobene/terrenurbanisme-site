@@ -567,16 +567,16 @@
     var isCorse = /^2[AB]/.test(String(p.code_insee || ''));
     var verdict = noZone ? ['warn', 'Zone à confirmer en mairie'] : muni.is_rnu ? ['warn', 'Règlement national : constructibilité limitée aux parties déjà urbanisées'] : zType === 'U' ? ['ok', 'Zone urbaine : constructible, sous conditions'] : zType === 'AU' ? ['warn', 'Zone à urbaniser : constructible sous conditions d\'ouverture'] : zType === 'A' ? ['non', 'Zone agricole : construction nouvelle très limitée'] : zType === 'N' ? ['non', 'Zone naturelle : construction nouvelle très limitée'] : ['warn', 'Constructibilité à confirmer'];
     var BL = '<i class="blur" aria-hidden="true">████████</i>';
-    var vig = [];
-    if (noZone) vig.push(['Zonage non publié en ligne par la commune', 'la zone est à vérifier en mairie']);
-    if (zl.length > 1) vig.push(['Terrain à cheval sur ' + zl.length + ' zones', 'les règles changent selon la partie du terrain']);
-    if (muni.is_coastline) vig.push(['Loi Littoral', 'bande des 100 m, espaces proches du rivage']);
-    if (extra.mont) vig.push(['Loi Montagne', 'construction en continuité de l\'existant']);
-    if (isCorse) vig.push(['PADDUC', 'espaces remarquables et terres agricoles stratégiques']);
-    if (sups && sups.some(function(x){ return x === 'ac1'; })) vig.push(['Monument historique à proximité', 'avis de l\'architecte des Bâtiments de France']);
-    if (sups && sups.some(function(x){ return /^pm[1-3]/.test(x); })) vig.push(['Plan de prévention des risques', 'zone réglementée sur la parcelle']);
-    if (!noZone && z0) vig.push(['Règles de la zone ' + z0.code, 'hauteur, emprise au sol, reculs, aspect']);
-    vig.push(['Risques et coûts cachés', 'pente, accès, assainissement, réseaux']);
+    var vig = [], vigC = [];
+    if (noZone){ vig.push(['Zonage non publié en ligne par la commune', 'la zone est à vérifier en mairie']); vigC.push('nopub'); }
+    if (zl.length > 1){ vig.push(['Terrain à cheval sur ' + zl.length + ' zones', 'les règles changent selon la partie du terrain']); vigC.push('multi' + zl.length); }
+    if (muni.is_coastline){ vig.push(['Loi Littoral', 'bande des 100 m, espaces proches du rivage']); vigC.push('littoral'); }
+    if (extra.mont){ vig.push(['Loi Montagne', 'construction en continuité de l\'existant']); vigC.push('montagne'); }
+    if (isCorse){ vig.push(['PADDUC', 'espaces remarquables et terres agricoles stratégiques']); vigC.push('padduc'); }
+    if (sups && sups.some(function(x){ return x === 'ac1'; })){ vig.push(['Monument historique à proximité', 'avis de l\'architecte des Bâtiments de France']); vigC.push('ac1'); }
+    if (sups && sups.some(function(x){ return /^pm[1-3]/.test(x); })){ vig.push(['Plan de prévention des risques', 'zone réglementée sur la parcelle']); vigC.push('ppr'); }
+    if (!noZone && z0){ vig.push(['Règles de la zone ' + z0.code, 'hauteur, emprise au sol, reculs, aspect']); vigC.push('zone'); }
+    vig.push(['Risques et coûts cachés', 'pente, accès, assainissement, réseaux']); vigC.push('risques');
     var found = [
       ['ok', 'Parcelle identifiée au cadastre', fmt(p.contenance) + ' m² · ' + (p.idu || '')],
       [noZone ? 'warn' : 'ok', zl.length > 1 ? 'Zones du PLU' : 'Zone du PLU', zl.length ? zl.join(' · ') : muni.is_rnu ? 'Pas de zonage : règlement national' : 'Zonage non publié en ligne par la commune : à vérifier en mairie']
@@ -602,6 +602,7 @@
       '<div class="v-proj"><b>Quel est votre projet ?</b><span>Le rapport sera présenté pour lui.</span><div class="v-chips" role="group" aria-label="Votre projet">' + PROJ.map(function(x){ return '<button type="button" data-p="' + x[0] + '" aria-pressed="' + (x[0] === projet() ? 'true' : 'false') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' +
       '<button type="button" class="v-cta v-cta-top buy">' + BTN + '</button>' +
       '<p class="v-reass">Rapport d\'environ 45 pages, envoyé par e-mail en quelques minutes · paiement sécurisé · <a href="/exemple.html">voir un exemple</a></p><p class="v-buy-err" role="alert"></p>' +
+      '<div class="v-mail"></div>' +
       OFFER +
       '<ul class="v-locked">' + locked.map(function(t){ return '<li>' + LOCK + '<span>' + esc(t) + '</span><i class="blur" aria-hidden="true">████████</i></li>'; }).join('') + '</ul>' +
       '<button type="button" class="v-cta buy">' + BTN + '</button>' +
@@ -611,6 +612,7 @@
     var parcelRef = { insee:inseeOf(p), commune:(inseeOf(p) !== p.code_insee ? arrLabel(p) : p.nom_com), section:sec, numero:num };
     if (projet()) parcelRef.projet = projet();
     if (profil()) parcelRef.profil = profil();
+    if (window.TUDiagMail && !window.TU_VILLE) window.TUDiagMail(resultEl.querySelector('.v-mail'), { insee: parcelRef.insee, commune: parcelRef.commune, section: sec, numero: num, surface: p.contenance, zone: z0 ? z0.code : '', v: noZone ? 'noz' : muni.is_rnu ? 'rnu' : (zType || 'x'), vig: vigC });
     resultEl.querySelectorAll('.v-chips-prof button').forEach(function(b){ b.addEventListener('click', function(){
       var v = b.getAttribute('data-r');
       resultEl.querySelectorAll('.v-chips-prof button').forEach(function(x){ var on = x === b; x.setAttribute('aria-pressed', on ? 'true' : 'false'); x.setAttribute('aria-checked', on ? 'true' : 'false'); });
@@ -1083,7 +1085,7 @@
           var chip = map && map[2] && document.querySelector('.v-chips button[data-p="' + map[2] + '"]');
           if (chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
           if (A() && A().track) A().track('motif', { insee: parcel && parcel.insee, motif: v });
-          if (v === 'pro'){ var r = document.getElementById('result'); if (r && !r.querySelector('.v-pro-hint')){ var d = document.createElement('p'); d.className = 'v-pro-hint'; d.innerHTML = 'Professionnel : <a href="/tarifs.html#pro">dès 7,90 € le rapport, à votre marque</a>'; var o = r.querySelector('.v-offer'); if (o) o.parentNode.insertBefore(d, o); } }
+          if (v === 'pro'){ var r = document.getElementById('result'); if (r && !r.querySelector('.v-pro-hint')){ var d = document.createElement('p'); d.className = 'v-pro-hint'; d.innerHTML = 'Professionnel : <a href="/tarifs.html#pro">abonnements dès 19,90 € par mois, à votre marque</a>'; var o = r.querySelector('.v-offer'); if (o) o.parentNode.insertBefore(d, o); } }
         }
         var off = document.querySelector('#result .v-offer'); if (off) off.scrollIntoView({ behavior: 'smooth', block: 'center' });
         res(v);
@@ -1132,6 +1134,24 @@
       c.rpc('enregistrer_lead', { p_email: em, p_source: src, p_kind: kind || null, p_parcelle: parcel ? { insee: parcel.insee, section: parcel.section, numero: parcel.numero, commune: parcel.commune } : null, p_offres: !!offres }).then(function(){}, function(){});
     } catch (e) {}
   }
+  /* Diagnostic : recevoir le résultat par e-mail (puis une relance si pas d'achat) */
+  window.TUDiagMail = function(box, d){
+    if (!box) return;
+    box.innerHTML = '<form class="v-mail-f" novalidate><b>Pas encore décidé&nbsp;? Recevez ce diagnostic par e-mail</b><div class="v-mail-r"><input type="email" name="email" placeholder="votre@email.fr" autocomplete="email" aria-label="Votre e-mail" required><input type="text" name="site_web" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true"><button type="submit">Recevoir</button></div><p class="v-mail-err" role="alert"></p><p class="v-mail-l">En validant, vous recevez ce diagnostic et nos offres par e-mail. Désinscription en un clic. <a href="/confidentialite.html" target="_blank">Confidentialité</a></p></form>';
+    var f = box.querySelector('form'), er = box.querySelector('.v-mail-err'), bt = f.querySelector('button');
+    if (ls.get('tu_email')) f.email.value = ls.get('tu_email');
+    f.addEventListener('submit', function(e){
+      e.preventDefault(); var em = f.email.value.trim();
+      if (!EMAIL.test(em)){ er.textContent = 'Indiquez une adresse e-mail valide.'; return; }
+      er.textContent = ''; bt.disabled = true; bt.textContent = 'Envoi…';
+      lead(em, 'diagnostic', null, d, true);
+      post('diagmail=1', { email: em, site_web: f.site_web.value, insee: d.insee, commune: d.commune, section: d.section, numero: d.numero, surface: d.surface, zone: d.zone, v: d.v, vig: d.vig }).then(function(j){
+        if (j.ok){ ls.set('tu_email', em); box.innerHTML = '<p class="v-mail-ok">C\'est envoyé à <b>' + esc(em) + '</b>. Pensez à regarder dans les courriers indésirables.</p>'; if (A() && A().track) A().track('diag_mail', { insee: d.insee }); return; }
+        er.textContent = j.error === 'limite' ? 'Trop de demandes pour le moment. Réessayez dans une heure.' : 'L\'envoi n\'a pas abouti. Vérifiez votre adresse et réessayez.';
+        bt.disabled = false; bt.textContent = 'Recevoir';
+      }).catch(function(){ er.textContent = 'L\'envoi n\'a pas abouti. Réessayez dans un instant.'; bt.disabled = false; bt.textContent = 'Recevoir'; });
+    });
+  };
   /* 3. Avant le paiement : où envoyer le rapport ? (e-mail, Google) */
   function emailStep(kind, parcel, rem){
     return new Promise(function(res){
