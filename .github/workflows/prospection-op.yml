@@ -1,0 +1,23 @@
+name: Prospection (essai, import)
+on:
+  workflow_dispatch:
+    inputs:
+      op: { description: 'test ou import', required: true, default: 'test' }
+permissions:
+  contents: read
+jobs:
+  op:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+    steps:
+      - name: Appel
+        run: |
+          set -euo pipefail
+          OP="${{ github.event.inputs.op }}"; case "$OP" in test|import) ;; *) echo "op invalide"; exit 1;; esac
+          K=$(curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            -d '{"query":"select cle as k from prospection_cfg where id = 1"}' | jq -r '.[0].k')
+          echo "::add-mask::$K"
+          curl -s -m 280 "https://$REF.supabase.co/functions/v1/stripe-webhook?prospection=$OP&k=$K" | jq -c '{ok, lignes, envoyes, error, fait}'
