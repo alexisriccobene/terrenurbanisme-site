@@ -10,4 +10,4 @@ assert seg.count(k) == 1
 seg = seg.replace(k, "const r: any = { email, ip, taux: 10, motif:")
 s = s[:a] + seg + s[b:]
 assert '15 %' not in s[a:a+len(seg)] and '15&nbsp;%' not in s[a:a+len(seg)]
-open(p, 'w', encoding='utf-8').write(s); print('remise 10 % : %d mentions corrigées' % n)
+open(p, 'w', encoding='utf-8').write(s); print('remise a 10 pour cent :', n, 'mentions')
