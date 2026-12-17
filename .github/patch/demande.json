@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"terrains2.py","demande":"apercu terrains via rpc"}
+{"fonction":"stripe-webhook","script":"terrains3.py","demande":"liste complete terrains"}

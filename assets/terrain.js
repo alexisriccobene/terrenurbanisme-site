@@ -3,7 +3,7 @@
   var FN = 'https://nmoigruxnhsidrhqtzid.supabase.co/functions/v1/stripe-webhook';
   var $ = function(i){ return document.getElementById(i); }, esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var fmt = function(n){ return Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' '); };
-  var com = null, inp = $('tt-com'), sug = $('tt-sug'), tmr, map, layer;
+  var last = null, com = null, inp = $('tt-com'), sug = $('tt-sug'), tmr, map, layer;
   var q = new URLSearchParams(location.search);
   inp.addEventListener('input', function(){
     com = null; clearTimeout(tmr); var v = inp.value.trim(); if (v.length < 2){ sug.hidden = true; return; }
@@ -19,11 +19,13 @@
     e.preventDefault(); $('tt-err').textContent = '';
     if (!com){ $('tt-err').textContent = 'Choisissez une commune dans la liste.'; return; }
     var b = this.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Recherche…';
-    fetch(FN + '?terrains=apercu', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '' }, body: JSON.stringify({ insee: com.code, rayon: $('tt-r').value, smin: $('tt-min').value, smax: $('tt-max').value, type: $('tt-t').value }) })
+    last = { insee: com.code, nom: com.nom, rayon: $('tt-r').value, smin: $('tt-min').value, smax: $('tt-max').value, type: $('tt-t').value };
+    fetch(FN + '?terrains=apercu', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '' }, body: JSON.stringify(last) })
       .then(function(r){ return r.json(); }).then(show).catch(function(){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; })
-      .then(function(){ b.disabled = false; b.textContent = 'Rechercher'; });
+      .then(function(){ b.disabled = false; b.textContent = 'Rechercher'; if (auto){ auto = false; unlock(); } });
   });
   function show(j){
+    full = null; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dl').hidden = true;
     var res = $('tt-res'), vide = $('tt-vide'); res.hidden = true; vide.hidden = true;
     if (!j || !j.ok){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; return; }
     if (!j.couvert || !j.total){ vide.hidden = false; vide.innerHTML = j.couvert ? 'Aucun terrain ne correspond à ces critères. Élargissez le rayon ou la surface.' : '<b>' + esc(com.nom) + '</b> : la recherche couvre pour l\'instant la Corse, et uniquement les communes dont le zonage est publié. Élargissez le rayon pour inclure les communes voisines.'; return; }
@@ -33,14 +35,72 @@
     $('tt-sub').textContent = fmt(nl) + ' terrain' + (nl > 1 ? 's' : '') + ' nu' + (nl > 1 ? 's' : '') + ' et ' + fmt(nd) + ' terrain' + (nd > 1 ? 's' : '') + ' bâti' + (nd > 1 ? 's' : '') + ' divisible' + (nd > 1 ? 's' : '') + ' · ' + j.communes.length + ' commune' + (j.communes.length > 1 ? 's' : '');
     $('tt-com-l').innerHTML = j.communes.sort(function(a, b){ return (b.libres + b.divisibles) - (a.libres + a.divisibles); }).map(function(c){ return '<li><span>' + esc(c.nom) + (c.km ? ' <small>· ' + c.km + ' km</small>' : '') + '</span><b>' + fmt(c.libres + c.divisibles) + '</b></li>'; }).join('');
     $('tt-ex').innerHTML = j.exemples.map(function(x){ return '<tr><td><span class="tt-blur"></span></td><td>' + esc(x.commune) + '</td><td>' + fmt(x.surface) + ' m²</td><td>' + esc(x.zone) + '</td><td>' + (x.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(x.libre) + ' m² libres') + '</td><td><span class="tt-blur"></span></td></tr>'; }).join('') + '<tr><td colspan="6" style="color:var(--muet)">… et ' + fmt(Math.max(0, j.total - j.exemples.length)) + ' autres terrains</td></tr>';
-    if (!map){ map = L.map('tt-map', { scrollWheelZoom: false }); L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', { maxZoom: 13, attribution: '© IGN' }).addTo(map); }
+    if (!map){ map = L.map('tt-map', { scrollWheelZoom: false }); L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', { maxZoom: 18, attribution: '© IGN' }).addTo(map); }
+    map.setMaxZoom(13);
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map);
     j.points.forEach(function(p){ L.circle(p, { radius: 450, stroke: false, fillColor: '#A3462C', fillOpacity: .28 }).addTo(layer); });
     var bb = L.latLngBounds(j.points); if (bb.isValid()) map.fitBounds(bb.pad(.15), { maxZoom: 12 }); else map.setView(j.centre, 12);
     setTimeout(function(){ map.invalidateSize(); }, 50);
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  $('tt-buy').addEventListener('click', function(){ alertBox(); });
-  function alertBox(){ var p = document.querySelector('.tt-note'); p.textContent = 'Le déblocage de la liste ouvre très bientôt. Écrivez-nous à contact@terrenurbanisme.com pour être prévenu en premier.'; }
-  if (q.get('commune')){ inp.value = q.get('commune'); }
+  var full = null, auto = false;
+  function token(){ var A = window.TUAuth; return (A && A.client) ? A.client.auth.getSession().then(function(r){ return r.data.session ? r.data.session.access_token : null; }) : Promise.resolve(null); }
+  function note(t){ document.querySelector('.tt-note').textContent = t; }
+  function unlock(){
+    if (!last) return;
+    var bt = $('tt-buy'); bt.disabled = true; bt.textContent = 'Chargement…';
+    token().then(function(tk){
+      if (!tk){
+        var u = '/trouver-mon-terrain.html?c=' + last.insee + '&n=' + encodeURIComponent(last.nom) + '&r=' + last.rayon + '&min=' + (last.smin || '') + '&max=' + (last.smax || '') + '&t=' + last.type + '&liste=1';
+        location.href = '/connexion.html?redirect=' + encodeURIComponent(u); return;
+      }
+      return fetch(FN + '?terrains=liste', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '', Authorization: 'Bearer ' + tk }, body: JSON.stringify(last) })
+        .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
+        .then(function(x){
+          if (x.s === 403) return note('Le déblocage de la liste ouvre très bientôt. Écrivez-nous à contact@terrenurbanisme.com pour être prévenu en premier.');
+          if (!x.j || !x.j.ok) return note('La liste n\'a pas pu être chargée. Réessayez dans un instant.');
+          showFull(x.j.liste || []);
+        });
+    }).catch(function(){ note('La liste n\'a pas pu être chargée. Réessayez dans un instant.'); })
+      .then(function(){ bt.disabled = false; bt.textContent = 'Débloquer la liste'; });
+  }
+  function ref(r){ return r.section + ' ' + r.numero; }
+  function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
+  function proprio(r){
+    if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<br><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">SIREN ' + esc(r.pm_siren) + '</a>' : '');
+    return '<span class="tt-part">Particulier</span><br><a class="tt-fc" href="https://www.france-cadastre.fr/" target="_blank" rel="noopener" data-ref="' + esc(r.commune + ' · section ' + r.section + ' · parcelle ' + r.numero) + '">Demander sur France Cadastre</a>';
+  }
+  function showFull(l){
+    full = l;
+    $('tt-lock').hidden = true; $('tt-h3').textContent = 'Liste complète · ' + fmt(l.length) + ' terrain' + (l.length > 1 ? 's' : ''); $('tt-dl').hidden = false;
+    $('tt-ex').innerHTML = l.map(function(r){
+      return '<tr><td data-l="Référence"><b>' + esc(ref(r)) + '</b><br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
+    }).join('');
+    if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(18);
+    l.forEach(function(r){ L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
+      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a>').addTo(layer); });
+    var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
+    $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  $('tt-ex').addEventListener('click', function(e){
+    var a = e.target.closest('.tt-fc'); if (!a) return;
+    var t = a.dataset.ref; try { navigator.clipboard.writeText(t); } catch (er) {}
+    a.textContent = 'Référence copiée, collez-la sur France Cadastre';
+  });
+  $('tt-dl').addEventListener('click', function(){
+    if (!full) return;
+    var c = function(v){ v = String(v == null ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; };
+    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport']].concat(full.map(function(r){
+      return [r.commune, r.section, r.numero, r.surface, r.surface_libre, r.statut === 'libre' ? 'Terrain nu' : 'Divisible', r.zone, r.pm_nom || 'Particulier', r.pm_siren || '', r.lat, r.lon, 'https://terrenurbanisme.com' + rapport(r)];
+    }));
+    var blob = new Blob(['\ufeff' + rows.map(function(x){ return x.map(c).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'terrains-' + (last ? last.nom : 'liste').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  $('tt-buy').addEventListener('click', unlock);
+  if (q.get('c') && q.get('n')){
+    com = { code: q.get('c'), nom: q.get('n') }; inp.value = q.get('n');
+    if (q.get('r')) $('tt-r').value = q.get('r'); $('tt-min').value = q.get('min') || ''; $('tt-max').value = q.get('max') || ''; if (q.get('t')) $('tt-t').value = q.get('t');
+    auto = q.get('liste') === '1';
+    setTimeout(function(){ $('tt-f').requestSubmit ? $('tt-f').requestSubmit() : $('tt-f').dispatchEvent(new Event('submit', { cancelable: true })); }, 300);
+  } else if (q.get('commune')){ inp.value = q.get('commune'); }
 })();
