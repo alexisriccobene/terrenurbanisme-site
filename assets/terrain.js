@@ -22,10 +22,10 @@
     last = { insee: com.code, nom: com.nom, rayon: $('tt-r').value, smin: $('tt-min').value, smax: $('tt-max').value, type: $('tt-t').value };
     fetch(FN + '?terrains=apercu', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '' }, body: JSON.stringify(last) })
       .then(function(r){ return r.json(); }).then(show).catch(function(){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; })
-      .then(function(){ b.disabled = false; b.textContent = 'Rechercher'; if (auto){ auto = false; unlock(); } });
+      .then(function(){ b.disabled = false; b.textContent = 'Rechercher'; if (auto){ auto = false; unlock(offreAuto); } });
   });
   function show(j){
-    full = null; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dl').hidden = true;
+    full = null; $('tt-acces').textContent = ''; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dl').hidden = true;
     var res = $('tt-res'), vide = $('tt-vide'); res.hidden = true; vide.hidden = true;
     if (!j || !j.ok){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; return; }
     if (!j.couvert || !j.total){ vide.hidden = false; vide.innerHTML = j.couvert ? 'Aucun terrain ne correspond à ces critères. Élargissez le rayon ou la surface.' : '<b>' + esc(com.nom) + '</b> : la recherche couvre pour l\'instant la Corse, et uniquement les communes dont le zonage est publié. Élargissez le rayon pour inclure les communes voisines.'; return; }
@@ -60,28 +60,38 @@
     setTimeout(function(){ map.invalidateSize(); }, 50);
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  var full = null, auto = false;
+  var full = null, auto = false, paye = null, offreAuto = null;
   function token(){ var A = window.TUAuth; return (A && A.client) ? A.client.auth.getSession().then(function(r){ return r.data.session ? r.data.session.access_token : null; }) : Promise.resolve(null); }
   token.em = function(){ var A = window.TUAuth; return A ? A.user().then(function(u){ return u ? u.email : ''; }) : Promise.resolve(''); };
   function note(t){ var n = document.querySelector('.tt-note'); n.textContent = t; n.style.color = '#F6EEE9'; n.style.fontSize = '15px'; n.style.fontWeight = '600'; }
-  function unlock(){
+  function urlRetour(extra){ return '/trouver-mon-terrain.html?c=' + last.insee + '&n=' + encodeURIComponent(last.nom) + '&r=' + last.rayon + '&min=' + (last.smin || '') + '&max=' + (last.smax || '') + '&t=' + last.type + (extra || ''); }
+  function appel(op, corps, tk){
+    return fetch(FN + '?terrains=' + op, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '', Authorization: 'Bearer ' + tk }, body: JSON.stringify(corps) })
+      .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }, function(){ return { s: r.status, j: {} }; }); });
+  }
+  function occupe(on, bt){ [].forEach.call(document.querySelectorAll('.tt-offre button'), function(x){ x.disabled = on; }); if (bt) bt.dataset.t = bt.dataset.t || bt.textContent, bt.textContent = on ? 'Un instant…' : bt.dataset.t; }
+  function unlock(offre, bt){
     if (!last) return;
-    var bt = $('tt-buy'); bt.disabled = true; bt.textContent = 'Chargement…';
+    occupe(true, bt);
     token().then(function(tk){
-      if (!tk){
-        var u = '/trouver-mon-terrain.html?c=' + last.insee + '&n=' + encodeURIComponent(last.nom) + '&r=' + last.rayon + '&min=' + (last.smin || '') + '&max=' + (last.smax || '') + '&t=' + last.type + '&liste=1';
-        location.href = '/connexion.html?redirect=' + encodeURIComponent(u); return;
-      }
-      return fetch(FN + '?terrains=liste', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '', Authorization: 'Bearer ' + tk }, body: JSON.stringify(last) })
-        .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
-        .then(function(x){
-          if (x.s === 403) return token.em().then(function(em){ note('Le déblocage de la liste ouvre très bientôt' + (em ? ' (compte connecté : ' + em + ')' : '') + '. Écrivez-nous à contact@terrenurbanisme.com pour être prévenu en premier.'); });
-          if (x.s === 401) return note('Votre connexion a expiré. Reconnectez-vous, puis relancez la recherche.');
-          if (!x.j || !x.j.ok) return note('La liste n\'a pas pu être chargée. Réessayez dans un instant.');
-          showFull(x.j.liste || []);
-        });
+      if (!tk){ location.href = '/connexion.html?redirect=' + encodeURIComponent(urlRetour('&liste=1' + (offre ? '&offre=' + offre : ''))); return; }
+      var corps = Object.assign({}, last); if (paye){ corps.paye = paye; }
+      return appel('liste', corps, tk).then(function(x){
+        if (x.s === 401) return note('Votre connexion a expiré. Reconnectez-vous, puis relancez la recherche.');
+        if (x.s === 402){
+          if (paye){ paye = null; return note('Votre paiement est en cours de validation. Patientez quelques secondes puis cliquez de nouveau.'); }
+          if (!offre){ $('tt-lock').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+          return appel('paiement', Object.assign({ offre: offre }, last), tk).then(function(y){
+            if (y.j && y.j.url){ location.href = y.j.url; return new Promise(function(){}); }
+            note('Le paiement n\'a pas pu démarrer. Réessayez dans un instant.');
+          });
+        }
+        if (!x.j || !x.j.ok) return note('La liste n\'a pas pu être chargée. Réessayez dans un instant.');
+        if (paye){ paye = null; try { history.replaceState(null, '', urlRetour()); } catch (e) {} }
+        showFull(x.j.liste || [], x.j.acces_jusqu);
+      });
     }).catch(function(){ note('La liste n\'a pas pu être chargée. Réessayez dans un instant.'); })
-      .then(function(){ bt.disabled = false; bt.textContent = 'Débloquer la liste'; });
+      .then(function(){ occupe(false, bt); });
   }
   function fond(sat){ var a = sat ? fSat : fPlan, b = sat ? fPlan : fSat; if (map.hasLayer(b)) map.removeLayer(b); if (!map.hasLayer(a)) a.addTo(map); if (map.hasLayer(fCad)) fCad.bringToFront(); }
   function majFond(){ var d = document.querySelector('.tt-fond'); if (!d) return; var sat = map.hasLayer(fSat);
@@ -92,7 +102,7 @@
     if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<div class="tt-acts"><a class="tt-b tt-b2 tt-bleu" href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">Voir la société · SIREN ' + esc(r.pm_siren) + '</a></div>' : '');
     return '<span class="tt-part">Particulier</span><div class="tt-acts"><button type="button" class="tt-b tt-b2 tt-fc">Identifier le propriétaire sur France Cadastre</button></div>';
   }
-  function showFull(l){
+  function showFull(l, fin){
     full = l; sel = null;
     $('tt-lock').hidden = true; $('tt-dl').hidden = false; $('tt-flt').hidden = false;
     var cs = {}; l.forEach(function(r){ cs[r.commune] = 1; });
@@ -101,7 +111,7 @@
     mk = []; l.forEach(function(r, i){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
       .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').on('click', function(){ choisir(i, true); }).addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
-    render();
+    $('tt-acces').textContent = fin ? 'Accès jusqu\'au ' + new Date(fin).toLocaleDateString('fr-FR') : ''; render();
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   var vue = [];
@@ -166,11 +176,11 @@
     var blob = new Blob(['\ufeff' + rows.map(function(x){ return x.map(c).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'terrains-' + (last ? last.nom : 'liste').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   });
-  $('tt-buy').addEventListener('click', unlock);
+  [].forEach.call(document.querySelectorAll('.tt-offre button'), function(bt){ bt.addEventListener('click', function(){ unlock(bt.dataset.offre, bt); }); });
   if (q.get('c') && q.get('n')){
     com = { code: q.get('c'), nom: q.get('n') }; inp.value = q.get('n');
     if (q.get('r')) $('tt-r').value = q.get('r'); $('tt-min').value = q.get('min') || ''; $('tt-max').value = q.get('max') || ''; if (q.get('t')) $('tt-t').value = q.get('t');
-    auto = q.get('liste') === '1';
+    auto = q.get('liste') === '1'; paye = /^cs_[A-Za-z0-9_]+$/.test(q.get('paye') || '') ? q.get('paye') : null; offreAuto = /^(liste|pack)$/.test(q.get('offre') || '') ? q.get('offre') : null;
     setTimeout(function(){ $('tt-f').requestSubmit ? $('tt-f').requestSubmit() : $('tt-f').dispatchEvent(new Event('submit', { cancelable: true })); }, 300);
   } else if (q.get('commune')){ inp.value = q.get('commune'); }
 })();

@@ -47,7 +47,7 @@
   <div id="tt-map" class="tt-map" aria-label="Carte des secteurs"></div>
   <div class="tt-side"><h3>Par commune</h3><ul id="tt-com-l" class="tt-cl"></ul></div>
  </div>
- <div class="tt-lh"><h3 class="tt-h3" id="tt-h3">Aperçu de la liste</h3><button class="btn ghost" type="button" id="tt-dl" hidden>Télécharger (Excel)</button></div>
+ <div class="tt-lh"><div><h3 class="tt-h3" id="tt-h3">Aperçu de la liste</h3><small id="tt-acces" class="tt-acces"></small></div><button class="btn ghost" type="button" id="tt-dl" hidden>Télécharger (Excel)</button></div>
  <div class="tt-flt" id="tt-flt" hidden>
   <label><span>Trier par</span><select id="f-tri"><option value="sa">Surface croissante</option><option value="sd">Surface décroissante</option><option value="ld">Surface libre décroissante</option><option value="co">Commune</option></select></label>
   <label><span>Commune</span><select id="f-com"></select></label>
@@ -60,7 +60,10 @@
  <div class="tt-lock" id="tt-lock">
   <b>Débloquez la liste complète</b>
   <ul><li>La référence cadastrale et la position exacte de chaque terrain</li><li>La surface, la zone du PLU et ce qu'on peut y construire</li><li>Le propriétaire quand c'est une société, ou l'accès direct à France Cadastre</li><li>Le rapport d'urbanisme détaillé de chaque terrain, à commander en un clic</li></ul>
-  <button class="btn" type="button" id="tt-buy">Débloquer la liste</button>
+  <div class="tt-offres">
+   <div class="tt-offre tt-star"><span class="tt-badge">Meilleure offre</span><b>Liste + rapport d'urbanisme</b><p class="tt-prix">24,90 €<s>34,80 €</s></p><p>Toute la liste du secteur pendant 30 jours, et le rapport complet du terrain qui vous plaît.</p><button class="btn" type="button" data-offre="pack">Débloquer avec le rapport</button></div>
+   <div class="tt-offre"><b>Liste complète</b><p class="tt-prix">19,90 €</p><p>Tous les terrains du secteur pendant 30 jours, avec l'export Excel.</p><button class="btn ghost" type="button" data-offre="liste">Débloquer la liste</button></div>
+  </div>
   <p class="tt-note">Liste établie à partir du cadastre et du PLU en vigueur. Elle ne vaut pas certificat d'urbanisme : vérifiez chaque terrain avec son rapport.</p>
  </div>
 </div>
@@ -156,9 +159,17 @@
 .tt-box .tt-f .btn{height:58px;font-size:18px;padding:0 28px;border-radius:14px;box-shadow:0 10px 24px rgba(163,70,44,.4)}
 .tt-box-n{margin:12px 0 0;font-size:13.5px;color:#6B5A50}
 .tt-hero{padding-block:56px 72px}
+.tt-offres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:6px 0 4px}
+.tt-offre{position:relative;background:#3A2B23;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.tt-offre b{font-size:18px}.tt-offre p{margin:0;color:#E9DDD5}.tt-offre .btn{margin-top:auto;align-self:flex-start}
+.tt-offre .btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6)}
+.tt-prix{font-size:30px;font-weight:800;color:#fff!important;margin:4px 0!important}.tt-prix s{font-size:16px;font-weight:600;color:#BFAEA3;margin-left:10px}
+.tt-star{border:2px solid #C98B2B;background:#45332A}.tt-badge{position:absolute;top:-12px;left:18px;background:#C98B2B;color:#2A1D17;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
+.tt-acces{color:#2F7D4A;font-weight:700}
+@media (max-width:700px){.tt-offres{grid-template-columns:1fr}}
 </style>
 <script src="/assets/leaflet.js"></script>
-<script defer src="/assets/terrain.js?v=13"></script>
+<script defer src="/assets/terrain.js?v=14"></script>
 </main>
 <footer><div class="wrap">
 <div class="cols">
