@@ -27,19 +27,20 @@
  <h1>Trouvez les terrains constructibles avant tout le monde</h1>
  <p class="tt-lede">Assez du porte-à-porte, des allers-retours en mairie et des annonces déjà vendues ? Indiquez une commune, un rayon et une surface : nous listons tous les terrains à bâtir, nus ou bâtis divisibles, y compris ceux qui ne sont pas à vendre.</p>
  <ul class="tt-chips"><li><b>Près de 22 000</b> terrains recensés en Corse</li><li><b>Référence cadastrale</b> et position exacte</li><li><b>Propriétaire</b> quand c'est une société</li></ul>
- <div class="tt-pins" aria-hidden="true"><span class="p1">Terrain nu · 1 105 m² · U3</span><span class="p2">Divisible · 5 668 m² libres</span></div>
-</div></section>
-<section class="sec tight tt-sec"><div class="wrap tt">
-<h2 class="tt-h2">Lancez votre recherche</h2>
+ <div class="tt-box"><p class="tt-box-t">Où cherchez-vous votre terrain&nbsp;?</p>
 <form id="tt-f" class="tt-f" novalidate>
  <label class="tt-c"><span>Commune</span><input id="tt-com" type="text" placeholder="Ex. Sotta, Figari, Ajaccio" autocomplete="off" required><ul id="tt-sug" class="tt-sug" hidden></ul></label>
  <label><span>Rayon</span><select id="tt-r"><option value="0">Commune seule</option><option value="5">+ 5 km</option><option value="10" selected>+ 10 km</option><option value="20">+ 20 km</option></select></label>
  <label><span>Surface min. (m²)</span><input id="tt-min" type="number" inputmode="numeric" min="0" step="100" placeholder="500"></label>
  <label><span>Surface max. (m²)</span><input id="tt-max" type="number" inputmode="numeric" min="0" step="100" placeholder="Sans limite"></label>
  <label><span>Type</span><select id="tt-t"><option value="tous">Tous</option><option value="libre">Terrains nus</option><option value="divisible">Terrains bâtis divisibles</option></select></label>
- <button class="btn" type="submit">Rechercher</button>
+ <button class="btn" type="submit">Voir les terrains</button>
  <p class="tt-err" id="tt-err" role="alert"></p>
 </form>
+ <p class="tt-box-n">Le nombre de terrains et la carte s'affichent immédiatement.</p></div>
+ <div class="tt-pins" aria-hidden="true"><span class="p1">Terrain nu · 1 105 m² · U3</span><span class="p2">Divisible · 5 668 m² libres</span></div>
+</div></section>
+<section class="sec tight tt-sec"><div class="wrap tt">
 <div id="tt-res" hidden>
  <div class="tt-head"><div class="tt-n"><b id="tt-tot">0</b><span id="tt-lbl">terrains constructibles trouvés</span></div><p id="tt-sub" class="tt-sub"></p></div>
  <div class="tt-grid">
@@ -126,8 +127,8 @@
 .tt-lede{font-size:clamp(16px,1.6vw,19px);line-height:1.55;max-width:56ch;color:#F3EAE4;margin:0}
 .tt-chips{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:10px}.tt-chips li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:8px 14px;font-size:14px}
 .tt-pins span{position:absolute;background:#fff;color:#2A1D17;font-weight:700;font-size:13.5px;padding:8px 12px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.35)}.tt-pins span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#A3462C;margin-right:8px}.tt-pins .p2::before{background:#C98B2B}
-.tt-pins .p1{right:4%;top:18%}.tt-pins .p2{right:8%;top:58%}
-.tt-sec{margin-top:-28px}.tt-h2{margin:0 0 12px;font-size:22px}
+.tt-pins .p1{right:4%;top:18%}.tt-pins .p2{right:6%;top:40%}
+.tt-sec{margin-top:0;padding-block:0}.tt-sec #tt-res:not([hidden]),.tt-sec #tt-vide:not([hidden]){display:block;margin-block:8px 40px}.tt-h2{margin:0 0 12px;font-size:22px}
 .tt-pitch h2{font-size:clamp(24px,3vw,32px);margin:40px 0 16px;text-wrap:balance}.tt-pitch h2:first-child{margin-top:0}
 .tt-pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tt-pains div{background:#fff;border:1px solid var(--ligne);border-radius:16px;padding:18px}.tt-pains b{font-size:17px}.tt-pains p{margin:6px 0 0;color:var(--muet)}
 .tt-steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.tt-steps li{counter-increment:s;background:#FBF5F1;border-radius:16px;padding:18px}.tt-steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#A3462C;color:#fff;font-weight:800;margin-bottom:10px}.tt-steps b{font-size:17px}.tt-steps p{margin:6px 0 0;color:var(--muet)}
@@ -146,6 +147,15 @@
 #tt-map .leaflet-bar{border:0;border-radius:12px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.25)}#tt-map .leaflet-bar a{background:rgba(29,20,16,.78);color:#fff;border-color:rgba(255,255,255,.15);width:34px;height:34px;line-height:34px}#tt-map .leaflet-bar a:hover{background:#2A1D17}
 #tt-map .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3)}#tt-map .leaflet-popup-content{font-family:inherit;font-size:14px;line-height:1.5}#tt-map .leaflet-popup-content a{color:#A3462C;font-weight:700}
 @media (max-width:640px){.tt-fond{flex-direction:column;align-items:flex-end;gap:6px}}
+.tt-box{margin:34px 0 0;max-width:1180px;background:#fff;color:#2A1D17;border-radius:22px;padding:22px 22px 16px;box-shadow:0 30px 80px rgba(0,0,0,.45);position:relative;z-index:2}
+.tt-box-t{margin:0 0 14px;font-size:clamp(20px,2.2vw,26px);font-weight:800;color:#2A1D17}
+.tt-box .tt-f{border:0;padding:0;background:none;gap:14px}
+.tt-box .tt-f label{font-size:13.5px;color:#6B5A50}
+.tt-box .tt-f input,.tt-box .tt-f select{font-size:17px;height:58px;padding:0 16px;border-radius:14px;border:1.5px solid #E3D6CC;background:#FBF8F6}
+.tt-box .tt-f input:focus,.tt-box .tt-f select:focus{outline:none;border-color:#A3462C;background:#fff;box-shadow:0 0 0 4px rgba(163,70,44,.14)}
+.tt-box .tt-f .btn{height:58px;font-size:18px;padding:0 28px;border-radius:14px;box-shadow:0 10px 24px rgba(163,70,44,.4)}
+.tt-box-n{margin:12px 0 0;font-size:13.5px;color:#6B5A50}
+.tt-hero{padding-block:56px 72px}
 </style>
 <script src="/assets/leaflet.js"></script>
 <script defer src="/assets/terrain.js?v=13"></script>
