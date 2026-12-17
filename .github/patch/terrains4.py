@@ -5,7 +5,8 @@ def rep(a, b):
     global s
     assert s.count(a) == 1, ('ancre', a[:90], s.count(a)); s = s.replace(a, b)
 a = s.index('// ---------- Trouver mon terrain : liste complete')
-b = s.index('// ---------- Trouver mon terrain : aperçu')
+b = s.index('async function terrainsApercu(req: Request) {')
+assert b > a
 CODE = r'''// ---------- Trouver mon terrain : liste complete (acces paye 30 jours, ou comptes de l'equipe) ----------
 const TERRAINS_ACCES = ['contact@terrenurbanisme.com', 'alexisriccobene04@gmail.com'];
 const TERRAINS_OFFRES: Record<string, { montant: number, nom: string }> = {
