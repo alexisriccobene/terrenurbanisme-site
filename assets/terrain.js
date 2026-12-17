@@ -98,8 +98,8 @@
     var cs = {}; l.forEach(function(r){ cs[r.commune] = 1; });
     $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(19);
-    mk = []; l.forEach(function(r){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
-      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').addTo(layer)); });
+    mk = []; l.forEach(function(r, i){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
+      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').on('click', function(){ choisir(i, true); }).addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
     render();
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -124,24 +124,31 @@
   ['f-tri', 'f-com', 'f-typ', 'f-pro'].forEach(function(id){ $(id).addEventListener('change', render); });
   ['f-min', 'f-max'].forEach(function(id){ $(id).addEventListener('input', function(){ clearTimeout(this._t); this._t = setTimeout(render, 300); }); });
   var mk = [], sel = null;
+  function choisir(i, carte){
+    var m = mk[i], r = full && full[i]; if (!m || !r) return;
+    if (sel) sel.setStyle({ radius: 6, color: '#fff', weight: 1.5 });
+    sel = m; m.setStyle({ radius: 11, color: '#2A1D17', weight: 3 }); m.bringToFront();
+    var prev = document.querySelector('tr.tt-on'); if (prev) prev.classList.remove('tt-on');
+    var tr = document.querySelector('tr.tt-row[data-i="' + i + '"]');
+    if (tr){ tr.classList.add('tt-on'); tr.classList.remove('tt-flash'); void tr.offsetWidth; tr.classList.add('tt-flash'); }
+    fond(true); if (!map.hasLayer(fCad)) fCad.addTo(map); majFond();
+    if (carte){
+      if (map.getZoom() < 17) map.flyTo(m.getLatLng(), 18, { duration: .6 });
+      if (tr) setTimeout(function(){ tr.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 250);
+    } else {
+      $('tt-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      map.flyTo(m.getLatLng(), 18, { duration: .8 }); setTimeout(function(){ m.openPopup(); }, 850);
+    }
+    var sc = r.section.length < 2 ? '0' + r.section : r.section, nu = ('000' + r.numero).slice(-4);
+    if (contour){ contour.remove(); contour = null; }
+    fetch('https://apicarto.ign.fr/api/cadastre/parcelle?code_insee=' + r.idu.slice(0, 5) + '&section=' + sc + '&numero=' + nu).then(function(x){ return x.json(); }).then(function(g){
+      if (!g || !g.features || !g.features.length || sel !== m) return;
+      contour = L.geoJSON(g, { interactive: false, style: { color: '#FFD84D', weight: 4, fillColor: '#FFD84D', fillOpacity: .12 } }).addTo(map);
+    }).catch(function(){});
+  }
   $('tt-ex').addEventListener('click', function(e){
     var tr = e.target.closest('tr.tt-row');
-    if (tr && mk.length && !e.target.closest('a') && !e.target.closest('.tt-fc')){
-      var m = mk[+tr.dataset.i]; if (!m) return;
-      if (sel) sel.setStyle({ radius: 6, color: '#fff', weight: 1.5 });
-      sel = m; m.setStyle({ radius: 11, color: '#2A1D17', weight: 3 }); m.bringToFront();
-      var prev = document.querySelector('tr.tt-on'); if (prev) prev.classList.remove('tt-on'); tr.classList.add('tt-on');
-      $('tt-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      fond(true); if (!map.hasLayer(fCad)) fCad.addTo(map); majFond();
-      map.flyTo(m.getLatLng(), 18, { duration: .8 }); setTimeout(function(){ m.openPopup(); }, 850);
-      var r = full[+tr.dataset.i], sc = r.section.length < 2 ? '0' + r.section : r.section, nu = ('000' + r.numero).slice(-4);
-      if (contour){ contour.remove(); contour = null; }
-      fetch('https://apicarto.ign.fr/api/cadastre/parcelle?code_insee=' + r.idu.slice(0, 5) + '&section=' + sc + '&numero=' + nu).then(function(x){ return x.json(); }).then(function(g){
-        if (!g || !g.features || !g.features.length) return;
-        contour = L.geoJSON(g, { interactive: false, style: { color: '#FFD84D', weight: 4, fillColor: '#FFD84D', fillOpacity: .12 } }).addTo(map);
-      }).catch(function(){});
-      return;
-    }
+    if (tr && mk.length && !e.target.closest('a') && !e.target.closest('.tt-fc')){ choisir(+tr.dataset.i, false); return; }
     var a = e.target.closest('.tt-fc'); if (!a) return;
     var tr = a.closest('tr.tt-row'), r = full && tr ? full[+tr.dataset.i] : null; if (!r) return;
     var ins = r.idu.slice(0, 5), f = document.createElement('form');
