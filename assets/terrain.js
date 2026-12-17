@@ -42,9 +42,17 @@
       fSat = L.layerGroup([L.tileLayer(W + 'ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg', { maxZoom: 19, attribution: '© IGN' }), L.tileLayer(W + 'GEOGRAPHICALNAMES.NAMES&FORMAT=image/png', { maxZoom: 19, maxNativeZoom: 18 })]);
       fCad = L.tileLayer.wms('https://data.geopf.fr/wms-r/wms', { layers: 'CADASTRALPARCELS.PARCELLAIRE_EXPRESS', format: 'image/png', transparent: true, version: '1.3.0', minZoom: 15, maxZoom: 19, opacity: .9 });
       fPlan.addTo(map);
-      L.control.layers({ 'Plan': fPlan, 'Satellite': fSat }, { 'Limites cadastrales': fCad }, { position: 'topright', collapsed: false }).addTo(map);
+      var Ctl = L.Control.extend({ options: { position: 'topright' }, onAdd: function(){
+        var d = L.DomUtil.create('div', 'tt-fond');
+        d.innerHTML = '<div class="tt-seg"><button type="button" data-f="plan" class="on">Plan</button><button type="button" data-f="sat">Satellite</button></div><button type="button" class="tt-cad" data-f="cad"><span></span>Cadastre</button>';
+        L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d);
+        d.addEventListener('click', function(e){ var b = e.target.closest('button'); if (!b) return; var f = b.dataset.f;
+          if (f === 'cad'){ if (map.hasLayer(fCad)) map.removeLayer(fCad); else fCad.addTo(map); }
+          else fond(f === 'sat'); majFond(); });
+        return d; } });
+      new Ctl().addTo(map);
     }
-    if (map.hasLayer(fSat)){ map.removeLayer(fSat); fPlan.addTo(map); } if (contour){ contour.remove(); contour = null; }
+    fond(false); if (map.hasLayer(fCad)) map.removeLayer(fCad); majFond(); if (contour){ contour.remove(); contour = null; }
     map.setMaxZoom(13);
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map);
     j.points.forEach(function(p){ L.circle(p, { radius: 450, stroke: false, fillColor: '#A3462C', fillOpacity: .28 }).addTo(layer); });
@@ -75,6 +83,9 @@
     }).catch(function(){ note('La liste n\'a pas pu être chargée. Réessayez dans un instant.'); })
       .then(function(){ bt.disabled = false; bt.textContent = 'Débloquer la liste'; });
   }
+  function fond(sat){ var a = sat ? fSat : fPlan, b = sat ? fPlan : fSat; if (map.hasLayer(b)) map.removeLayer(b); if (!map.hasLayer(a)) a.addTo(map); if (map.hasLayer(fCad)) fCad.bringToFront(); }
+  function majFond(){ var d = document.querySelector('.tt-fond'); if (!d) return; var sat = map.hasLayer(fSat);
+    d.querySelector('[data-f=plan]').classList.toggle('on', !sat); d.querySelector('[data-f=sat]').classList.toggle('on', sat); d.querySelector('.tt-cad').classList.toggle('on', map.hasLayer(fCad)); }
   function ref(r){ return r.section + ' ' + r.numero; }
   function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
   function proprio(r){
@@ -121,7 +132,7 @@
       sel = m; m.setStyle({ radius: 11, color: '#2A1D17', weight: 3 }); m.bringToFront();
       var prev = document.querySelector('tr.tt-on'); if (prev) prev.classList.remove('tt-on'); tr.classList.add('tt-on');
       $('tt-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (map.hasLayer(fPlan)){ map.removeLayer(fPlan); fSat.addTo(map); } if (!map.hasLayer(fCad)) fCad.addTo(map);
+      fond(true); if (!map.hasLayer(fCad)) fCad.addTo(map); majFond();
       map.flyTo(m.getLatLng(), 18, { duration: .8 }); setTimeout(function(){ m.openPopup(); }, 850);
       var r = full[+tr.dataset.i], sc = r.section.length < 2 ? '0' + r.section : r.section, nu = ('000' + r.numero).slice(-4);
       if (contour){ contour.remove(); contour = null; }
