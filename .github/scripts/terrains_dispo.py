@@ -12,7 +12,7 @@ UA = {'User-Agent': 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)'}
 REF = os.environ['REF']; TOK = os.environ['SUPABASE_ACCESS_TOKEN']
 T = Transformer.from_crs(4326, 2154, always_xy=True).transform
 
-def get(u, t=120, raw=False):
+def get(u, t=90, raw=False):
     last = None
     for a in range(4):
         try:
@@ -99,6 +99,8 @@ tot = {'communes': 0, 'sans_zonage': 0, 'libre': 0, 'divisible': 0, 'public': 0,
 for dep in os.environ.get('DEPTS', '2A 2B').split():
     comms = get(f'https://geo.api.gouv.fr/departements/{dep}/communes?fields=code,nom')
     only = os.environ.get('INSEE', '').split()
+    ci, cn = int(os.environ.get('CHUNK', '0')), int(os.environ.get('CHUNKS', '1'))
+    comms = [c for k, c in enumerate(sorted(comms, key=lambda x: x['code'])) if k % cn == ci]
     for c in comms:
         insee, nom = c['code'], c['nom']
         if only and insee not in only: continue
