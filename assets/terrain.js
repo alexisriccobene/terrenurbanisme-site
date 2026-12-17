@@ -69,8 +69,8 @@
   function ref(r){ return r.section + ' ' + r.numero; }
   function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
   function proprio(r){
-    if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<br><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">SIREN ' + esc(r.pm_siren) + '</a>' : '');
-    return '<span class="tt-part">Particulier</span><br><button type="button" class="tt-fc">Identifier le propriétaire sur France Cadastre</button>';
+    if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<div class="tt-acts"><a class="tt-b tt-b2" href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">Voir la société · SIREN ' + esc(r.pm_siren) + '</a></div>' : '');
+    return '<span class="tt-part">Particulier</span><div class="tt-acts"><button type="button" class="tt-b tt-b2 tt-fc">Identifier le propriétaire sur France Cadastre</button></div>';
   }
   function showFull(l){
     full = l; sel = null;
@@ -96,7 +96,7 @@
       if (tri === 'co') return a.commune.localeCompare(b.commune) || a.surface - b.surface; return a.surface - b.surface; });
     $('tt-h3').textContent = 'Liste complète · ' + fmt(vue.length) + ' terrain' + (vue.length > 1 ? 's' : '');
     $('tt-ex').innerHTML = vue.map(function(i){ var r = full[i];
-      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><br><button type="button" class="tt-loc">Voir sur la carte</button> · <a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
+      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><div class="tt-acts"><button type="button" class="tt-b tt-loc">Voir sur la carte</button><a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></div></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
     }).join('') || '<tr><td colspan="6">Aucun terrain avec ces critères.</td></tr>';
     var on = {}; vue.forEach(function(i){ on[i] = 1; });
     mk.forEach(function(m, i){ if (on[i]) { if (!layer.hasLayer(m)) layer.addLayer(m); } else layer.removeLayer(m); });
