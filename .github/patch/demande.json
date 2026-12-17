@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"remise10.py","demande":"remise de bienvenue 10 % (2)"}
+{"fonction":"stripe-webhook","script":"terrains.py","demande":"trouver mon terrain : apercu"}
