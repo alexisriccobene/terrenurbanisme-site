@@ -1,0 +1,20 @@
+name: Visuel terrains (photo aerienne)
+on:
+  workflow_dispatch:
+    inputs:
+      insee: { default: '2A288' }
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+      INSEE: ${{ github.event.inputs.insee }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow && python3 .github/scripts/hero_terrains.py
+      - uses: actions/upload-artifact@v4
+        with: { name: hero, path: /tmp/hero-*.jpg }
