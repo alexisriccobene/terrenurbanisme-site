@@ -1,2 +1,1 @@
-select (select count(*) from auth.users where lower(email) in ('contact@terrenurbanisme.com','alexisriccobene04@gmail.com')) as comptes,
- (select count(*) from terrains_dispo) as total_corse, (select count(distinct insee) from terrains_dispo) as communes
+select split_part(email,'@',2) dom, left(email,4) e, last_sign_in_at from auth.users where last_sign_in_at > now() - interval '3 days' order by last_sign_in_at desc limit 5
