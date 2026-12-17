@@ -1,1 +1,1 @@
-select feu, count(*) n, count(*) filter (where rivage) rivage, count(*) filter (where erc) erc, count(*) filter (where esa) esa, count(*) filter (where ppr) ppr, count(*) filter (where pente>=20) pente from terrains_dispo where statut in ('libre','divisible') group by 1 order by 1
+select commune, count(*) n, round(100.0*avg(ppr::int)) ppr_pct, round(100.0*avg(esa::int)) esa_pct, round(100.0*avg((pente>=20)::int)) pente_pct from terrains_dispo where statut in ('libre','divisible') group by 1 having count(*)>400 order by n desc limit 12
