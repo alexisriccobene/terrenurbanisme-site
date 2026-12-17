@@ -99,7 +99,7 @@
     $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(19);
     mk = []; l.forEach(function(r){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
-      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a>').addTo(layer)); });
+      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
     render();
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -116,7 +116,7 @@
       if (tri === 'co') return a.commune.localeCompare(b.commune) || a.surface - b.surface; return a.surface - b.surface; });
     $('tt-h3').textContent = 'Liste complète · ' + fmt(vue.length) + ' terrain' + (vue.length > 1 ? 's' : '');
     $('tt-ex').innerHTML = vue.map(function(i){ var r = full[i];
-      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><div class="tt-acts"><button type="button" class="tt-b tt-loc">Voir sur la carte</button><a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></div></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
+      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><div class="tt-acts"><button type="button" class="tt-b tt-vert tt-loc">Voir sur la carte</button><a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a></div></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
     }).join('') || '<tr><td colspan="6">Aucun terrain avec ces critères.</td></tr>';
     var on = {}; vue.forEach(function(i){ on[i] = 1; });
     mk.forEach(function(m, i){ if (on[i]) { if (!layer.hasLayer(m)) layer.addLayer(m); } else layer.removeLayer(m); });
@@ -153,7 +153,7 @@
   $('tt-dl').addEventListener('click', function(){
     if (!full) return;
     var c = function(v){ v = String(v == null ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; };
-    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport']].concat(vue.map(function(i){ var r = full[i];
+    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport d\'urbanisme (14,90 €)']].concat(vue.map(function(i){ var r = full[i];
       return [r.commune, r.section, r.numero, r.surface, r.surface_libre, r.statut === 'libre' ? 'Terrain nu' : 'Divisible', r.zone, r.pm_nom || 'Particulier', r.pm_siren || '', r.lat, r.lon, 'https://terrenurbanisme.com' + rapport(r)];
     }));
     var blob = new Blob(['\ufeff' + rows.map(function(x){ return x.map(c).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
