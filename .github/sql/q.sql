@@ -1,1 +1,1 @@
-select (public.terrains_apercu(array['2A288','2A114'], 500, null, array['libre','divisible'])::jsonb - 'points') as r, (select count(*) from terrains_dispo where zone='Carte communale') as cc
+grant execute on function public.terrains_apercu(text[], int, int, text[]) to service_role; select has_function_privilege('service_role','public.terrains_apercu(text[], int, int, text[])','execute') as ok
