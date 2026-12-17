@@ -70,7 +70,7 @@
   function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
   function proprio(r){
     if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<br><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">SIREN ' + esc(r.pm_siren) + '</a>' : '');
-    return '<span class="tt-part">Particulier</span><br><a class="tt-fc" href="https://www.france-cadastre.fr/" target="_blank" rel="noopener" data-ref="' + esc(r.commune + ' · section ' + r.section + ' · parcelle ' + r.numero) + '">Identifier le propriétaire sur France Cadastre</a>';
+    return '<span class="tt-part">Particulier</span><br><button type="button" class="tt-fc">Identifier le propriétaire sur France Cadastre</button>';
   }
   function showFull(l){
     full = l; sel = null;
@@ -106,7 +106,7 @@
   var mk = [], sel = null;
   $('tt-ex').addEventListener('click', function(e){
     var tr = e.target.closest('tr.tt-row');
-    if (tr && mk.length && !e.target.closest('a')){
+    if (tr && mk.length && !e.target.closest('a') && !e.target.closest('.tt-fc')){
       var m = mk[+tr.dataset.i]; if (!m) return;
       if (sel) sel.setStyle({ radius: 6, color: '#fff', weight: 1.5 });
       sel = m; m.setStyle({ radius: 11, color: '#2A1D17', weight: 3 }); m.bringToFront();
@@ -116,8 +116,12 @@
       return;
     }
     var a = e.target.closest('.tt-fc'); if (!a) return;
-    var t = a.dataset.ref; try { navigator.clipboard.writeText(t); } catch (er) {}
-    a.textContent = 'Référence copiée, collez-la sur France Cadastre';
+    var tr = a.closest('tr.tt-row'), r = full && tr ? full[+tr.dataset.i] : null; if (!r) return;
+    var ins = r.idu.slice(0, 5), f = document.createElement('form');
+    f.method = 'POST'; f.action = 'https://france-cadastre.fr/matrice'; f.target = '_blank'; f.rel = 'noopener';
+    var v = { dep: /^97/.test(ins) ? ins.slice(0, 3) : ins.slice(0, 2), commune: r.commune, insee_commune: ins, section: r.section, plan: r.numero, prefixe: r.idu.slice(5, 8), lat: r.lat, lng: r.lon };
+    Object.keys(v).forEach(function(k){ var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v[k]; f.appendChild(i); });
+    document.body.appendChild(f); f.submit(); f.remove();
   });
   $('tt-dl').addEventListener('click', function(){
     if (!full) return;
