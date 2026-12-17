@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"terrains3.py","demande":"liste complete terrains"}
+{"fonction":"stripe-webhook","script":"diag_kinds.py","demande":"diag"}
