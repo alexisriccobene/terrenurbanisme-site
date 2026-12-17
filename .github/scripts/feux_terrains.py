@@ -29,7 +29,7 @@ def sql(q):
         except Exception as e:
             if a == 3: raise
             time.sleep(5)
-if CH == 0:
+if CH == 0 and False:
     sql("alter table public.terrains_dispo add column if not exists erc boolean, add column if not exists esa boolean, add column if not exists ppr boolean, add column if not exists rivage boolean, add column if not exists pente int, add column if not exists feu text")
 def wfs(base, typ, bb=None):
     feats, start = [], 0
@@ -55,7 +55,7 @@ for f in wfs('https://data.geopf.fr/wfs/ows', 'BDTOPO_V3:limite_terre_mer', (41.
     except Exception: pass
 print('trait de cote', len(cote)); tC = STRtree(cote)
 def touche(tree, geoms, g):
-    return any(geoms[i].intersection(g).area > 0.05 * g.area for i in tree.query(g))
+    return sum(geoms[i].intersection(g).area for i in tree.query(g)) > 0.3 * g.area
 communes = [r['insee'] for r in sql("select distinct insee from terrains_dispo order by insee")]
 communes = communes[CH::NCH]
 tot = {'rouge': 0, 'orange': 0, 'vert': 0}
@@ -74,7 +74,9 @@ for insee in communes:
         j = get('https://apicarto.ign.fr/api/gpu/assiette-sup-s?geom=' + urllib.parse.quote(json.dumps(poly)), t=180)
         for f in j.get('features', []):
             if str(f['properties'].get('suptype') or '').lower()[:3] in ('pm1', 'pm2', 'pm3'):
-                try: pm.append(transform(T, shape(f['geometry'])).buffer(0))
+                try:
+                    gg = transform(T, shape(f['geometry'])).buffer(0)
+                    if gg.area < 3e6: pm.append(gg)
                 except Exception: pass
     except Exception as e: print('ppr', insee, e)
     tPM = STRtree(pm) if pm else None
@@ -100,7 +102,7 @@ for insee in communes:
         riv = any(cote[i].distance(g) < 100 for i in tC.query(g.buffer(100)))
         ppr = bool(tPM) and any(pm[i].intersects(g) for i in tPM.query(g))
         pe = alt.get(r['idu'])
-        feu = 'rouge' if (erc or riv) else 'orange' if (esa or ppr or (pe is not None and pe >= 20)) else 'vert'
+        feu = 'rouge' if (erc or riv) else 'orange' if (esa or ppr or (pe is not None and pe >= 25)) else 'vert'
         tot[feu] += 1
         vals.append("('%s',%s,%s,%s,%s,%s,'%s')" % (r['idu'], erc, esa, ppr, riv, 'null' if pe is None else pe, feu))
     for k in range(0, len(vals), 500):

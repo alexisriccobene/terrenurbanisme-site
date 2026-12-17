@@ -101,7 +101,7 @@
   function feuInfo(r){
     if (!r.feu) return null; var m = [];
     if (r.rivage) m.push('bande des 100 m du rivage'); if (r.erc) m.push('espace remarquable du PADDUC');
-    if (r.esa) m.push('terre agricole stratégique du PADDUC'); if (r.ppr) m.push('plan de prévention des risques'); if (r.pente != null && r.pente >= 20) m.push('pente ≈ ' + r.pente + ' %');
+    if (r.esa) m.push('terre agricole stratégique du PADDUC'); if (r.ppr) m.push('plan de prévention des risques'); if (r.pente != null && r.pente >= 25) m.push('pente ≈ ' + r.pente + ' %');
     return { c: r.feu, t: r.feu === 'vert' ? 'Aucune contrainte majeure repérée' : (r.feu === 'rouge' ? 'Contrainte forte : ' : 'À vérifier : ') + m.join(', ') };
   }
   function feuHtml(r){ var f = feuInfo(r); return f ? '<div class="tt-feu tt-feu-' + f.c + '"><i></i>' + esc(f.t) + '</div>' : ''; }
