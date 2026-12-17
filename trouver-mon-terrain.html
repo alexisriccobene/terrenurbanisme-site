@@ -39,6 +39,14 @@
   <div class="tt-side"><h3>Par commune</h3><ul id="tt-com-l" class="tt-cl"></ul></div>
  </div>
  <div class="tt-lh"><h3 class="tt-h3" id="tt-h3">Aperçu de la liste</h3><button class="btn ghost" type="button" id="tt-dl" hidden>Télécharger (Excel)</button></div>
+ <div class="tt-flt" id="tt-flt" hidden>
+  <label><span>Trier par</span><select id="f-tri"><option value="sa">Surface croissante</option><option value="sd">Surface décroissante</option><option value="ld">Surface libre décroissante</option><option value="co">Commune</option></select></label>
+  <label><span>Commune</span><select id="f-com"></select></label>
+  <label><span>Type</span><select id="f-typ"><option value="">Tous</option><option value="libre">Terrains nus</option><option value="divisible">Bâtis divisibles</option></select></label>
+  <label><span>Propriétaire</span><select id="f-pro"><option value="">Tous</option><option value="soc">Sociétés</option><option value="part">Particuliers</option></select></label>
+  <label><span>Surface min. (m²)</span><input id="f-min" type="number" inputmode="numeric" min="0" step="100"></label>
+  <label><span>Surface max. (m²)</span><input id="f-max" type="number" inputmode="numeric" min="0" step="100"></label>
+ </div>
  <div class="tt-tab-w"><table class="tt-tab"><thead><tr><th>Référence</th><th>Commune</th><th>Surface</th><th>Zone</th><th>Type</th><th>Propriétaire</th></tr></thead><tbody id="tt-ex"></tbody></table></div>
  <div class="tt-lock" id="tt-lock">
   <b>Débloquez la liste complète</b>
@@ -73,11 +81,11 @@
 @media (max-width:900px){.tt-f{grid-template-columns:1fr 1fr}.tt-c{grid-column:1/-1}.tt-f .btn{grid-column:1/-1}.tt-grid{grid-template-columns:1fr}.tt-map{height:320px}.tt-n b{font-size:44px}.tt-n span{font-size:18px}}
 .tt-lh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 10px}.tt-lh .tt-h3{margin:0}
 .tt-tab a{color:var(--terre,#A3462C);font-weight:600;font-size:13.5px}.tt-part{color:var(--muet)}
-.tt-tab td{vertical-align:top}.tt-row{cursor:pointer}.tt-row:hover td{background:#FBF5F1}.tt-on td{background:#FBEEE8!important}.tt-loc{font:inherit;font-size:13.5px;font-weight:600;color:var(--terre,#A3462C);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.tt-tab td{vertical-align:top}.tt-row{cursor:pointer}.tt-flt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 12px}.tt-flt label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muet);min-width:0}.tt-flt select,.tt-flt input{font:inherit;font-size:14.5px;padding:9px 10px;border:1.5px solid #E3D6CC;border-radius:10px;background:#fff;color:#2A1D17;min-width:0}@media (max-width:900px){.tt-flt{grid-template-columns:1fr 1fr}}.tt-row:hover td{background:#FBF5F1}.tt-on td{background:#FBEEE8!important}.tt-loc{font:inherit;font-size:13.5px;font-weight:600;color:var(--terre,#A3462C);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 @media (max-width:640px){.tt-tab thead{display:none}.tt-tab,.tt-tab tbody,.tt-tab tr,.tt-tab td{display:block;width:100%}.tt-tab tr{padding:12px 14px;border-bottom:1px solid #F1E8E2}.tt-tab td{border:0;padding:3px 0;white-space:normal}.tt-tab td[data-l]::before{content:attr(data-l) " : ";color:var(--muet);font-size:12.5px}}
 </style>
 <script src="/assets/leaflet.js"></script>
-<script defer src="/assets/terrain.js?v=4"></script>
+<script defer src="/assets/terrain.js?v=5"></script>
 </main>
 <footer><div class="wrap">
 <div class="cols">

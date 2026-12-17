@@ -25,7 +25,7 @@
       .then(function(){ b.disabled = false; b.textContent = 'Rechercher'; if (auto){ auto = false; unlock(); } });
   });
   function show(j){
-    full = null; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dl').hidden = true;
+    full = null; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dl').hidden = true;
     var res = $('tt-res'), vide = $('tt-vide'); res.hidden = true; vide.hidden = true;
     if (!j || !j.ok){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; return; }
     if (!j.couvert || !j.total){ vide.hidden = false; vide.innerHTML = j.couvert ? 'Aucun terrain ne correspond à ces critères. Élargissez le rayon ou la surface.' : '<b>' + esc(com.nom) + '</b> : la recherche couvre pour l\'instant la Corse, et uniquement les communes dont le zonage est publié. Élargissez le rayon pour inclure les communes voisines.'; return; }
@@ -73,17 +73,36 @@
     return '<span class="tt-part">Particulier</span><br><a class="tt-fc" href="https://www.france-cadastre.fr/" target="_blank" rel="noopener" data-ref="' + esc(r.commune + ' · section ' + r.section + ' · parcelle ' + r.numero) + '">Demander sur France Cadastre</a>';
   }
   function showFull(l){
-    full = l;
-    $('tt-lock').hidden = true; $('tt-h3').textContent = 'Liste complète · ' + fmt(l.length) + ' terrain' + (l.length > 1 ? 's' : ''); $('tt-dl').hidden = false;
-    $('tt-ex').innerHTML = l.map(function(r, i){
-      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><br><button type="button" class="tt-loc">Voir sur la carte</button> · <a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
-    }).join('');
+    full = l; sel = null;
+    $('tt-lock').hidden = true; $('tt-dl').hidden = false; $('tt-flt').hidden = false;
+    var cs = {}; l.forEach(function(r){ cs[r.commune] = 1; });
+    $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(18);
     mk = []; l.forEach(function(r){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
       .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a>').addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
+    render();
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  var vue = [];
+  function render(){
+    if (!full) return;
+    var tri = $('f-tri').value, fc = $('f-com').value, ft = $('f-typ').value, fp = $('f-pro').value;
+    var smin = +$('f-min').value || 0, smax = +$('f-max').value || 0;
+    vue = full.map(function(r, i){ return i; }).filter(function(i){ var r = full[i];
+      return (!fc || r.commune === fc) && (!ft || r.statut === ft) && (!fp || (fp === 'soc' ? !!r.pm_nom : !r.pm_nom)) && (!smin || r.surface >= smin) && (!smax || r.surface <= smax); });
+    vue.sort(function(x, y){ var a = full[x], b = full[y];
+      if (tri === 'sd') return b.surface - a.surface; if (tri === 'ld') return (b.surface_libre || b.surface) - (a.surface_libre || a.surface);
+      if (tri === 'co') return a.commune.localeCompare(b.commune) || a.surface - b.surface; return a.surface - b.surface; });
+    $('tt-h3').textContent = 'Liste complète · ' + fmt(vue.length) + ' terrain' + (vue.length > 1 ? 's' : '');
+    $('tt-ex').innerHTML = vue.map(function(i){ var r = full[i];
+      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><br><button type="button" class="tt-loc">Voir sur la carte</button> · <a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
+    }).join('') || '<tr><td colspan="6">Aucun terrain avec ces critères.</td></tr>';
+    var on = {}; vue.forEach(function(i){ on[i] = 1; });
+    mk.forEach(function(m, i){ if (on[i]) { if (!layer.hasLayer(m)) layer.addLayer(m); } else layer.removeLayer(m); });
+  }
+  ['f-tri', 'f-com', 'f-typ', 'f-pro'].forEach(function(id){ $(id).addEventListener('change', render); });
+  ['f-min', 'f-max'].forEach(function(id){ $(id).addEventListener('input', function(){ clearTimeout(this._t); this._t = setTimeout(render, 300); }); });
   var mk = [], sel = null;
   $('tt-ex').addEventListener('click', function(e){
     var tr = e.target.closest('tr.tt-row');
@@ -103,7 +122,7 @@
   $('tt-dl').addEventListener('click', function(){
     if (!full) return;
     var c = function(v){ v = String(v == null ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; };
-    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport']].concat(full.map(function(r){
+    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport']].concat(vue.map(function(i){ var r = full[i];
       return [r.commune, r.section, r.numero, r.surface, r.surface_libre, r.statut === 'libre' ? 'Terrain nu' : 'Divisible', r.zone, r.pm_nom || 'Particulier', r.pm_siren || '', r.lat, r.lon, 'https://terrenurbanisme.com' + rapport(r)];
     }));
     var blob = new Blob(['\ufeff' + rows.map(function(x){ return x.map(c).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
