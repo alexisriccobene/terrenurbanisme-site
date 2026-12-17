@@ -1,1 +1,1 @@
-select idu, section, numero from terrains_dispo where insee='2A288' limit 3
+select count(*) total, count(pm_nom) societes, round(100.0*count(pm_nom)/count(*),1) pct from terrains_dispo where statut in ('libre','divisible')
