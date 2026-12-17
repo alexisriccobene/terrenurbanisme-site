@@ -120,7 +120,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
                 if tz in CONSTR and str(p.get('insee') or insee)[:5] in (insee, ''): zl.append((transform(T, shape(z['geometry'])).buffer(0), p.get('libelle') or tz, tz))
             for z in cc:
                 p = z['properties']
-                if str(p.get('typesect') or '') in ('01', '1'): zl.append((transform(T, shape(z['geometry'])).buffer(0), 'Secteur constructible (carte communale)', 'CC'))
+                if str(p.get('typesect') or '') in ('01', '1'): zl.append((transform(T, shape(z['geometry'])).buffer(0), 'Carte communale', 'CC'))
             tot['communes'] += 1
             if not zl: tot['sans_zonage'] += 1; print(f'{insee} {nom} : pas de zone constructible publiée'); continue
             zt = STRtree([z[0] for z in zl])
@@ -145,7 +145,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
                     statut = 'divisible'
                 idu = pr['id']; c0 = g0.representative_point(); pm = PM.get(idu)
                 if pm and pm[2].upper() in PUBLIC: statut = 'public'
-                rows.append((idu, insee, nom, pr.get('section'), pr.get('numero'), int(round(pr.get('contenance') or a)), int(libre), statut, str(best[1][1])[:20], best[1][2], round(c0.y, 6), round(c0.x, 6), pm[0] if pm else None, pm[1] if pm else None, pm[2] if pm else None))
+                rows.append((idu, insee, nom, pr.get('section'), pr.get('numero'), int(round(pr.get('contenance') or a)), int(libre), statut, str(best[1][1])[:40], best[1][2], round(c0.y, 6), round(c0.x, 6), pm[0] if pm else None, pm[1] if pm else None, pm[2] if pm else None))
                 tot[statut] += 1
             sql(f"delete from public.terrains_dispo where insee = '{insee}'")
             q = lambda v: 'null' if v is None or v == '' else ("'" + str(v).replace("'", "''") + "'" if isinstance(v, str) else str(v))
