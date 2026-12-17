@@ -4,7 +4,7 @@ on:
     inputs:
       insee: { default: '2A288' }
 permissions:
-  contents: read
+  contents: write
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -16,5 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pillow && python3 .github/scripts/hero_terrains.py
-      - uses: actions/upload-artifact@v4
-        with: { name: hero, path: /tmp/hero-*.jpg }
+      - run: |
+          mkdir -p .github/visuels && cp /tmp/hero-*.jpg .github/visuels/
+          git config user.name tu-bot; git config user.email bot@terrenurbanisme.com
+          git add .github/visuels && git commit -m "visuel terrains (brut)" && git pull --rebase && git push

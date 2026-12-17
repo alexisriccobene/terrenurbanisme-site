@@ -70,7 +70,7 @@
   function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
   function proprio(r){
     if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<br><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">SIREN ' + esc(r.pm_siren) + '</a>' : '');
-    return '<span class="tt-part">Particulier</span><br><a class="tt-fc" href="https://www.france-cadastre.fr/" target="_blank" rel="noopener" data-ref="' + esc(r.commune + ' · section ' + r.section + ' · parcelle ' + r.numero) + '">Demander sur France Cadastre</a>';
+    return '<span class="tt-part">Particulier</span><br><a class="tt-fc" href="https://www.france-cadastre.fr/" target="_blank" rel="noopener" data-ref="' + esc(r.commune + ' · section ' + r.section + ' · parcelle ' + r.numero) + '">Identifier le propriétaire sur France Cadastre</a>';
   }
   function showFull(l){
     full = l; sel = null;
