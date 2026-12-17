@@ -78,6 +78,7 @@ except Exception as e:
     print('PM indisponible :', str(e)[:200])
 
 CONSTR = {'U', 'AUC'}
+PUBLIC = {'COM', 'DEPT', 'COLL', 'ETAT', 'REG', 'CTC', 'EPCI', 'CC', 'CA', 'SIVU', 'SIVOM', 'SMIX', 'SYND', 'EPA', 'EPIC'}
 def zones(bb):
     g = json.dumps(mapping(box(*bb)))
     out, st = [], 0
@@ -94,7 +95,7 @@ def zones(bb):
         st += 500
     return out, cc
 
-tot = {'communes': 0, 'sans_zonage': 0, 'libre': 0, 'divisible': 0, 'erreurs': 0}
+tot = {'communes': 0, 'sans_zonage': 0, 'libre': 0, 'divisible': 0, 'public': 0, 'erreurs': 0}
 for dep in os.environ.get('DEPTS', '2A 2B').split():
     comms = get(f'https://geo.api.gouv.fr/departements/{dep}/communes?fields=code,nom')
     only = os.environ.get('INSEE', '').split()
@@ -141,6 +142,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
                     if libre < 1000: continue
                     statut = 'divisible'
                 idu = pr['id']; c0 = g0.representative_point(); pm = PM.get(idu)
+                if pm and pm[2].upper() in PUBLIC: statut = 'public'
                 rows.append((idu, insee, nom, pr.get('section'), pr.get('numero'), int(round(pr.get('contenance') or a)), int(libre), statut, str(best[1][1])[:20], best[1][2], round(c0.y, 6), round(c0.x, 6), pm[0] if pm else None, pm[1] if pm else None, pm[2] if pm else None))
                 tot[statut] += 1
             sql(f"delete from public.terrains_dispo where insee = '{insee}'")
