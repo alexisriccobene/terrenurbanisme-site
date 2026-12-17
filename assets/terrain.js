@@ -36,7 +36,7 @@
     $('tt-com-l').innerHTML = j.communes.sort(function(a, b){ return (b.libres + b.divisibles) - (a.libres + a.divisibles); }).map(function(c){ return '<li><span>' + esc(c.nom) + (c.km ? ' <small>· ' + c.km + ' km</small>' : '') + '</span><b>' + fmt(c.libres + c.divisibles) + '</b></li>'; }).join('');
     $('tt-ex').innerHTML = j.exemples.map(function(x){ return '<tr><td><span class="tt-blur"></span></td><td>' + esc(x.commune) + '</td><td>' + fmt(x.surface) + ' m²</td><td>' + esc(x.zone) + '</td><td>' + (x.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(x.libre) + ' m² libres') + '</td><td><span class="tt-blur"></span></td></tr>'; }).join('') + '<tr><td colspan="6" style="color:var(--muet)">… et ' + fmt(Math.max(0, j.total - j.exemples.length)) + ' autres terrains</td></tr>';
     if (!map){
-      map = L.map('tt-map', { scrollWheelZoom: false });
+      map = L.map('tt-map', { scrollWheelZoom: true, wheelPxPerZoomLevel: 90, zoomSnap: 0.25, zoomDelta: 0.5 });
       var W = 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&LAYER=';
       fPlan = L.tileLayer(W + 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&FORMAT=image/png', { maxZoom: 19, attribution: '© IGN' });
       fSat = L.layerGroup([L.tileLayer(W + 'ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg', { maxZoom: 19, attribution: '© IGN' }), L.tileLayer(W + 'GEOGRAPHICALNAMES.NAMES&FORMAT=image/png', { maxZoom: 19, maxNativeZoom: 18 })]);
