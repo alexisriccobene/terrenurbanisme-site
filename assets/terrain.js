@@ -45,7 +45,8 @@
   }
   var full = null, auto = false;
   function token(){ var A = window.TUAuth; return (A && A.client) ? A.client.auth.getSession().then(function(r){ return r.data.session ? r.data.session.access_token : null; }) : Promise.resolve(null); }
-  function note(t){ document.querySelector('.tt-note').textContent = t; }
+  token.em = function(){ var A = window.TUAuth; return A ? A.user().then(function(u){ return u ? u.email : ''; }) : Promise.resolve(''); };
+  function note(t){ var n = document.querySelector('.tt-note'); n.textContent = t; n.style.color = '#F6EEE9'; n.style.fontSize = '15px'; n.style.fontWeight = '600'; }
   function unlock(){
     if (!last) return;
     var bt = $('tt-buy'); bt.disabled = true; bt.textContent = 'Chargement…';
@@ -57,7 +58,8 @@
       return fetch(FN + '?terrains=liste', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '', Authorization: 'Bearer ' + tk }, body: JSON.stringify(last) })
         .then(function(r){ return r.json().then(function(j){ return { s: r.status, j: j }; }); })
         .then(function(x){
-          if (x.s === 403) return note('Le déblocage de la liste ouvre très bientôt. Écrivez-nous à contact@terrenurbanisme.com pour être prévenu en premier.');
+          if (x.s === 403) return token.em().then(function(em){ note('Le déblocage de la liste ouvre très bientôt' + (em ? ' (compte connecté : ' + em + ')' : '') + '. Écrivez-nous à contact@terrenurbanisme.com pour être prévenu en premier.'); });
+          if (x.s === 401) return note('Votre connexion a expiré. Reconnectez-vous, puis relancez la recherche.');
           if (!x.j || !x.j.ok) return note('La liste n\'a pas pu être chargée. Réessayez dans un instant.');
           showFull(x.j.liste || []);
         });
