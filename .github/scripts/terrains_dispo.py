@@ -44,6 +44,7 @@ create index if not exists terrains_dispo_insee on public.terrains_dispo(insee);
 # Propriétaires personnes morales (fichier unifié DGFiP, parquet)
 PM = {}
 try:
+    if os.environ.get('PM', '1') == '0': raise RuntimeError('désactivé')
     import duckdb
     rq = urllib.request.Request('https://www.data.gouv.fr/api/1/datasets/r/913b0f65-3a22-4049-beb0-c33e5084df79', headers=UA, method='HEAD')
     with urllib.request.urlopen(rq, timeout=60) as r: pq = r.geturl(); taille = r.headers.get('Content-Length')
@@ -101,12 +102,15 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
         insee, nom = c['code'], c['nom']
         if only and insee not in only: continue
         try:
+            t0 = time.time()
             par = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-parcelles.json.gz')['features']
             bat = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-batiments.json.gz').get('features', [])
             if not par: continue
             geoms = [shape(f['geometry']) for f in par]
             bb = unary_union([g.envelope for g in geoms]).bounds
+            print(insee, 'cadastre', len(par), 'parcelles', len(bat), 'batiments', int(time.time()-t0), 's')
             zu, cc = zones(bb)
+            print(insee, 'zones', len(zu), 'secteurs cc', len(cc), int(time.time()-t0), 's')
             zl = []
             for z in zu:
                 p = z['properties']; tz = str(p.get('typezone') or '').upper()

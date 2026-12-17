@@ -4,17 +4,19 @@ on:
     inputs:
       depts: { description: 'Départements', default: '2A 2B' }
       insee: { description: 'Communes (vide = toutes)', default: '' }
+      pm: { description: 'Propriétaires sociétés (1/0)', default: '1' }
 permissions:
   contents: read
 jobs:
   calc:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 300
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       REF: nmoigruxnhsidrhqtzid
       DEPTS: ${{ github.event.inputs.depts }}
       INSEE: ${{ github.event.inputs.insee }}
+      PM: ${{ github.event.inputs.pm }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q shapely pyproj duckdb
