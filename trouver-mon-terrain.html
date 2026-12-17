@@ -52,6 +52,7 @@
   <label><span>Trier par</span><select id="f-tri"><option value="sa">Surface croissante</option><option value="sd">Surface décroissante</option><option value="ld">Surface libre décroissante</option><option value="pa">Valeur croissante</option><option value="pd">Valeur décroissante</option><option value="co">Commune</option></select></label>
   <label><span>Commune</span><select id="f-com"></select></label>
   <label><span>Type</span><select id="f-typ"><option value="">Tous</option><option value="libre">Terrains nus</option><option value="divisible">Bâtis divisibles</option></select></label>
+  <label><span>Contraintes</span><select id="f-feu"><option value="">Tous</option><option value="v">Feu vert uniquement</option><option value="vo">Sans contrainte forte</option></select></label>
   <label><span>Propriétaire</span><select id="f-pro"><option value="">Tous</option><option value="soc">Sociétés</option><option value="part">Particuliers</option></select></label>
   <label><span>Surface min. (m²)</span><input id="f-min" type="number" inputmode="numeric" min="0" step="100"></label>
   <label><span>Surface max. (m²)</span><input id="f-max" type="number" inputmode="numeric" min="0" step="100"></label>
@@ -60,7 +61,7 @@
  <p class="tt-src">Valeur estimée à partir des ventes de terrains à bâtir enregistrées par l'administration fiscale (2021-2025) dans la commune ou, à défaut, dans le secteur. C'est une indication, pas une expertise.</p>
  <div class="tt-lock" id="tt-lock">
   <b>Débloquez la liste complète</b>
-  <ul><li>La référence cadastrale et la position exacte de chaque terrain</li><li>La surface, la zone du PLU et la valeur estimée d'après les ventes de terrains autour</li><li>Le propriétaire quand c'est une société, avec l'adresse du siège et le dirigeant, ou l'accès direct à France Cadastre</li><li>Le rapport d'urbanisme détaillé de chaque terrain, à commander en un clic</li></ul>
+  <ul><li>La référence cadastrale et la position exacte de chaque terrain</li><li>La surface, la zone du PLU et la valeur estimée d'après les ventes de terrains autour</li><li>Un feu vert, orange ou rouge : bande littorale, PADDUC, risques et pente repérés pour chaque terrain</li><li>Le propriétaire quand c'est une société, avec l'adresse du siège et le dirigeant, ou l'accès direct à France Cadastre</li><li>Le rapport d'urbanisme détaillé de chaque terrain, à commander en un clic</li></ul>
   <div class="tt-offres">
    <div class="tt-offre tt-star"><span class="tt-badge">Meilleure offre</span><b>Liste + rapport d'urbanisme</b><p class="tt-prix">24,90 €<s>34,80 €</s></p><p>Toute la liste du secteur pendant 30 jours, et le rapport complet du terrain qui vous plaît.</p><button class="btn" type="button" data-offre="pack">Débloquer avec le rapport</button></div>
    <div class="tt-offre"><b>Liste complète</b><p class="tt-prix">19,90 €</p><p>Tous les terrains du secteur pendant 30 jours, avec l'export Excel.</p><button class="btn ghost" type="button" data-offre="liste">Débloquer la liste</button></div>
@@ -122,7 +123,7 @@
 @media (max-width:900px){.tt-f{grid-template-columns:1fr 1fr}.tt-c{grid-column:1/-1}.tt-f .btn{grid-column:1/-1}.tt-grid{grid-template-columns:1fr}.tt-map{height:320px}.tt-n b{font-size:44px}.tt-n span{font-size:18px}}
 .tt-lh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:26px 0 10px}.tt-lh .tt-h3{margin:0}
 .tt-tab a{color:var(--terre,#A3462C);font-weight:600;font-size:13.5px}.tt-part{color:var(--muet)}
-.tt-tab td{vertical-align:top}.tt-row{cursor:pointer}.tt-flt{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 12px}.tt-flt label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muet);min-width:0}.tt-flt select,.tt-flt input{font:inherit;font-size:14.5px;padding:9px 10px;border:1.5px solid #E3D6CC;border-radius:10px;background:#fff;color:#2A1D17;min-width:0}@media (max-width:900px){.tt-flt{grid-template-columns:1fr 1fr}}.tt-row:hover td{background:#FBF5F1}.tt-on td{background:#FBEEE8!important}.tt-on{box-shadow:inset 4px 0 0 #2F7D4A}@keyframes ttfl{0%{background:#FFE9A8}100%{background:#FBEEE8}}.tt-flash td{animation:ttfl 1.6s ease-out}.tt-loc,.tt-fc{font:inherit;font-size:13.5px;font-weight:600;color:var(--terre,#A3462C);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.tt-tab td{vertical-align:top}.tt-row{cursor:pointer}.tt-flt{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:0 0 12px}.tt-flt label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600;color:var(--muet);min-width:0}.tt-flt select,.tt-flt input{font:inherit;font-size:14.5px;padding:9px 10px;border:1.5px solid #E3D6CC;border-radius:10px;background:#fff;color:#2A1D17;min-width:0}@media (max-width:900px){.tt-flt{grid-template-columns:1fr 1fr}}.tt-row:hover td{background:#FBF5F1}.tt-on td{background:#FBEEE8!important}.tt-on{box-shadow:inset 4px 0 0 #2F7D4A}@keyframes ttfl{0%{background:#FFE9A8}100%{background:#FBEEE8}}.tt-flash td{animation:ttfl 1.6s ease-out}.tt-loc,.tt-fc{font:inherit;font-size:13.5px;font-weight:600;color:var(--terre,#A3462C);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 @media (max-width:640px){.tt-tab thead{display:none}.tt-tab,.tt-tab tbody,.tt-tab tr,.tt-tab td{display:block;width:100%}.tt-tab tr{padding:12px 14px;border-bottom:1px solid #F1E8E2}.tt-tab td{border:0;padding:3px 0;white-space:normal}.tt-tab td[data-l]::before{content:attr(data-l) " : ";color:var(--muet);font-size:12.5px}}
 .tt-hero{position:relative;color:#fff;background:#1d1410 url(/assets/img/tt-hero.jpg) center/cover no-repeat;padding-block:56px 64px;overflow:hidden}
 .tt-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(29,20,16,.93) 0%,rgba(29,20,16,.8) 42%,rgba(29,20,16,.15) 72%,rgba(29,20,16,0) 100%)}
@@ -170,9 +171,10 @@
 @media (max-width:700px){.tt-offres{grid-template-columns:1fr}}
 .tt-socinfo{margin-top:8px;padding:10px 12px;border-radius:10px;background:#EEF4FB;color:#17324F;font-size:13.5px;line-height:1.5;white-space:normal}.tt-socinfo a{color:#1F5FA8}
 .tt-src{font-size:12.5px;color:var(--muet);margin:8px 0 0}
+.tt-feu{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12.5px;line-height:1.35;white-space:normal;max-width:220px;font-weight:600}.tt-feu i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:3px}.tt-feu-vert{color:#2F7D4A}.tt-feu-vert i{background:#2F7D4A}.tt-feu-orange{color:#B26A00}.tt-feu-orange i{background:#E89A1C}.tt-feu-rouge{color:#B3261E}.tt-feu-rouge i{background:#D2372C}
 </style>
 <script src="/assets/leaflet.js"></script>
-<script defer src="/assets/terrain.js?v=15"></script>
+<script defer src="/assets/terrain.js?v=16"></script>
 </main>
 <footer><div class="wrap">
 <div class="cols">

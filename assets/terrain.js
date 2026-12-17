@@ -98,6 +98,13 @@
     d.querySelector('[data-f=plan]').classList.toggle('on', !sat); d.querySelector('[data-f=sat]').classList.toggle('on', sat); d.querySelector('.tt-cad').classList.toggle('on', map.hasLayer(fCad)); }
   function ref(r){ return r.section + ' ' + r.numero; }
   function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
+  function feuInfo(r){
+    if (!r.feu) return null; var m = [];
+    if (r.rivage) m.push('bande des 100 m du rivage'); if (r.erc) m.push('espace remarquable du PADDUC');
+    if (r.esa) m.push('terre agricole stratégique du PADDUC'); if (r.ppr) m.push('plan de prévention des risques'); if (r.pente != null && r.pente >= 20) m.push('pente ≈ ' + r.pente + ' %');
+    return { c: r.feu, t: r.feu === 'vert' ? 'Aucune contrainte majeure repérée' : (r.feu === 'rouge' ? 'Contrainte forte : ' : 'À vérifier : ') + m.join(', ') };
+  }
+  function feuHtml(r){ var f = feuInfo(r); return f ? '<div class="tt-feu tt-feu-' + f.c + '"><i></i>' + esc(f.t) + '</div>' : ''; }
   function valeur(r){
     if (!r.prix_m2) return null; var m2 = r.statut === 'libre' ? r.surface : r.surface_libre;
     return { m2: r.prix_m2, total: m2 && m2 <= 5000 ? Math.round(r.prix_m2 * m2 / 1000) * 1000 : null };
@@ -117,7 +124,7 @@
     $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(19);
     mk = []; l.forEach(function(r, i){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
-      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + (valeur(r) && valeur(r).total ? '<br>Valeur estimée ≈ ' + fmt(valeur(r).total) + ' €' : '') + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').on('click', function(){ choisir(i, true); }).addTo(layer)); });
+      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + (feuInfo(r) ? '<br><span class="tt-feu tt-feu-' + r.feu + '"><i></i>' + esc(feuInfo(r).t) + '</span>' : '') + (valeur(r) && valeur(r).total ? '<br>Valeur estimée ≈ ' + fmt(valeur(r).total) + ' €' : '') + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').on('click', function(){ choisir(i, true); }).addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
     $('tt-acces').textContent = fin ? 'Accès jusqu\'au ' + new Date(fin).toLocaleDateString('fr-FR') : ''; render();
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -126,20 +133,20 @@
   function render(){
     if (!full) return;
     var tri = $('f-tri').value, fc = $('f-com').value, ft = $('f-typ').value, fp = $('f-pro').value;
-    var smin = +$('f-min').value || 0, smax = +$('f-max').value || 0;
+    var ff = $('f-feu').value, smin = +$('f-min').value || 0, smax = +$('f-max').value || 0;
     vue = full.map(function(r, i){ return i; }).filter(function(i){ var r = full[i];
-      return (!fc || r.commune === fc) && (!ft || r.statut === ft) && (!fp || (fp === 'soc' ? !!r.pm_nom : !r.pm_nom)) && (!smin || r.surface >= smin) && (!smax || r.surface <= smax); });
+      return (!fc || r.commune === fc) && (!ff || (ff === 'v' ? r.feu === 'vert' : r.feu !== 'rouge')) && (!ft || r.statut === ft) && (!fp || (fp === 'soc' ? !!r.pm_nom : !r.pm_nom)) && (!smin || r.surface >= smin) && (!smax || r.surface <= smax); });
     vue.sort(function(x, y){ var a = full[x], b = full[y];
       if (tri === 'sd') return b.surface - a.surface; if (tri === 'pa' || tri === 'pd'){ var va = (valeur(a) || {}).total || 0, vb = (valeur(b) || {}).total || 0; if (!va !== !vb) return va ? -1 : 1; return tri === 'pa' ? va - vb : vb - va; } if (tri === 'ld') return (b.surface_libre || b.surface) - (a.surface_libre || a.surface);
       if (tri === 'co') return a.commune.localeCompare(b.commune) || a.surface - b.surface; return a.surface - b.surface; });
     $('tt-h3').textContent = 'Liste complète · ' + fmt(vue.length) + ' terrain' + (vue.length > 1 ? 's' : '');
     $('tt-ex').innerHTML = vue.map(function(i){ var r = full[i];
-      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><div class="tt-acts"><button type="button" class="tt-b tt-vert tt-loc">Voir sur la carte</button><a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a></div></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Valeur estimée">' + valeurHtml(r) + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
+      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><div class="tt-acts"><button type="button" class="tt-b tt-vert tt-loc">Voir sur la carte</button><a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a></div></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + feuHtml(r) + '</td><td data-l="Valeur estimée">' + valeurHtml(r) + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
     }).join('') || '<tr><td colspan="7">Aucun terrain avec ces critères.</td></tr>';
     var on = {}; vue.forEach(function(i){ on[i] = 1; });
     mk.forEach(function(m, i){ if (on[i]) { if (!layer.hasLayer(m)) layer.addLayer(m); } else layer.removeLayer(m); });
   }
-  ['f-tri', 'f-com', 'f-typ', 'f-pro'].forEach(function(id){ $(id).addEventListener('change', render); });
+  ['f-tri', 'f-com', 'f-typ', 'f-pro', 'f-feu'].forEach(function(id){ $(id).addEventListener('change', render); });
   ['f-min', 'f-max'].forEach(function(id){ $(id).addEventListener('input', function(){ clearTimeout(this._t); this._t = setTimeout(render, 300); }); });
   var mk = [], sel = null;
   function choisir(i, carte){
@@ -186,8 +193,8 @@
   $('tt-dl').addEventListener('click', function(){
     if (!full) return;
     var c = function(v){ v = String(v == null ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; };
-    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Valeur estimée €', 'Prix €/m² du secteur', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport d\'urbanisme (14,90 €)']].concat(vue.map(function(i){ var r = full[i];
-      return [r.commune, r.section, r.numero, r.surface, r.surface_libre, r.statut === 'libre' ? 'Terrain nu' : 'Divisible', r.zone, (valeur(r) || {}).total || '', r.prix_m2 || '', r.pm_nom || 'Particulier', r.pm_siren || '', r.lat, r.lon, 'https://terrenurbanisme.com' + rapport(r)];
+    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Contraintes', 'Valeur estimée €', 'Prix €/m² du secteur', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport d\'urbanisme (14,90 €)']].concat(vue.map(function(i){ var r = full[i];
+      return [r.commune, r.section, r.numero, r.surface, r.surface_libre, r.statut === 'libre' ? 'Terrain nu' : 'Divisible', r.zone, feuInfo(r) ? feuInfo(r).t : '', (valeur(r) || {}).total || '', r.prix_m2 || '', r.pm_nom || 'Particulier', r.pm_siren || '', r.lat, r.lon, 'https://terrenurbanisme.com' + rapport(r)];
     }));
     var blob = new Blob(['\ufeff' + rows.map(function(x){ return x.map(c).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'terrains-' + (last ? last.nom : 'liste').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
