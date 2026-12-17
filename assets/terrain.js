@@ -75,16 +75,27 @@
   function showFull(l){
     full = l;
     $('tt-lock').hidden = true; $('tt-h3').textContent = 'Liste complète · ' + fmt(l.length) + ' terrain' + (l.length > 1 ? 's' : ''); $('tt-dl').hidden = false;
-    $('tt-ex').innerHTML = l.map(function(r){
-      return '<tr><td data-l="Référence"><b>' + esc(ref(r)) + '</b><br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
+    $('tt-ex').innerHTML = l.map(function(r, i){
+      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><br><button type="button" class="tt-loc">Voir sur la carte</button> · <a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
     }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(18);
-    l.forEach(function(r){ L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
-      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a>').addTo(layer); });
+    mk = []; l.forEach(function(r){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
+      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a>').addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  var mk = [], sel = null;
   $('tt-ex').addEventListener('click', function(e){
+    var tr = e.target.closest('tr.tt-row');
+    if (tr && mk.length && !e.target.closest('a')){
+      var m = mk[+tr.dataset.i]; if (!m) return;
+      if (sel) sel.setStyle({ radius: 6, color: '#fff', weight: 1.5 });
+      sel = m; m.setStyle({ radius: 11, color: '#2A1D17', weight: 3 }); m.bringToFront();
+      var prev = document.querySelector('tr.tt-on'); if (prev) prev.classList.remove('tt-on'); tr.classList.add('tt-on');
+      $('tt-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      map.flyTo(m.getLatLng(), 17, { duration: .8 }); setTimeout(function(){ m.openPopup(); }, 850);
+      return;
+    }
     var a = e.target.closest('.tt-fc'); if (!a) return;
     var t = a.dataset.ref; try { navigator.clipboard.writeText(t); } catch (er) {}
     a.textContent = 'Référence copiée, collez-la sur France Cadastre';
