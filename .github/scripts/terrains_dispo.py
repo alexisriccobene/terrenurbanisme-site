@@ -1,6 +1,8 @@
 # Terrains disponibles : parcelles non bâties (ou divisibles) en zone constructible, par commune.
 # Sources publiques : cadastre Etalab, Géoportail de l'Urbanisme (API Carto), fichiers DGFiP des personnes morales.
 # Écrit dans la table privée terrains_dispo (Supabase). N'affiche que des totaux dans le journal.
+import functools, builtins
+print = functools.partial(builtins.print, flush=True)
 import os, sys, json, gzip, time, urllib.request, urllib.parse, io
 from shapely.geometry import shape, box, mapping
 from shapely.ops import unary_union, transform
@@ -43,9 +45,10 @@ create index if not exists terrains_dispo_insee on public.terrains_dispo(insee);
 PM = {}
 try:
     import duckdb
-    pq = 'pm.parquet'
-    if not os.path.exists(pq): open(pq, 'wb').write(get('https://www.data.gouv.fr/api/1/datasets/r/913b0f65-3a22-4049-beb0-c33e5084df79', t=900, raw=True))
-    con = duckdb.connect(); cols = [c[0] for c in con.execute(f"describe select * from '{pq}'").fetchall()]
+    rq = urllib.request.Request('https://www.data.gouv.fr/api/1/datasets/r/913b0f65-3a22-4049-beb0-c33e5084df79', headers=UA, method='HEAD')
+    with urllib.request.urlopen(rq, timeout=60) as r: pq = r.geturl(); taille = r.headers.get('Content-Length')
+    print('fichier PM :', pq.split('?')[0][-80:], taille, flush=True)
+    con = duckdb.connect(); con.execute('install httpfs; load httpfs'); cols = [c[0] for c in con.execute(f"describe select * from '{pq}'").fetchall()]
     print('colonnes PM :', ', '.join(cols)[:600])
     low = {c.lower(): c for c in cols}
     def col(*keys):
