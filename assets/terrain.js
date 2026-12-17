@@ -3,7 +3,7 @@
   var FN = 'https://nmoigruxnhsidrhqtzid.supabase.co/functions/v1/stripe-webhook';
   var $ = function(i){ return document.getElementById(i); }, esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
   var fmt = function(n){ return Math.round(n).toLocaleString('fr-FR').replace(/\u202f/g, ' '); };
-  var last = null, com = null, inp = $('tt-com'), sug = $('tt-sug'), tmr, map, layer;
+  var fPlan, fSat, fCad, contour = null, last = null, com = null, inp = $('tt-com'), sug = $('tt-sug'), tmr, map, layer;
   var q = new URLSearchParams(location.search);
   inp.addEventListener('input', function(){
     com = null; clearTimeout(tmr); var v = inp.value.trim(); if (v.length < 2){ sug.hidden = true; return; }
@@ -35,7 +35,16 @@
     $('tt-sub').textContent = fmt(nl) + ' terrain' + (nl > 1 ? 's' : '') + ' nu' + (nl > 1 ? 's' : '') + ' et ' + fmt(nd) + ' terrain' + (nd > 1 ? 's' : '') + ' bâti' + (nd > 1 ? 's' : '') + ' divisible' + (nd > 1 ? 's' : '') + ' · ' + j.communes.length + ' commune' + (j.communes.length > 1 ? 's' : '');
     $('tt-com-l').innerHTML = j.communes.sort(function(a, b){ return (b.libres + b.divisibles) - (a.libres + a.divisibles); }).map(function(c){ return '<li><span>' + esc(c.nom) + (c.km ? ' <small>· ' + c.km + ' km</small>' : '') + '</span><b>' + fmt(c.libres + c.divisibles) + '</b></li>'; }).join('');
     $('tt-ex').innerHTML = j.exemples.map(function(x){ return '<tr><td><span class="tt-blur"></span></td><td>' + esc(x.commune) + '</td><td>' + fmt(x.surface) + ' m²</td><td>' + esc(x.zone) + '</td><td>' + (x.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(x.libre) + ' m² libres') + '</td><td><span class="tt-blur"></span></td></tr>'; }).join('') + '<tr><td colspan="6" style="color:var(--muet)">… et ' + fmt(Math.max(0, j.total - j.exemples.length)) + ' autres terrains</td></tr>';
-    if (!map){ map = L.map('tt-map', { scrollWheelZoom: false }); L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/png&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', { maxZoom: 18, attribution: '© IGN' }).addTo(map); }
+    if (!map){
+      map = L.map('tt-map', { scrollWheelZoom: false });
+      var W = 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&LAYER=';
+      fPlan = L.tileLayer(W + 'GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&FORMAT=image/png', { maxZoom: 19, attribution: '© IGN' });
+      fSat = L.layerGroup([L.tileLayer(W + 'ORTHOIMAGERY.ORTHOPHOTOS&FORMAT=image/jpeg', { maxZoom: 19, attribution: '© IGN' }), L.tileLayer(W + 'GEOGRAPHICALNAMES.NAMES&FORMAT=image/png', { maxZoom: 19, maxNativeZoom: 18 })]);
+      fCad = L.tileLayer.wms('https://data.geopf.fr/wms-r/wms', { layers: 'CADASTRALPARCELS.PARCELLAIRE_EXPRESS', format: 'image/png', transparent: true, version: '1.3.0', minZoom: 15, maxZoom: 19, opacity: .9 });
+      fPlan.addTo(map);
+      L.control.layers({ 'Plan': fPlan, 'Satellite': fSat }, { 'Limites cadastrales': fCad }, { position: 'topright', collapsed: false }).addTo(map);
+    }
+    if (map.hasLayer(fSat)){ map.removeLayer(fSat); fPlan.addTo(map); } if (contour){ contour.remove(); contour = null; }
     map.setMaxZoom(13);
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map);
     j.points.forEach(function(p){ L.circle(p, { radius: 450, stroke: false, fillColor: '#A3462C', fillOpacity: .28 }).addTo(layer); });
@@ -77,7 +86,7 @@
     $('tt-lock').hidden = true; $('tt-dl').hidden = false; $('tt-flt').hidden = false;
     var cs = {}; l.forEach(function(r){ cs[r.commune] = 1; });
     $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
-    if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(18);
+    if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(19);
     mk = []; l.forEach(function(r){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
       .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Voir le rapport</a>').addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
@@ -112,7 +121,14 @@
       sel = m; m.setStyle({ radius: 11, color: '#2A1D17', weight: 3 }); m.bringToFront();
       var prev = document.querySelector('tr.tt-on'); if (prev) prev.classList.remove('tt-on'); tr.classList.add('tt-on');
       $('tt-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      map.flyTo(m.getLatLng(), 17, { duration: .8 }); setTimeout(function(){ m.openPopup(); }, 850);
+      if (map.hasLayer(fPlan)){ map.removeLayer(fPlan); fSat.addTo(map); } if (!map.hasLayer(fCad)) fCad.addTo(map);
+      map.flyTo(m.getLatLng(), 18, { duration: .8 }); setTimeout(function(){ m.openPopup(); }, 850);
+      var r = full[+tr.dataset.i], sc = r.section.length < 2 ? '0' + r.section : r.section, nu = ('000' + r.numero).slice(-4);
+      if (contour){ contour.remove(); contour = null; }
+      fetch('https://apicarto.ign.fr/api/cadastre/parcelle?code_insee=' + r.idu.slice(0, 5) + '&section=' + sc + '&numero=' + nu).then(function(x){ return x.json(); }).then(function(g){
+        if (!g || !g.features || !g.features.length) return;
+        contour = L.geoJSON(g, { interactive: false, style: { color: '#FFD84D', weight: 4, fillColor: '#FFD84D', fillOpacity: .12 } }).addTo(map);
+      }).catch(function(){});
       return;
     }
     var a = e.target.closest('.tt-fc'); if (!a) return;
