@@ -89,7 +89,7 @@
   function ref(r){ return r.section + ' ' + r.numero; }
   function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
   function proprio(r){
-    if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<div class="tt-acts"><a class="tt-b tt-b2" href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">Voir la société · SIREN ' + esc(r.pm_siren) + '</a></div>' : '');
+    if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<div class="tt-acts"><a class="tt-b tt-b2 tt-bleu" href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">Voir la société · SIREN ' + esc(r.pm_siren) + '</a></div>' : '');
     return '<span class="tt-part">Particulier</span><div class="tt-acts"><button type="button" class="tt-b tt-b2 tt-fc">Identifier le propriétaire sur France Cadastre</button></div>';
   }
   function showFull(l){
