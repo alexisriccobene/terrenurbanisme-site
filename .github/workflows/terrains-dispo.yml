@@ -1,0 +1,21 @@
+name: Terrains disponibles (calcul)
+on:
+  workflow_dispatch:
+    inputs:
+      depts: { description: 'Départements', default: '2A 2B' }
+      insee: { description: 'Communes (vide = toutes)', default: '' }
+permissions:
+  contents: read
+jobs:
+  calc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+      DEPTS: ${{ github.event.inputs.depts }}
+      INSEE: ${{ github.event.inputs.insee }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely pyproj duckdb
+      - run: python3 .github/scripts/terrains_dispo.py

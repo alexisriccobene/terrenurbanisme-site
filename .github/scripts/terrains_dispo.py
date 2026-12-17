@@ -1,0 +1,147 @@
+# Terrains disponibles : parcelles non bâties (ou divisibles) en zone constructible, par commune.
+# Sources publiques : cadastre Etalab, Géoportail de l'Urbanisme (API Carto), fichiers DGFiP des personnes morales.
+# Écrit dans la table privée terrains_dispo (Supabase). N'affiche que des totaux dans le journal.
+import os, sys, json, gzip, time, urllib.request, urllib.parse, io
+from shapely.geometry import shape, box, mapping
+from shapely.ops import unary_union, transform
+from shapely.strtree import STRtree
+from pyproj import Transformer
+UA = {'User-Agent': 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)'}
+REF = os.environ['REF']; TOK = os.environ['SUPABASE_ACCESS_TOKEN']
+T = Transformer.from_crs(4326, 2154, always_xy=True).transform
+
+def get(u, t=120, raw=False):
+    last = None
+    for a in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t) as r:
+                b = r.read()
+                if raw: return b
+                if u.endswith('.gz'): b = gzip.decompress(b)
+                return json.loads(b)
+        except Exception as e:
+            last = e; time.sleep(3 + 4 * a)
+    raise last
+
+def sql(q):
+    rq = urllib.request.Request(f'https://api.supabase.com/v1/projects/{REF}/database/query', data=json.dumps({'query': q}).encode(),
+                                headers={'Authorization': 'Bearer ' + TOK, 'Content-Type': 'application/json', 'User-Agent': UA['User-Agent']}, method='POST')
+    for a in range(4):
+        try:
+            with urllib.request.urlopen(rq, timeout=180) as r: return json.loads(r.read() or b'[]')
+        except urllib.error.HTTPError as e:
+            if a == 3: raise RuntimeError('sql %s %s' % (e.code, e.read()[:300]))
+            time.sleep(5)
+
+sql("""create table if not exists public.terrains_dispo (idu text primary key, insee text not null, commune text, section text, numero text,
+ surface int, surface_libre int, statut text, zone text, typezone text, lat double precision, lon double precision,
+ pm_nom text, pm_siren text, pm_forme text, maj date default current_date);
+alter table public.terrains_dispo enable row level security;
+create index if not exists terrains_dispo_insee on public.terrains_dispo(insee);""")
+
+# Propriétaires personnes morales (fichier unifié DGFiP, parquet)
+PM = {}
+try:
+    import duckdb
+    pq = 'pm.parquet'
+    if not os.path.exists(pq): open(pq, 'wb').write(get('https://www.data.gouv.fr/api/1/datasets/r/913b0f65-3a22-4049-beb0-c33e5084df79', t=900, raw=True))
+    con = duckdb.connect(); cols = [c[0] for c in con.execute(f"describe select * from '{pq}'").fetchall()]
+    print('colonnes PM :', ', '.join(cols)[:600])
+    low = {c.lower(): c for c in cols}
+    def col(*keys):
+        for k in keys:
+            for l, c in low.items():
+                if k in l: return c
+    c_idu = col('idu', 'id_parcelle', 'idpar'); c_nom = col('denomination', 'dénomination', 'nom'); c_siren = col('siren'); c_forme = col('forme_juridique_abregee', 'forme')
+    c_dep = col('departement', 'dep'); c_com = col('code_commune', 'commune'); c_pre = col('prefixe', 'préfixe'); c_sec = col('section'); c_num = col('plan', 'numero', 'num')
+    c_type = col('type', 'nature_fichier', 'fichier')
+    print('colonnes retenues :', c_idu, c_nom, c_siren, c_forme, c_dep, c_com, c_pre, c_sec, c_num, c_type)
+    deps = os.environ.get('DEPTS', '2A 2B').split()
+    where = ' or '.join(f"cast(\"{c_dep}\" as varchar) = '{d}'" for d in deps) if c_dep else 'true'
+    rows = con.execute(f"select * from '{pq}' where {where}").fetchall()
+    for r in rows:
+        d = dict(zip(cols, r))
+        if c_idu and d.get(c_idu): idu = str(d[c_idu]).replace(' ', '')
+        else:
+            try:
+                dep = str(d[c_dep]).zfill(2); com = str(d[c_com]).zfill(3)[-3:]; pre = str(d.get(c_pre) or '000').zfill(3)
+                idu = (dep + com + pre + str(d[c_sec]).strip().rjust(2, '0') + str(d[c_num]).strip().zfill(4)).upper()
+            except Exception: continue
+        if len(idu) != 14: continue
+        PM.setdefault(idu, (str(d.get(c_nom) or '')[:120], str(d.get(c_siren) or '')[:9], str(d.get(c_forme) or '')[:20]))
+    print('parcelles de personnes morales chargées :', len(PM))
+except Exception as e:
+    print('PM indisponible :', str(e)[:200])
+
+CONSTR = {'U', 'AUC'}
+def zones(bb):
+    g = json.dumps(mapping(box(*bb)))
+    out, st = [], 0
+    while True:
+        j = get('https://apicarto.ign.fr/api/gpu/zone-urba?' + urllib.parse.urlencode({'geom': g, '_limit': 500, '_start': st}))
+        f = j.get('features', []); out += f
+        if len(f) < 500: break
+        st += 500
+    cc, st = [], 0
+    while True:
+        j = get('https://apicarto.ign.fr/api/gpu/secteur-cc?' + urllib.parse.urlencode({'geom': g, '_limit': 500, '_start': st}))
+        f = j.get('features', []); cc += f
+        if len(f) < 500: break
+        st += 500
+    return out, cc
+
+tot = {'communes': 0, 'sans_zonage': 0, 'libre': 0, 'divisible': 0, 'erreurs': 0}
+for dep in os.environ.get('DEPTS', '2A 2B').split():
+    comms = get(f'https://geo.api.gouv.fr/departements/{dep}/communes?fields=code,nom')
+    only = os.environ.get('INSEE', '').split()
+    for c in comms:
+        insee, nom = c['code'], c['nom']
+        if only and insee not in only: continue
+        try:
+            par = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-parcelles.json.gz')['features']
+            bat = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-batiments.json.gz').get('features', [])
+            if not par: continue
+            geoms = [shape(f['geometry']) for f in par]
+            bb = unary_union([g.envelope for g in geoms]).bounds
+            zu, cc = zones(bb)
+            zl = []
+            for z in zu:
+                p = z['properties']; tz = str(p.get('typezone') or '').upper()
+                if tz in CONSTR and str(p.get('insee') or insee)[:5] in (insee, ''): zl.append((transform(T, shape(z['geometry'])).buffer(0), p.get('libelle') or tz, tz))
+            for z in cc:
+                p = z['properties']
+                if str(p.get('typesect') or '') in ('01', '1'): zl.append((transform(T, shape(z['geometry'])).buffer(0), 'Secteur constructible (carte communale)', 'CC'))
+            tot['communes'] += 1
+            if not zl: tot['sans_zonage'] += 1; print(f'{insee} {nom} : pas de zone constructible publiée'); continue
+            zt = STRtree([z[0] for z in zl])
+            bl = [transform(T, shape(b['geometry'])).buffer(0) for b in bat if b.get('geometry')]
+            bt = STRtree(bl) if bl else None
+            rows = []
+            for f, g0 in zip(par, geoms):
+                pr = f['properties']; g = transform(T, g0).buffer(0); a = g.area
+                if a < 300: continue
+                best, inter = None, 0.0
+                for i in zt.query(g):
+                    x = g.intersection(zl[i][0]).area; inter += x
+                    if not best or x > best[0]: best = (x, zl[i])
+                if inter / a < 0.6: continue
+                built = sum(g.intersection(bl[i]).area for i in bt.query(g)) if bt else 0.0
+                if built < 20 and built < 0.03 * a: statut, libre = 'libre', a
+                else:
+                    if a < 2000: continue
+                    fp = unary_union([bl[i].buffer(5) for i in bt.query(g)]) if bt else None
+                    libre = g.difference(fp).area if fp else a
+                    if libre < 1000: continue
+                    statut = 'divisible'
+                idu = pr['id']; c0 = g0.representative_point(); pm = PM.get(idu)
+                rows.append((idu, insee, nom, pr.get('section'), pr.get('numero'), int(round(pr.get('contenance') or a)), int(libre), statut, str(best[1][1])[:20], best[1][2], round(c0.y, 6), round(c0.x, 6), pm[0] if pm else None, pm[1] if pm else None, pm[2] if pm else None))
+                tot[statut] += 1
+            sql(f"delete from public.terrains_dispo where insee = '{insee}'")
+            q = lambda v: 'null' if v is None or v == '' else ("'" + str(v).replace("'", "''") + "'" if isinstance(v, str) else str(v))
+            for i in range(0, len(rows), 800):
+                vals = ','.join('(' + ','.join(q(v) for v in r) + ')' for r in rows[i:i + 800])
+                sql('insert into public.terrains_dispo (idu,insee,commune,section,numero,surface,surface_libre,statut,zone,typezone,lat,lon,pm_nom,pm_siren,pm_forme) values ' + vals + ' on conflict (idu) do nothing')
+            print(f"{insee} {nom} : {sum(1 for r in rows if r[7]=='libre')} libres, {sum(1 for r in rows if r[7]=='divisible')} divisibles")
+        except Exception as e:
+            tot['erreurs'] += 1; print(f'{insee} {nom} : erreur {str(e)[:150]}')
+print('TOTAL', json.dumps(tot))
