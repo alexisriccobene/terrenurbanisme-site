@@ -49,17 +49,18 @@
  </div>
  <div class="tt-lh"><div><h3 class="tt-h3" id="tt-h3">Aperçu de la liste</h3><small id="tt-acces" class="tt-acces"></small></div><button class="btn ghost" type="button" id="tt-dl" hidden>Télécharger (Excel)</button></div>
  <div class="tt-flt" id="tt-flt" hidden>
-  <label><span>Trier par</span><select id="f-tri"><option value="sa">Surface croissante</option><option value="sd">Surface décroissante</option><option value="ld">Surface libre décroissante</option><option value="co">Commune</option></select></label>
+  <label><span>Trier par</span><select id="f-tri"><option value="sa">Surface croissante</option><option value="sd">Surface décroissante</option><option value="ld">Surface libre décroissante</option><option value="pa">Valeur croissante</option><option value="pd">Valeur décroissante</option><option value="co">Commune</option></select></label>
   <label><span>Commune</span><select id="f-com"></select></label>
   <label><span>Type</span><select id="f-typ"><option value="">Tous</option><option value="libre">Terrains nus</option><option value="divisible">Bâtis divisibles</option></select></label>
   <label><span>Propriétaire</span><select id="f-pro"><option value="">Tous</option><option value="soc">Sociétés</option><option value="part">Particuliers</option></select></label>
   <label><span>Surface min. (m²)</span><input id="f-min" type="number" inputmode="numeric" min="0" step="100"></label>
   <label><span>Surface max. (m²)</span><input id="f-max" type="number" inputmode="numeric" min="0" step="100"></label>
  </div>
- <div class="tt-tab-w"><table class="tt-tab"><thead><tr><th>Référence</th><th>Commune</th><th>Surface</th><th>Zone</th><th>Type</th><th>Propriétaire</th></tr></thead><tbody id="tt-ex"></tbody></table></div>
+ <div class="tt-tab-w"><table class="tt-tab"><thead><tr><th>Référence</th><th>Commune</th><th>Surface</th><th>Zone</th><th>Type</th><th>Valeur estimée</th><th>Propriétaire</th></tr></thead><tbody id="tt-ex"></tbody></table></div>
+ <p class="tt-src">Valeur estimée à partir des ventes de terrains à bâtir enregistrées par l'administration fiscale (2021-2025) dans la commune ou, à défaut, dans le secteur. C'est une indication, pas une expertise.</p>
  <div class="tt-lock" id="tt-lock">
   <b>Débloquez la liste complète</b>
-  <ul><li>La référence cadastrale et la position exacte de chaque terrain</li><li>La surface, la zone du PLU et ce qu'on peut y construire</li><li>Le propriétaire quand c'est une société, ou l'accès direct à France Cadastre</li><li>Le rapport d'urbanisme détaillé de chaque terrain, à commander en un clic</li></ul>
+  <ul><li>La référence cadastrale et la position exacte de chaque terrain</li><li>La surface, la zone du PLU et la valeur estimée d'après les ventes de terrains autour</li><li>Le propriétaire quand c'est une société, avec l'adresse du siège et le dirigeant, ou l'accès direct à France Cadastre</li><li>Le rapport d'urbanisme détaillé de chaque terrain, à commander en un clic</li></ul>
   <div class="tt-offres">
    <div class="tt-offre tt-star"><span class="tt-badge">Meilleure offre</span><b>Liste + rapport d'urbanisme</b><p class="tt-prix">24,90 €<s>34,80 €</s></p><p>Toute la liste du secteur pendant 30 jours, et le rapport complet du terrain qui vous plaît.</p><button class="btn" type="button" data-offre="pack">Débloquer avec le rapport</button></div>
    <div class="tt-offre"><b>Liste complète</b><p class="tt-prix">19,90 €</p><p>Tous les terrains du secteur pendant 30 jours, avec l'export Excel.</p><button class="btn ghost" type="button" data-offre="liste">Débloquer la liste</button></div>
@@ -167,9 +168,11 @@
 .tt-star{border:2px solid #C98B2B;background:#45332A}.tt-badge{position:absolute;top:-12px;left:18px;background:#C98B2B;color:#2A1D17;font-size:12px;font-weight:800;padding:5px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.04em}
 .tt-acces{color:#2F7D4A;font-weight:700}
 @media (max-width:700px){.tt-offres{grid-template-columns:1fr}}
+.tt-socinfo{margin-top:8px;padding:10px 12px;border-radius:10px;background:#EEF4FB;color:#17324F;font-size:13.5px;line-height:1.5;white-space:normal}.tt-socinfo a{color:#1F5FA8}
+.tt-src{font-size:12.5px;color:var(--muet);margin:8px 0 0}
 </style>
 <script src="/assets/leaflet.js"></script>
-<script defer src="/assets/terrain.js?v=14"></script>
+<script defer src="/assets/terrain.js?v=15"></script>
 </main>
 <footer><div class="wrap">
 <div class="cols">

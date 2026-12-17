@@ -34,7 +34,7 @@
     var nl = j.communes.reduce(function(a, c){ return a + c.libres; }, 0), nd = j.total - nl;
     $('tt-sub').textContent = fmt(nl) + ' terrain' + (nl > 1 ? 's' : '') + ' nu' + (nl > 1 ? 's' : '') + ' et ' + fmt(nd) + ' terrain' + (nd > 1 ? 's' : '') + ' bâti' + (nd > 1 ? 's' : '') + ' divisible' + (nd > 1 ? 's' : '') + ' · ' + j.communes.length + ' commune' + (j.communes.length > 1 ? 's' : '');
     $('tt-com-l').innerHTML = j.communes.sort(function(a, b){ return (b.libres + b.divisibles) - (a.libres + a.divisibles); }).map(function(c){ return '<li><span>' + esc(c.nom) + (c.km ? ' <small>· ' + c.km + ' km</small>' : '') + '</span><b>' + fmt(c.libres + c.divisibles) + '</b></li>'; }).join('');
-    $('tt-ex').innerHTML = j.exemples.map(function(x){ return '<tr><td><span class="tt-blur"></span></td><td>' + esc(x.commune) + '</td><td>' + fmt(x.surface) + ' m²</td><td>' + esc(x.zone) + '</td><td>' + (x.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(x.libre) + ' m² libres') + '</td><td><span class="tt-blur"></span></td></tr>'; }).join('') + '<tr><td colspan="6" style="color:var(--muet)">… et ' + fmt(Math.max(0, j.total - j.exemples.length)) + ' autres terrains</td></tr>';
+    $('tt-ex').innerHTML = j.exemples.map(function(x){ return '<tr><td><span class="tt-blur"></span></td><td>' + esc(x.commune) + '</td><td>' + fmt(x.surface) + ' m²</td><td>' + esc(x.zone) + '</td><td>' + (x.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(x.libre) + ' m² libres') + '</td><td><span class="tt-blur"></span></td><td><span class="tt-blur"></span></td></tr>'; }).join('') + '<tr><td colspan="7" style="color:var(--muet)">… et ' + fmt(Math.max(0, j.total - j.exemples.length)) + ' autres terrains</td></tr>';
     if (!map){
       map = L.map('tt-map', { scrollWheelZoom: true, wheelPxPerZoomLevel: 90, zoomSnap: 0.25, zoomDelta: 0.5 });
       var W = 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&STYLE=normal&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&LAYER=';
@@ -98,8 +98,16 @@
     d.querySelector('[data-f=plan]').classList.toggle('on', !sat); d.querySelector('[data-f=sat]').classList.toggle('on', sat); d.querySelector('.tt-cad').classList.toggle('on', map.hasLayer(fCad)); }
   function ref(r){ return r.section + ' ' + r.numero; }
   function rapport(r){ return '/?commune=' + r.idu.slice(0, 5) + '&section=' + encodeURIComponent(r.section) + '&numero=' + encodeURIComponent(r.numero) + '#recherche'; }
+  function valeur(r){
+    if (!r.prix_m2) return null; var m2 = r.statut === 'libre' ? r.surface : r.surface_libre;
+    return { m2: r.prix_m2, total: m2 && m2 <= 5000 ? Math.round(r.prix_m2 * m2 / 1000) * 1000 : null };
+  }
+  function valeurHtml(r){
+    var v = valeur(r); if (!v) return '<span class="tt-part">Pas assez de ventes</span>';
+    return (v.total ? '<b>≈ ' + fmt(v.total) + ' €</b><br>' : '') + '<span class="tt-part">' + fmt(v.m2) + ' €/m² ' + (r.prix_src === 'commune' ? 'dans la commune' : 'dans le secteur') + '</span>';
+  }
   function proprio(r){
-    if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<div class="tt-acts"><a class="tt-b tt-b2 tt-bleu" href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(r.pm_siren) + '" target="_blank" rel="noopener">Voir la société · SIREN ' + esc(r.pm_siren) + '</a></div>' : '');
+    if (r.pm_nom) return '<b>' + esc(r.pm_nom) + '</b>' + (r.pm_siren ? '<div class="tt-acts"><button type="button" class="tt-b tt-b2 tt-bleu tt-soc" data-siren="' + esc(r.pm_siren) + '">Contacter la société</button></div><div class="tt-socinfo" hidden></div>' : '');
     return '<span class="tt-part">Particulier</span><div class="tt-acts"><button type="button" class="tt-b tt-b2 tt-fc">Identifier le propriétaire sur France Cadastre</button></div>';
   }
   function showFull(l, fin){
@@ -109,7 +117,7 @@
     $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(19);
     mk = []; l.forEach(function(r, i){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
-      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').on('click', function(){ choisir(i, true); }).addTo(layer)); });
+      .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + (valeur(r) && valeur(r).total ? '<br>Valeur estimée ≈ ' + fmt(valeur(r).total) + ' €' : '') + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').on('click', function(){ choisir(i, true); }).addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
     $('tt-acces').textContent = fin ? 'Accès jusqu\'au ' + new Date(fin).toLocaleDateString('fr-FR') : ''; render();
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -122,12 +130,12 @@
     vue = full.map(function(r, i){ return i; }).filter(function(i){ var r = full[i];
       return (!fc || r.commune === fc) && (!ft || r.statut === ft) && (!fp || (fp === 'soc' ? !!r.pm_nom : !r.pm_nom)) && (!smin || r.surface >= smin) && (!smax || r.surface <= smax); });
     vue.sort(function(x, y){ var a = full[x], b = full[y];
-      if (tri === 'sd') return b.surface - a.surface; if (tri === 'ld') return (b.surface_libre || b.surface) - (a.surface_libre || a.surface);
+      if (tri === 'sd') return b.surface - a.surface; if (tri === 'pa' || tri === 'pd'){ var va = (valeur(a) || {}).total || 0, vb = (valeur(b) || {}).total || 0; if (!va !== !vb) return va ? -1 : 1; return tri === 'pa' ? va - vb : vb - va; } if (tri === 'ld') return (b.surface_libre || b.surface) - (a.surface_libre || a.surface);
       if (tri === 'co') return a.commune.localeCompare(b.commune) || a.surface - b.surface; return a.surface - b.surface; });
     $('tt-h3').textContent = 'Liste complète · ' + fmt(vue.length) + ' terrain' + (vue.length > 1 ? 's' : '');
     $('tt-ex').innerHTML = vue.map(function(i){ var r = full[i];
-      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><div class="tt-acts"><button type="button" class="tt-b tt-vert tt-loc">Voir sur la carte</button><a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a></div></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
-    }).join('') || '<tr><td colspan="6">Aucun terrain avec ces critères.</td></tr>';
+      return '<tr class="tt-row" data-i="' + i + '"><td data-l="Référence"><b>' + esc(ref(r)) + '</b><div class="tt-acts"><button type="button" class="tt-b tt-vert tt-loc">Voir sur la carte</button><a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a></div></td><td data-l="Commune">' + esc(r.commune) + '</td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + '</td><td data-l="Valeur estimée">' + valeurHtml(r) + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
+    }).join('') || '<tr><td colspan="7">Aucun terrain avec ces critères.</td></tr>';
     var on = {}; vue.forEach(function(i){ on[i] = 1; });
     mk.forEach(function(m, i){ if (on[i]) { if (!layer.hasLayer(m)) layer.addLayer(m); } else layer.removeLayer(m); });
   }
@@ -158,7 +166,15 @@
   }
   $('tt-ex').addEventListener('click', function(e){
     var tr = e.target.closest('tr.tt-row');
-    if (tr && mk.length && !e.target.closest('a') && !e.target.closest('.tt-fc')){ choisir(+tr.dataset.i, false); return; }
+    if (tr && mk.length && !e.target.closest('a') && !e.target.closest('.tt-fc') && !e.target.closest('.tt-soc') && !e.target.closest('.tt-socinfo')){ choisir(+tr.dataset.i, false); return; }
+    var so = e.target.closest('.tt-soc');
+    if (so){ var box = so.parentNode.nextElementSibling; if (!box.hidden){ box.hidden = true; return; } box.hidden = false; box.innerHTML = 'Recherche…';
+      fetch('https://recherche-entreprises.api.gouv.fr/search?q=' + so.dataset.siren + '&page=1&per_page=1').then(function(x){ return x.json(); }).then(function(j){
+        var e2 = j && j.results && j.results[0]; if (!e2){ box.innerHTML = 'Société introuvable.'; return; }
+        var sg = e2.siege || {}, ds = (e2.dirigeants || []).slice(0, 3).map(function(d){ return esc(d.denomination || ((d.prenoms || '').split(' ')[0] + ' ' + (d.nom || '')).trim()) + (d.qualite ? ' <span class="tt-part">(' + esc(d.qualite) + ')</span>' : ''); });
+        box.innerHTML = '<b>Siège</b><br>' + esc(sg.adresse || sg.geo_adresse || '') + (ds.length ? '<br><b>Dirigeant' + (ds.length > 1 ? 's' : '') + '</b><br>' + ds.join('<br>') : '') + (e2.etat_administratif === 'F' ? '<br><span class="tt-part">Société fermée</span>' : '') + '<br><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(so.dataset.siren) + '" target="_blank" rel="noopener">Fiche complète · SIREN ' + esc(so.dataset.siren) + '</a>';
+      }).catch(function(){ box.innerHTML = '<a href="https://annuaire-entreprises.data.gouv.fr/entreprise/' + esc(so.dataset.siren) + '" target="_blank" rel="noopener">Voir la fiche de la société</a>'; });
+      return; }
     var a = e.target.closest('.tt-fc'); if (!a) return;
     var tr = a.closest('tr.tt-row'), r = full && tr ? full[+tr.dataset.i] : null; if (!r) return;
     var ins = r.idu.slice(0, 5), f = document.createElement('form');
@@ -170,8 +186,8 @@
   $('tt-dl').addEventListener('click', function(){
     if (!full) return;
     var c = function(v){ v = String(v == null ? '' : v); return '"' + v.replace(/"/g, '""') + '"'; };
-    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport d\'urbanisme (14,90 €)']].concat(vue.map(function(i){ var r = full[i];
-      return [r.commune, r.section, r.numero, r.surface, r.surface_libre, r.statut === 'libre' ? 'Terrain nu' : 'Divisible', r.zone, r.pm_nom || 'Particulier', r.pm_siren || '', r.lat, r.lon, 'https://terrenurbanisme.com' + rapport(r)];
+    var rows = [['Commune', 'Section', 'Numéro', 'Surface m²', 'Surface libre m²', 'Type', 'Zone', 'Valeur estimée €', 'Prix €/m² du secteur', 'Propriétaire (société)', 'SIREN', 'Latitude', 'Longitude', 'Rapport d\'urbanisme (14,90 €)']].concat(vue.map(function(i){ var r = full[i];
+      return [r.commune, r.section, r.numero, r.surface, r.surface_libre, r.statut === 'libre' ? 'Terrain nu' : 'Divisible', r.zone, (valeur(r) || {}).total || '', r.prix_m2 || '', r.pm_nom || 'Particulier', r.pm_siren || '', r.lat, r.lon, 'https://terrenurbanisme.com' + rapport(r)];
     }));
     var blob = new Blob(['\ufeff' + rows.map(function(x){ return x.map(c).join(';'); }).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'terrains-' + (last ? last.nom : 'liste').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
