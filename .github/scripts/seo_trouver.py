@@ -49,7 +49,7 @@ P.append(page('guides/trouver-terrain-constructible.html',
  'Comment trouver un terrain constructible : 7 méthodes efficaces',
  "Trouver un terrain constructible sans y passer des mois : annonces, mairie, cadastre, PLU, notaires, terrains divisibles et recherche par commune. Les méthodes qui marchent, et comment les combiner.",
  "Les meilleurs terrains à bâtir partent souvent avant d'être publiés. Voici les sept méthodes pour les trouver, de la plus courante à la plus efficace.",
- '''<p>Chercher un terrain constructible, c'est souvent des semaines d'annonces, de tours en voiture et d'allers-retours en mairie. Le problème est simple : la plupart des terrains à bâtir ne sont jamais mis en vente sur les sites d'annonces, et ceux qui le sont partent vite. Les méthodes ci-dessous permettent de sortir de cette impasse.</p>
+ '''<p>Chercher un terrain constructible demande souvent des semaines d'annonces, de repérages sur place et de démarches en mairie. Le problème est simple : la plupart des terrains à bâtir ne sont jamais mis en vente sur les sites d'annonces, et ceux qui le sont partent vite. Les méthodes ci-dessous permettent de sortir de cette impasse.</p>
 <h2>1. Les sites d'annonces et les agences</h2>
 <p>C'est le point de départ, mais pas le meilleur. Les terrains publiés sont visibles de tous, la concurrence est forte et les prix sont souvent au plus haut. Créez des alertes sur plusieurs sites et contactez les agences du secteur : elles connaissent parfois des terrains avant leur publication.</p>
 <h2>2. Le plan local d'urbanisme de la commune</h2>
