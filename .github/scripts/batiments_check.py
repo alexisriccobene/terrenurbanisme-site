@@ -10,6 +10,7 @@ from pyproj import Transformer
 UA = {'User-Agent': 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)'}
 REF = os.environ['REF']; TOK = os.environ['SUPABASE_ACCESS_TOKEN']
 CH, NCH = int(os.environ.get('CHUNK', '0')), int(os.environ.get('CHUNKS', '1'))
+ONLY = os.environ.get('INSEE', '').split()
 T = Transformer.from_crs(4326, 2154, always_xy=True).transform
 def get(u, t=180):
     last = None
@@ -39,6 +40,7 @@ def bdtopo(bb):
         if len(f) < 5000: return out
         start += 5000
 communes = [r['insee'] for r in sql("select distinct insee from terrains_dispo where statut in ('libre','divisible') order by insee")][CH::NCH]
+if ONLY: communes = [c for c in communes if c in ONLY]
 tot = {'controles': 0, 'devenus_divisibles': 0, 'retires': 0, 'libre_reduit': 0}
 for insee in communes:
     rows = sql(f"select idu, statut, surface_libre from terrains_dispo where insee='{insee}' and statut in ('libre','divisible')")

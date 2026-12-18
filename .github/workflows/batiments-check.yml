@@ -1,5 +1,8 @@
 name: Controle des batiments (BD TOPO)
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      insee: { default: '' }
 permissions:
   contents: read
 jobs:
@@ -15,6 +18,7 @@ jobs:
       REF: nmoigruxnhsidrhqtzid
       CHUNK: ${{ matrix.chunk }}
       CHUNKS: 6
+      INSEE: ${{ github.event.inputs.insee }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q shapely pyproj && python3 .github/scripts/batiments_check.py

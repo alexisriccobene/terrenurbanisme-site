@@ -9,6 +9,7 @@ from pyproj import Transformer
 UA = {'User-Agent': 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)'}
 REF = os.environ['REF']; TOK = os.environ['SUPABASE_ACCESS_TOKEN']
 CH, NCH = int(os.environ.get('CHUNK', '0')), int(os.environ.get('CHUNKS', '1'))
+ONLY = os.environ.get('INSEE', '').split()
 T = Transformer.from_crs(4326, 2154, always_xy=True).transform
 def get(u, t=120, js=True):
     last = None
@@ -58,6 +59,8 @@ def touche(tree, geoms, g):
     return sum(geoms[i].intersection(g).area for i in tree.query(g)) > 0.3 * g.area
 communes = [r['insee'] for r in sql("select distinct insee from terrains_dispo order by insee")]
 communes = communes[CH::NCH]
+if ONLY: communes = [c for c in communes if c in ONLY]
+if ONLY: communes = [c for c in communes if c in ONLY]
 tot = {'rouge': 0, 'orange': 0, 'vert': 0}
 for insee in communes:
     rows = sql(f"select idu, lat, lon from terrains_dispo where insee='{insee}'")

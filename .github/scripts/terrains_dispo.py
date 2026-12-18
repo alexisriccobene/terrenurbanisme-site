@@ -121,6 +121,15 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
             for z in cc:
                 p = z['properties']
                 if str(p.get('typesect') or '') in ('01', '1'): zl.append((transform(T, shape(z['geometry'])).buffer(0), 'Carte communale', 'CC'))
+            if not zl:
+                # PLU absent du Géoportail de l'Urbanisme : zonage numérisé par nos soins (table zonage_local)
+                for z in sql(f"select libelle, typezone, geom from public.zonage_local where insee='{insee}'"):
+                    tz = str(z.get('typezone') or '').upper()
+                    if tz in CONSTR and z.get('geom'):
+                        g = z['geom'] if isinstance(z['geom'], dict) else json.loads(z['geom'])
+                        try: zl.append((transform(T, shape(g.get('geometry', g))).buffer(0), z.get('libelle') or tz, tz))
+                        except Exception: pass
+                if zl: print(insee, 'zonage local', len(zl))
             tot['communes'] += 1
             if not zl: tot['sans_zonage'] += 1; print(f'{insee} {nom} : pas de zone constructible publiée'); continue
             zt = STRtree([z[0] for z in zl])
