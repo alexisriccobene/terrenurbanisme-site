@@ -1,1 +1,1 @@
-select count(*) blobs, sum(n_libre+n_div) terrains, count(*) filter (where maj = current_date and insee not like '2%' and insee not like '90%') nouvelles, pg_size_pretty(pg_database_size(current_database())) db from terrains_blob
+select count(*) communes, sum(n_libre+n_div) terrains, pg_size_pretty(pg_database_size(current_database())) taille from terrains_blob;
