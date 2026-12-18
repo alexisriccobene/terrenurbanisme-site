@@ -1,1 +1,1 @@
-select (select count(*) from terrains_blob) blobs, (select count(*) from terrains_passes) passes, (select sum(n_libre+n_div) from terrains_blob) terrains, pg_size_pretty(pg_database_size(current_database())) taille;
+select annees, count(*) from terrains_prix group by annees order by 2 desc limit 5;
