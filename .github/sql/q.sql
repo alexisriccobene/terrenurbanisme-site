@@ -1,1 +1,1 @@
-select count(*) n, count(*) filter (where statut='libre') libres, count(*) filter (where feu is not null) feux, count(distinct insee) communes, pg_size_pretty(pg_total_relation_size('terrains_dispo')) t from terrains_dispo where insee like '90%'
+select pg_get_functiondef('public.terrains_apercu'::regproc) a, pg_get_viewdef('public.terrains_communes') v
