@@ -241,6 +241,6 @@
     com = { code: q.get('c'), nom: q.get('n') }; inp.value = q.get('n');
     if (q.get('r')) $('tt-r').value = q.get('r'); $('tt-min').value = q.get('min') || ''; $('tt-max').value = q.get('max') || ''; if (q.get('t')) $('tt-t').value = q.get('t');
     auto = q.get('liste') === '1'; paye = /^cs_[A-Za-z0-9_]+$/.test(q.get('paye') || '') ? q.get('paye') : null; offreAuto = /^(liste|pack)$/.test(q.get('offre') || '') ? q.get('offre') : null; cleUrl = /^[a-f0-9]{40}$/.test(q.get('cle') || '') ? q.get('cle') : null; rapAuto = /^[0-9A-Z]{14}$/.test(q.get('rapport') || '') ? q.get('rapport') : null;
-    setTimeout(function(){ $('tt-f').requestSubmit ? $('tt-f').requestSubmit() : $('tt-f').dispatchEvent(new Event('submit', { cancelable: true })); }, 300);
+    if (!q.get('min') || !q.get('max')) { setTimeout(function(){ $('tt-min').focus(); }, 300); } else setTimeout(function(){ $('tt-f').requestSubmit ? $('tt-f').requestSubmit() : $('tt-f').dispatchEvent(new Event('submit', { cancelable: true })); }, 300);
   } else if (q.get('commune')){ inp.value = q.get('commune'); }
 })();

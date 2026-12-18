@@ -1408,3 +1408,6 @@ s.old{color:#E5584B;font-weight:600}
 .v-mail-ok{margin:0;padding:12px 16px;border-radius:12px;background:#E8F3EC;color:#1F6B42;font-size:14.5px}
 .v-mail .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:600px){.v-mail-f{padding:12px}.v-mail-r input[type=email]{font-size:16px}}
+.menu .btn-find{background:#2F7A4B;margin-right:-12px}
+.menu .btn-find:hover{background:#276840}
+@media (max-width:1180px){.menu .btn-find{margin:6px 0 0}.menu .btn{padding:10px 16px;margin-top:6px}}
