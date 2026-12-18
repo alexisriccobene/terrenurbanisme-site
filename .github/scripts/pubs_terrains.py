@@ -72,7 +72,7 @@ def cta(path, titre):
     d.text((W / 2, 1185), 'contact@terrenurbanisme.com', font=F(32, 'Regular'), fill=(214, 232, 220), anchor='mm')
     im.save(path)
 CORSE = {'2A': 'CORSE-DU-SUD', '2B': 'HAUTE-CORSE'}
-COMMUNES = os.environ.get('INSEE', '2A247 2A288 2A114 2A041 2A004 2B033 2A139 2B050 2A249').split()
+COMMUNES = os.environ.get('INSEE', '2A247 2A288 2A114 2A041 2A004 2B033 2A139 2B050 2A249').replace('-', ' ').split()
 idx = 2
 for insee in COMMUNES:
     c = sql(f"select nom, n_libre, n_div from terrains_blob where insee='{insee}'")[0]
@@ -94,7 +94,7 @@ for insee in COMMUNES:
 # carrousel de présentation
 dos = f'{OUT}/01-presentation'; os.makedirs(dos, exist_ok=True)
 pts = [(float(r['lat']), float(r['lon'])) for r in sql("select lat, lon from terrains_rows(array['2A288'])")]
-img, _ = satellite(pts, 17); img = degrade(img, 0, 640, 230, 0); img = degrade(img, 1000, H, 0, 230); d = ImageDraw.Draw(img)
+img, _ = satellite(pts, 17); img = degrade(img, 0, 820, 245, 60); img = degrade(img, 1000, H, 0, 230); d = ImageDraw.Draw(img)
 d.text((80, 80), 'NOUVEAU', font=F(30), fill=(190, 230, 205))
 y = texte(d, (80, 125), 'Trouvez votre terrain constructible', F(92), W - 160, (255, 255, 255), 1.05)
 texte(d, (80, y + 55), 'Chaque point est un terrain situé en zone constructible du PLU.', F(38, 'Regular'), W - 200, (230, 240, 234), 1.3)
