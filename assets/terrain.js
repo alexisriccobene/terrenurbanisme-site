@@ -30,7 +30,7 @@
     full = null; selection = false; $('tt-lock-t').textContent = 'Recevez les 10 meilleurs terrains pour votre recherche'; $('tt-acces').textContent = ''; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dls').hidden = true; $('tt-inclus').hidden = true;
     var res = $('tt-res'), vide = $('tt-vide'); res.hidden = true; vide.hidden = true;
     if (!j || !j.ok){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; return; }
-    if (!j.couvert || !j.total){ vide.hidden = false; vide.innerHTML = j.couvert ? 'Aucun terrain ne correspond à ces critères. Élargissez le rayon ou la surface.' : '<b>' + esc(com.nom) + '</b> : la recherche couvre pour l\'instant la Corse, et uniquement les communes dont le zonage est publié. Élargissez le rayon pour inclure les communes voisines.'; return; }
+    if (!j.couvert || !j.total){ vide.hidden = false; vide.innerHTML = j.couvert ? 'Aucun terrain ne correspond à ces critères. Élargissez le rayon ou la surface.' : '<b>' + esc(com.nom) + '</b> : le plan d\'urbanisme de cette commune n\'est pas encore numérisé dans nos données, nous ne pouvons donc pas encore lister ses terrains. Élargissez le rayon pour voir les communes voisines.'; return; }
     res.hidden = false;
     $('tt-tot').textContent = fmt(j.total); $('tt-lbl').textContent = j.total > 1 ? 'terrains constructibles trouvés' : 'terrain constructible trouvé';
     var nl = j.communes.reduce(function(a, c){ return a + c.libres; }, 0), nd = j.total - nl;
