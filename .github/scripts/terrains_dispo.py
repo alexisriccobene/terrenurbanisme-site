@@ -80,19 +80,25 @@ except Exception as e:
 CONSTR = {'U', 'AUC'}
 PUBLIC = {'COM', 'DEPT', 'COLL', 'ETAT', 'REG', 'CTC', 'EPCI', 'CC', 'CA', 'SIVU', 'SIVOM', 'SMIX', 'SYND', 'EPA', 'EPIC'}
 def zones(bb):
-    g = json.dumps(mapping(box(*bb)))
-    out, st = [], 0
-    while True:
-        j = get('https://apicarto.ign.fr/api/gpu/zone-urba?' + urllib.parse.urlencode({'geom': g, '_limit': 500, '_start': st}))
-        f = j.get('features', []); out += f
-        if len(f) < 500: break
-        st += 500
-    cc, st = [], 0
-    while True:
-        j = get('https://apicarto.ign.fr/api/gpu/secteur-cc?' + urllib.parse.urlencode({'geom': g, '_limit': 500, '_start': st}))
-        f = j.get('features', []); cc += f
-        if len(f) < 500: break
-        st += 500
+    # Grandes communes : l'API renvoie au plus 500 objets par appel ; on découpe la commune en carreaux
+    # et on dédoublonne (une zone à cheval sur deux carreaux revient deux fois).
+    x0, y0, x1, y1 = bb
+    n = 1 if (x1 - x0) * (y1 - y0) < 0.004 else 3
+    out, cc, vus = [], [], set()
+    for i in range(n):
+        for k in range(n):
+            g = json.dumps(mapping(box(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * k / n, x0 + (x1 - x0) * (i + 1) / n, y0 + (y1 - y0) * (k + 1) / n)))
+            for typ, dest in (('zone-urba', out), ('secteur-cc', cc)):
+                st = 0
+                for _ in range(20):
+                    f = get(f'https://apicarto.ign.fr/api/gpu/{typ}?' + urllib.parse.urlencode({'geom': g, '_limit': 500, '_start': st})).get('features', [])
+                    neuf = 0
+                    for z in f:
+                        cle = (typ, z.get('id') or json.dumps(z.get('properties'), sort_keys=True)[:300])
+                        if cle in vus: continue
+                        vus.add(cle); dest.append(z); neuf += 1
+                    if len(f) < 500 or not neuf: break
+                    st += 500
     return out, cc
 
 tot = {'communes': 0, 'sans_zonage': 0, 'libre': 0, 'divisible': 0, 'public': 0, 'erreurs': 0}
