@@ -1,1 +1,1 @@
-select left(geom::text, 160) g from zonage_local where insee='2B096' and typezone='U' limit 1
+select commune, statut, count(*) from terrains_dispo where insee in ('2B096','2B123','2B148','2B251') group by 1,2 order by 1,2
