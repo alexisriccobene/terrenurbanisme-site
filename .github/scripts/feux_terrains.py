@@ -48,29 +48,33 @@ def couche(typ):
         try: g.append(transform(T, shape(f['geometry'])).buffer(0))
         except Exception: pass
     print(typ, len(g)); return g, STRtree(g)
-ERC, tERC = couche('dreal:espaces_remarquables_caracteristiques')
-ESA, tESA = couche('dreal:espaces_strategiques_agricoles')
-cote = []
-for f in wfs('https://data.geopf.fr/wfs/ows', 'BDTOPO_V3:limite_terre_mer', (41.3, 8.5, 43.05, 9.6)):
-    try: cote.append(transform(T, shape(f['geometry'])))
-    except Exception: pass
-print('trait de cote', len(cote)); tC = STRtree(cote)
-def touche(tree, geoms, g):
-    return sum(geoms[i].intersection(g).area for i in tree.query(g)) > 0.3 * g.area
-communes = [r['insee'] for r in sql("select distinct insee from terrains_dispo order by insee")]
+DEPTS = os.environ.get('DEPTS', '').split()
+communes = [r['insee'] for r in sql("select distinct insee from terrains_dispo where statut in ('libre','divisible') and feu is null order by insee")]
+if DEPTS: communes = [c for c in communes if any(c.startswith(d) for d in DEPTS)]
 communes = communes[CH::NCH]
 if ONLY: communes = [c for c in communes if c in ONLY]
-if ONLY: communes = [c for c in communes if c in ONLY]
+CORSE = any(c[:2] in ('2A', '2B') for c in communes)
+ERC, tERC = couche('dreal:espaces_remarquables_caracteristiques') if CORSE else ([], STRtree([]))
+ESA, tESA = couche('dreal:espaces_strategiques_agricoles') if CORSE else ([], STRtree([]))
+def touche(tree, geoms, g):
+    return sum(geoms[i].intersection(g).area for i in tree.query(g)) > 0.3 * g.area
 tot = {'rouge': 0, 'orange': 0, 'vert': 0}
 for insee in communes:
-    rows = sql(f"select idu, lat, lon from terrains_dispo where insee='{insee}'")
+    rows = sql(f"select idu, lat, lon from terrains_dispo where insee='{insee}' and statut in ('libre','divisible')")
     if not rows: continue
-    dep = insee[:2]
+    dep = insee[:3] if insee.startswith('97') else insee[:2]
     try: par = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-parcelles.json.gz')['features']
     except Exception as e: print('cadastre', insee, e); continue
     geo = {p['properties']['id']: p['geometry'] for p in par}
     lats = [r['lat'] for r in rows]; lons = [r['lon'] for r in rows]
     bb = (min(lats) - .01, min(lons) - .01, max(lats) + .01, max(lons) + .01)
+    cote = []
+    try:
+        for f in wfs('https://data.geopf.fr/wfs/ows', 'BDTOPO_V3:limite_terre_mer', bb):
+            try: cote.append(transform(T, shape(f['geometry'])))
+            except Exception: pass
+    except Exception as e: print('cote', insee, str(e)[:80])
+    tC = STRtree(cote)
     poly = {'type': 'Polygon', 'coordinates': [[[bb[1], bb[0]], [bb[3], bb[0]], [bb[3], bb[2]], [bb[1], bb[2]], [bb[1], bb[0]]]]}
     pm = []
     try:
@@ -102,7 +106,7 @@ for insee in communes:
         g0 = geo.get(r['idu'])
         g = transform(T, shape(g0)).buffer(0) if g0 else transform(T, Point(r['lon'], r['lat'])).buffer(10)
         erc = touche(tERC, ERC, g); esa = touche(tESA, ESA, g)
-        riv = any(cote[i].distance(g) < 100 for i in tC.query(g.buffer(100)))
+        riv = bool(cote) and any(cote[i].distance(g) < 100 for i in tC.query(g.buffer(100)))
         ppr = bool(tPM) and any(pm[i].intersects(g) for i in tPM.query(g))
         pe = alt.get(r['idu'])
         feu = 'rouge' if (erc or riv) else 'orange' if (esa or ppr or (pe is not None and pe >= 25)) else 'vert'

@@ -78,6 +78,25 @@ except Exception as e:
     print('PM indisponible :', str(e)[:200])
 
 CONSTR = {'U', 'AUC'}
+
+def bdtopo(bb):
+    # Bâtiments de la BD TOPO (IGN, repérés sur photos aériennes) : rattrape les constructions récentes absentes du cadastre
+    out, start = [], 0
+    while True:
+        q = {'service': 'WFS', 'version': '2.0.0', 'request': 'GetFeature', 'typeNames': 'BDTOPO_V3:batiment', 'outputFormat': 'application/json', 'srsName': 'EPSG:4326', 'count': 5000, 'startIndex': start, 'bbox': '%f,%f,%f,%f,EPSG:4326' % bb}
+        f = get('https://data.geopf.fr/wfs/ows?' + urllib.parse.urlencode(q), t=180).get('features', [])
+        out += f
+        if len(f) < 5000 or start > 200000: return out
+        start += 5000
+
+DB_MAX = int(os.environ.get('DB_MAX_MB', '470'))
+def place_ok():
+    try:
+        r = sql("select pg_database_size(current_database())/1048576 as mb")
+        return r[0]['mb'] < DB_MAX, r[0]['mb']
+    except Exception: return True, 0
+nb_com = 0
+STOP = False
 PUBLIC = {'COM', 'DEPT', 'COLL', 'ETAT', 'REG', 'CTC', 'EPCI', 'CC', 'CA', 'SIVU', 'SIVOM', 'SMIX', 'SYND', 'EPA', 'EPIC'}
 def zones(bb):
     # Grandes communes : l'API renvoie au plus 500 objets par appel ; on découpe la commune en carreaux
@@ -108,6 +127,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
     ci, cn = int(os.environ.get('CHUNK', '0')), int(os.environ.get('CHUNKS', '1'))
     comms = [c for k, c in enumerate(sorted(comms, key=lambda x: x['code'])) if k % cn == ci]
     for c in comms:
+        if STOP: break
         insee, nom = c['code'], c['nom']
         if only and insee not in only: continue
         try:
@@ -141,7 +161,17 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
             tot['communes'] += 1
             if not zl: tot['sans_zonage'] += 1; print(f'{insee} {nom} : pas de zone constructible publiée'); continue
             zt = STRtree([z[0] for z in zl])
-            bl = [transform(T, shape(b['geometry'])).buffer(0) for b in bat if b.get('geometry')]
+            nb_com += 1
+            if nb_com % 25 == 1:
+                ok_place, mb = place_ok()
+                if not ok_place: print(f'ARRET : base de données à {mb} Mo, limite {DB_MAX} Mo'); STOP = True; break
+            try: bat = list(bat) + bdtopo((bb[0] - .001, bb[1] - .001, bb[2] + .001, bb[3] + .001))
+            except Exception as e: print(insee, 'bdtopo indisponible', str(e)[:100])
+            bl = []
+            for b in bat:
+                try:
+                    if b.get('geometry'): bl.append(transform(T, shape(b['geometry'])).buffer(0))
+                except Exception: pass
             bt = STRtree(bl) if bl else None
             rows = []
             for f, g0 in zip(par, geoms):
@@ -161,7 +191,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
                     if libre < 1000: continue
                     statut = 'divisible'
                 idu = pr['id']; c0 = g0.representative_point(); pm = PM.get(idu)
-                if pm and pm[2].upper() in PUBLIC: statut = 'public'
+                if pm and pm[2].upper() in PUBLIC: continue
                 rows.append((idu, insee, nom, pr.get('section'), pr.get('numero'), int(round(pr.get('contenance') or a)), int(libre), statut, str(best[1][1])[:40], best[1][2], round(c0.y, 6), round(c0.x, 6), pm[0] if pm else None, pm[1] if pm else None, pm[2] if pm else None))
                 tot[statut] += 1
             sql(f"delete from public.terrains_dispo where insee = '{insee}'")
