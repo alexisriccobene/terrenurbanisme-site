@@ -52,3 +52,7 @@
 /assets/li/*
   Access-Control-Allow-Origin: *
   X-Robots-Tag: noindex
+
+/mes-terrains.html
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow

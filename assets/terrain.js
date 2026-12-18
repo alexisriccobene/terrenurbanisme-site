@@ -143,7 +143,7 @@
     mk = []; l.forEach(function(r, i){ mk.push(L.circleMarker([r.lat, r.lon], { radius: 6, weight: 1.5, color: '#fff', fillColor: r.statut === 'libre' ? '#A3462C' : '#C98B2B', fillOpacity: .95 })
       .bindPopup('<b>' + esc(r.commune) + ' · ' + esc(ref(r)) + '</b><br>' + fmt(r.surface) + ' m² · ' + esc(r.zone) + (feuInfo(r) ? '<br><span class="tt-feu tt-feu-' + r.feu + '"><i></i>' + esc(feuInfo(r).t) + '</span>' : '') + (valeur(r) && valeur(r).total ? '<br>Valeur estimée ≈ ' + fmt(valeur(r).total) + ' €' : '') + '<br>' + (r.pm_nom ? esc(r.pm_nom) : 'Particulier') + '<br><a href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>').on('click', function(){ choisir(i, true); }).addTo(layer)); });
     var bb = L.latLngBounds(l.map(function(r){ return [r.lat, r.lon]; })); if (bb.isValid()) map.fitBounds(bb.pad(.1));
-    $('tt-acces').textContent = fin ? 'Accès jusqu\'au ' + new Date(fin).toLocaleDateString('fr-FR') : ''; render();
+    $('tt-acces').innerHTML = selection ? 'Accès à vie · <a href="/mes-terrains.html">Ouvrir mon espace de suivi</a>' : ''; render();
     $('tt-h3').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   var vue = [];
