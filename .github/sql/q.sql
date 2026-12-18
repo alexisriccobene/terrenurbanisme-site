@@ -1,2 +1,1 @@
-select zone, statut, count(*) n, round(avg(surface)) surf_moy, count(*) filter (where surface < 300) petits, count(*) filter (where feu='rouge') rouges
-from terrains_rows(array['2A288']) group by 1,2 order by n desc limit 15;
+select r.typezone, count(*) from terrains_rows(array['2A288','2A247','2A114','2B251','33063','06088']) r group by 1 order by 2 desc;
