@@ -1,24 +1,63 @@
-create table if not exists public.terrains_blob (insee text primary key, nom text, lat double precision, lon double precision, n_libre int, n_div int, data text, maj date default current_date);
-alter table public.terrains_blob enable row level security;
-revoke all on public.terrains_blob from anon, authenticated;
-insert into public.terrains_blob (insee, nom, lat, lon, n_libre, n_div, data)
-select insee, max(commune), avg(lat), avg(lon), count(*) filter (where statut='libre'), count(*) filter (where statut='divisible'),
-  json_agg(json_build_array(idu, surface, surface_libre, case statut when 'libre' then 'l' else 'd' end, zone, round(lat::numeric,6), round(lon::numeric,6), pm_nom, pm_siren,
-    case feu when 'vert' then 'v' when 'orange' then 'o' when 'rouge' then 'r' end,
-    (case when erc then 1 else 0 end) + (case when esa then 2 else 0 end) + (case when ppr then 4 else 0 end) + (case when rivage then 8 else 0 end), pente))::text
-from terrains_dispo where statut in ('libre','divisible') group by insee
-on conflict (insee) do update set nom=excluded.nom, lat=excluded.lat, lon=excluded.lon, n_libre=excluded.n_libre, n_div=excluded.n_div, data=excluded.data;
-create or replace function public.terrains_rows(p_insee text[])
-returns table (idu text, insee text, commune text, section text, numero text, surface int, surface_libre int, statut text, zone text, typezone text, lat double precision, lon double precision,
-  pm_nom text, pm_siren text, pm_forme text, feu text, erc boolean, esa boolean, ppr boolean, rivage boolean, pente int)
-language sql stable security definer set search_path = public as $$
-  select e->>0, b.insee, b.nom, coalesce(nullif(ltrim(substr(e->>0, 9, 2), '0'), ''), '0'), ltrim(substr(e->>0, 11, 4), '0'), (e->>1)::int, (e->>2)::int,
-    case e->>3 when 'l' then 'libre' else 'divisible' end, e->>4, null::text, (e->>5)::float8, (e->>6)::float8, e->>7, e->>8, null::text,
-    case e->>9 when 'v' then 'vert' when 'o' then 'orange' when 'r' then 'rouge' end,
-    coalesce((e->>10)::int, 0) & 1 > 0, coalesce((e->>10)::int, 0) & 2 > 0, coalesce((e->>10)::int, 0) & 4 > 0, coalesce((e->>10)::int, 0) & 8 > 0, (e->>11)::int
-  from terrains_blob b, json_array_elements(b.data::json) e where b.insee = any(p_insee);
+create or replace view public.terrains_communes with (security_invoker=true) as
+  select insee, nom, lat, lon from public.terrains_blob where coalesce(n_libre,0) + coalesce(n_div,0) > 0;
+revoke all on public.terrains_communes from anon, authenticated;
+create or replace function public.terrains_apercu(p_insee text[], p_smin integer, p_smax integer, p_types text[])
+returns json language sql stable security definer set search_path = public as $$
+  with t as (select * from terrains_rows(p_insee) where statut = any(p_types)
+             and (p_smin is null or surface >= p_smin) and (p_smax is null or surface <= p_smax))
+  select json_build_object(
+    'total', (select count(*) from t),
+    'communes', coalesce((select json_agg(x) from (select insee, max(commune) nom, count(*) filter (where statut='libre') libres, count(*) filter (where statut='divisible') divisibles from t group by insee) x), '[]'::json),
+    'points', coalesce((select json_agg(json_build_array(la, lo)) from (select distinct round(lat::numeric, 2) la, round(lon::numeric, 2) lo from t limit 800) p), '[]'::json),
+    'exemples', coalesce((select json_agg(e) from (select commune, surface, surface_libre libre, statut, zone, typezone from t order by md5(idu) limit 6) e), '[]'::json));
 $$;
-revoke all on function public.terrains_rows(text[]) from public, anon, authenticated;
-grant execute on function public.terrains_rows(text[]) to service_role;
-select (select count(*) from terrains_blob) blobs, (select count(*) from terrains_rows(array['2A288'])) sotta, (select count(*) from terrains_dispo where insee='2A288' and statut in ('libre','divisible')) sotta_avant,
- pg_size_pretty(pg_total_relation_size('terrains_blob')) taille
+create or replace function public.terrains_liste(p_insee text[], p_smin int, p_smax int, p_types text[])
+returns json language sql stable security definer set search_path = public as $$
+  with px as (
+    select c.insee, coalesce(p.prix_m2, (select p2.prix_m2 from terrains_communes c2 join terrains_prix p2 on p2.insee = c2.insee
+        where c2.insee <> c.insee and (c2.lat - c.lat)^2 + ((c2.lon - c.lon) * 0.75)^2 < 0.0185 order by (c2.lat - c.lat)^2 + ((c2.lon - c.lon) * 0.75)^2 limit 1)) prix_m2,
+      case when p.prix_m2 is not null then 'commune' else 'secteur' end prix_src
+    from terrains_communes c left join terrains_prix p on p.insee = c.insee where c.insee = any(p_insee))
+  select coalesce(json_agg(x order by x.commune, x.surface desc), '[]'::json) from (
+    select d.idu, d.commune, d.section, d.numero, d.surface, d.surface_libre, d.statut, d.zone, d.typezone, d.lat, d.lon, d.pm_nom, d.pm_siren, d.pm_forme, px.prix_m2, px.prix_src,
+      d.feu, d.erc, d.esa, d.ppr, d.rivage, d.pente
+    from terrains_rows(p_insee) d left join px on px.insee = d.insee where d.statut = any(p_types)
+      and (p_smin is null or d.surface >= p_smin) and (p_smax is null or d.surface <= p_smax)
+    limit 5000) x;
+$$;
+create or replace function public.terrains_selection(p_insee text[], p_smin int, p_smax int, p_types text[], p_exclure text[], p_n int)
+returns text[] language sql stable security definer set search_path = public as $$
+  select coalesce(array_agg(idu), '{}') from (
+    select d.idu from terrains_rows(p_insee) d
+    where d.statut = any(p_types)
+      and (p_smin is null or d.surface >= p_smin) and (p_smax is null or d.surface <= p_smax)
+      and coalesce(d.feu, '') <> 'rouge' and not (d.idu = any(coalesce(p_exclure, '{}')))
+    order by case d.feu when 'vert' then 0 when 'orange' then 1 else 2 end,
+      abs(d.surface - (coalesce(p_smin, 0) + coalesce(p_smax, coalesce(p_smin, 0) * 2)) / 2.0) / greatest(coalesce(p_smin, 500), 1),
+      (d.pm_nom is null), md5(d.idu)
+    limit greatest(1, least(p_n, 50))) x;
+$$;
+create or replace function public.terrains_detail(p_idus text[])
+returns json language sql stable security definer set search_path = public as $$
+  with ins as (select array_agg(distinct left(i, 5)) a from unnest(p_idus) i),
+  px as (
+    select c.insee, coalesce(p.prix_m2, (select p2.prix_m2 from terrains_communes c2 join terrains_prix p2 on p2.insee = c2.insee
+        where c2.insee <> c.insee and (c2.lat - c.lat)^2 + ((c2.lon - c.lon) * 0.75)^2 < 0.0185 order by (c2.lat - c.lat)^2 + ((c2.lon - c.lon) * 0.75)^2 limit 1)) prix_m2,
+      case when p.prix_m2 is not null then 'commune' else 'secteur' end prix_src
+    from terrains_communes c left join terrains_prix p on p.insee = c.insee where c.insee = any((select a from ins)))
+  select coalesce(json_agg(x order by x.commune, x.surface), '[]'::json) from (
+    select d.idu, d.commune, d.section, d.numero, d.surface, d.surface_libre, d.statut, d.zone, d.typezone, d.lat, d.lon, d.pm_nom, d.pm_siren, d.pm_forme, px.prix_m2, px.prix_src,
+      d.feu, d.erc, d.esa, d.ppr, d.rivage, d.pente
+    from terrains_rows((select a from ins)) d left join px on px.insee = d.insee where d.idu = any(p_idus)) x;
+$$;
+revoke all on function public.terrains_apercu(text[], int, int, text[]) from public, anon, authenticated;
+revoke all on function public.terrains_liste(text[], int, int, text[]) from public, anon, authenticated;
+revoke all on function public.terrains_selection(text[], int, int, text[], text[], int) from public, anon, authenticated;
+revoke all on function public.terrains_detail(text[]) from public, anon, authenticated;
+grant execute on function public.terrains_apercu(text[], int, int, text[]) to service_role;
+grant execute on function public.terrains_liste(text[], int, int, text[]) to service_role;
+grant execute on function public.terrains_selection(text[], int, int, text[], text[], int) to service_role;
+grant execute on function public.terrains_detail(text[]) to service_role;
+select (public.terrains_apercu(array['2A288','2A114'], 500, null, array['libre','divisible'])->>'total') total,
+  json_array_length(public.terrains_detail(public.terrains_selection(array['2A288'], 800, 1500, array['libre','divisible'], null, 10))) sel,
+  (select count(*) from terrains_communes) communes
