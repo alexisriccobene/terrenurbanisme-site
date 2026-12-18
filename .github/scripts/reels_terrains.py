@@ -104,7 +104,7 @@ for insee in INSEE:
     exX, exY = ex2[0] - x02, ex2[1] - y02
     # --- calques de texte
     dep = CORSE.get(insee[:2], '')
-    hautA = Image.alpha_composite(degrade((W, H), 0, 820, 235, 0), degrade((W, H), 1250, H, 0, 150)); d = ImageDraw.Draw(hautA)
+    hautA = Image.alpha_composite(Image.alpha_composite(degrade((W, H), 0, 730, 238, 225), degrade((W, H), 730, 1000, 225, 0)), degrade((W, H), 1250, H, 0, 150)); d = ImageDraw.Draw(hautA)
     d.text((70, 190), (nom.upper() + ('  ·  ' + dep if dep else '')), font=F(34), fill=VERT_C)
     d.text((62, 238), fmt(tot), font=F(230), fill=BLANC)
     d.text((70, 500), 'terrains constructibles', font=F(82), fill=BLANC)
@@ -112,7 +112,7 @@ for insee in INSEE:
     legende = Image.new('RGBA', (W, H), (0, 0, 0, 0)); dl_ = ImageDraw.Draw(legende)
     pastille(dl_, 70, 1190, VERT, f"{fmt(c['n_libre'])} terrains nus", F(38))
     pastille(dl_, 70, 1284, AMBRE, f"{fmt(c['n_div'])} terrains bâtis divisibles", F(38))
-    hautB = degrade((W, H), 0, 560, 230, 0); d = ImageDraw.Draw(hautB)
+    hautB = Image.alpha_composite(degrade((W, H), 0, 420, 235, 220), degrade((W, H), 420, 620, 220, 0)); d = ImageDraw.Draw(hautB)
     d.text((70, 190), nom.upper(), font=F(34), fill=VERT_C)
     texte(d, (70, 238), 'Chaque point est un terrain à bâtir', F(76), W - 160, BLANC, 1.08)
     fiche = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(fiche)
