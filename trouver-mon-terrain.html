@@ -47,7 +47,8 @@
   <div id="tt-map" class="tt-map" aria-label="Carte des secteurs"></div>
   <div class="tt-side"><h3>Par commune</h3><ul id="tt-com-l" class="tt-cl"></ul></div>
  </div>
- <div class="tt-lh"><div><h3 class="tt-h3" id="tt-h3">Aperçu de la liste</h3><small id="tt-acces" class="tt-acces"></small></div><button class="btn ghost" type="button" id="tt-dl" hidden>Télécharger (Excel)</button></div>
+ <div class="tt-lh"><div><h3 class="tt-h3" id="tt-h3">Aperçu de la liste</h3><small id="tt-acces" class="tt-acces"></small></div><div class="tt-dls" id="tt-dls" hidden><button class="btn ghost" type="button" id="tt-pdf">Télécharger en PDF</button><button class="btn ghost" type="button" id="tt-dl">Télécharger en Excel</button></div></div>
+ <div class="tt-inclus" id="tt-inclus" hidden><b>Votre rapport d'urbanisme est inclus.</b> Choisissez le terrain qui vous intéresse dans la liste et cliquez sur « Choisir ce terrain pour mon rapport ». Un seul rapport est inclus : connectez-vous avec l'adresse e-mail du paiement pour le lancer.</div>
  <div class="tt-flt" id="tt-flt" hidden>
   <label><span>Trier par</span><select id="f-tri"><option value="sa">Surface croissante</option><option value="sd">Surface décroissante</option><option value="ld">Surface libre décroissante</option><option value="pa">Valeur croissante</option><option value="pd">Valeur décroissante</option><option value="co">Commune</option></select></label>
   <label><span>Commune</span><select id="f-com"></select></label>
@@ -57,14 +58,14 @@
   <label><span>Surface min. (m²)</span><input id="f-min" type="number" inputmode="numeric" min="0" step="100"></label>
   <label><span>Surface max. (m²)</span><input id="f-max" type="number" inputmode="numeric" min="0" step="100"></label>
  </div>
- <div class="tt-tab-w"><table class="tt-tab"><thead><tr><th>Référence</th><th>Commune</th><th>Surface</th><th>Zone</th><th>Type</th><th>Valeur estimée</th><th>Propriétaire</th></tr></thead><tbody id="tt-ex"></tbody></table></div>
+ <div class="tt-tab-w"><table class="tt-tab"><colgroup><col style="width:24%"><col style="width:9%"><col style="width:8%"><col style="width:19%"><col style="width:15%"><col style="width:25%"></colgroup><thead><tr><th>Terrain</th><th>Surface</th><th>Zone</th><th>Type et contraintes</th><th>Valeur estimée</th><th>Propriétaire</th></tr></thead><tbody id="tt-ex"></tbody></table></div>
  <p class="tt-src">Valeur estimée à partir des ventes de terrains à bâtir enregistrées par l'administration fiscale (2021-2025) dans la commune ou, à défaut, dans le secteur. C'est une indication, pas une expertise.</p>
  <div class="tt-lock" id="tt-lock">
   <b>Débloquez la liste complète</b>
   <ul><li>La référence cadastrale et la position exacte de chaque terrain</li><li>La surface, la zone du PLU et la valeur estimée d'après les ventes de terrains autour</li><li>Un feu vert, orange ou rouge : bande littorale, PADDUC, risques et pente repérés pour chaque terrain</li><li>Le propriétaire quand c'est une société, avec l'adresse du siège et le dirigeant, ou l'accès direct à France Cadastre</li><li>Le rapport d'urbanisme détaillé de chaque terrain, à commander en un clic</li></ul>
   <div class="tt-offres">
-   <div class="tt-offre tt-star"><span class="tt-badge">Meilleure offre</span><b>Liste + rapport d'urbanisme</b><p class="tt-prix">24,90 €<s>34,80 €</s></p><p>Toute la liste du secteur pendant 30 jours, et le rapport complet du terrain qui vous plaît.</p><button class="btn" type="button" data-offre="pack">Débloquer avec le rapport</button></div>
-   <div class="tt-offre"><b>Liste complète</b><p class="tt-prix">19,90 €</p><p>Tous les terrains du secteur pendant 30 jours, avec l'export Excel.</p><button class="btn ghost" type="button" data-offre="liste">Débloquer la liste</button></div>
+   <div class="tt-offre"><b>Liste des terrains</b><p class="tt-prix">19,90 €</p><p>Tous les terrains constructibles du secteur pendant 30 jours, à télécharger en PDF ou en Excel.</p><button class="btn ghost" type="button" data-offre="liste">Débloquer la liste des terrains</button></div>
+   <div class="tt-offre tt-star"><span class="tt-badge">Meilleure offre</span><b>Liste + 1 rapport d'urbanisme</b><p class="tt-prix">24,90 €<s>34,80 €</s></p><p>La liste complète pendant 30 jours, plus le rapport d'urbanisme détaillé d'<b>un terrain de votre choix</b> dans la liste.</p><button class="btn" type="button" data-offre="pack">Débloquer la liste + rapport d'urbanisme</button></div>
   </div>
   <p class="tt-note">Liste établie à partir du cadastre et du PLU en vigueur. Elle ne vaut pas certificat d'urbanisme : vérifiez chaque terrain avec son rapport.</p>
  </div>
@@ -175,9 +176,19 @@
 .tt-socinfo{margin-top:8px;padding:10px 12px;border-radius:10px;background:#EEF4FB;color:#17324F;font-size:13.5px;line-height:1.5;white-space:normal}.tt-socinfo a{color:#1F5FA8}
 .tt-src{font-size:12.5px;color:var(--muet);margin:8px 0 0}
 .tt-feu{display:flex;gap:6px;align-items:flex-start;margin-top:6px;font-size:12.5px;line-height:1.35;white-space:normal;max-width:220px;font-weight:600}.tt-feu i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:3px}.tt-feu-vert{color:#2F7D4A}.tt-feu-vert i{background:#2F7D4A}.tt-feu-orange{color:#B26A00}.tt-feu-orange i{background:#E89A1C}.tt-feu-rouge{color:#B3261E}.tt-feu-rouge i{background:#D2372C}
+.tt-tab{table-layout:fixed}
+.tt-tab th,.tt-tab td{white-space:normal!important;overflow-wrap:anywhere}
+.tt-ref{display:block;font-size:15.5px}.tt-com{display:block;color:var(--muet);font-size:13px;margin-top:1px}
+.tt-tab .tt-b{white-space:normal!important;text-align:left;line-height:1.25;padding:8px 11px}
+.tt-tab .tt-b small{display:block;font-weight:600;font-size:11.5px;opacity:.85;margin-top:2px}
+.tt-tab .tt-fc{flex-direction:column;align-items:flex-start}
+.tt-tab .tt-or{background:#C98B2B;border-color:#C98B2B;color:#2A1D17}.tt-tab .tt-or:hover{background:#B57A20}
+.tt-dls{display:flex;gap:8px;flex-wrap:wrap}
+.tt-inclus{margin:0 0 12px;padding:14px 16px;border-radius:14px;background:#FFF6E3;border:1.5px solid #E2B66B;color:#5A3A06;font-size:14.5px;line-height:1.5}
+@media (max-width:640px){.tt-tab colgroup{display:none}.tt-tab td[data-l="Terrain"]::before{display:none}}
 </style>
 <script src="/assets/leaflet.js"></script>
-<script defer src="/assets/terrain.js?v=17"></script>
+<script defer src="/assets/terrain.js?v=18"></script>
 </main>
 <footer><div class="wrap">
 <div class="cols">
