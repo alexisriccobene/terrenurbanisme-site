@@ -44,41 +44,41 @@ sql("""create table if not exists public.terrains_blob (insee text primary key, 
  n_libre int, n_div int, data text, maj date default current_date);
 alter table public.terrains_blob enable row level security;""")
 
-# Propriétaires personnes morales (fichier unifié DGFiP, parquet)
+# Propriétaires personnes morales (fichier unifié DGFiP, parquet) : chargés département par département
+PMCON = None
+def charger_pm(dep):
+    global PMCON
+    out = {}
+    try:
+        if os.environ.get('PM', '1') == '0': return out
+        import duckdb
+        if PMCON is None:
+            rq = urllib.request.Request('https://www.data.gouv.fr/api/1/datasets/r/913b0f65-3a22-4049-beb0-c33e5084df79', headers=UA, method='HEAD')
+            with urllib.request.urlopen(rq, timeout=60) as r: pq = r.geturl()
+            con = duckdb.connect(); con.execute('install httpfs; load httpfs')
+            cols = [c[0] for c in con.execute(f"describe select * from '{pq}'").fetchall()]
+            low = {c.lower(): c for c in cols}
+            def col(*keys):
+                for k in keys:
+                    for l, c in low.items():
+                        if k in l: return c
+            PMCON = (con, pq, cols, col('idu', 'id_parcelle', 'idpar'), col('denomination', 'dénomination', 'nom'), col('siren'), col('forme_juridique_abregee', 'forme'), col('departement', 'dep'), col('code_commune', 'commune'), col('prefixe', 'préfixe'), col('section'), col('plan', 'numero', 'num'))
+        con, pq, cols, c_idu, c_nom, c_siren, c_forme, c_dep, c_com, c_pre, c_sec, c_num = PMCON
+        where = f"cast(\"{c_dep}\" as varchar) = '{dep}'" if c_dep else 'true'
+        for r in con.execute(f"select * from '{pq}' where {where}").fetchall():
+            d = dict(zip(cols, r))
+            if c_idu and d.get(c_idu): idu = str(d[c_idu]).replace(' ', '')
+            else:
+                try:
+                    dd = str(d[c_dep]).zfill(2); com = str(d[c_com]).zfill(3)[-3:]; pre = str(d.get(c_pre) or '000').zfill(3)
+                    idu = (dd + com + pre + str(d[c_sec]).strip().rjust(2, '0') + str(d[c_num]).strip().zfill(4)).upper()
+                except Exception: continue
+            if len(idu) != 14: continue
+            out.setdefault(idu, (str(d.get(c_nom) or '')[:120], str(d.get(c_siren) or '')[:9], str(d.get(c_forme) or '')[:20]))
+    except Exception as e:
+        print('PM indisponible', dep, str(e)[:150])
+    return out
 PM = {}
-try:
-    if os.environ.get('PM', '1') == '0': raise RuntimeError('désactivé')
-    import duckdb
-    rq = urllib.request.Request('https://www.data.gouv.fr/api/1/datasets/r/913b0f65-3a22-4049-beb0-c33e5084df79', headers=UA, method='HEAD')
-    with urllib.request.urlopen(rq, timeout=60) as r: pq = r.geturl(); taille = r.headers.get('Content-Length')
-    print('fichier PM :', pq.split('?')[0][-80:], taille, flush=True)
-    con = duckdb.connect(); con.execute('install httpfs; load httpfs'); cols = [c[0] for c in con.execute(f"describe select * from '{pq}'").fetchall()]
-    print('colonnes PM :', ', '.join(cols)[:600])
-    low = {c.lower(): c for c in cols}
-    def col(*keys):
-        for k in keys:
-            for l, c in low.items():
-                if k in l: return c
-    c_idu = col('idu', 'id_parcelle', 'idpar'); c_nom = col('denomination', 'dénomination', 'nom'); c_siren = col('siren'); c_forme = col('forme_juridique_abregee', 'forme')
-    c_dep = col('departement', 'dep'); c_com = col('code_commune', 'commune'); c_pre = col('prefixe', 'préfixe'); c_sec = col('section'); c_num = col('plan', 'numero', 'num')
-    c_type = col('type', 'nature_fichier', 'fichier')
-    print('colonnes retenues :', c_idu, c_nom, c_siren, c_forme, c_dep, c_com, c_pre, c_sec, c_num, c_type)
-    deps = os.environ.get('DEPTS', '2A 2B').split()
-    where = ' or '.join(f"cast(\"{c_dep}\" as varchar) = '{d}'" for d in deps) if c_dep else 'true'
-    rows = con.execute(f"select * from '{pq}' where {where}").fetchall()
-    for r in rows:
-        d = dict(zip(cols, r))
-        if c_idu and d.get(c_idu): idu = str(d[c_idu]).replace(' ', '')
-        else:
-            try:
-                dep = str(d[c_dep]).zfill(2); com = str(d[c_com]).zfill(3)[-3:]; pre = str(d.get(c_pre) or '000').zfill(3)
-                idu = (dep + com + pre + str(d[c_sec]).strip().rjust(2, '0') + str(d[c_num]).strip().zfill(4)).upper()
-            except Exception: continue
-        if len(idu) != 14: continue
-        PM.setdefault(idu, (str(d.get(c_nom) or '')[:120], str(d.get(c_siren) or '')[:9], str(d.get(c_forme) or '')[:20]))
-    print('parcelles de personnes morales chargées :', len(PM))
-except Exception as e:
-    print('PM indisponible :', str(e)[:200])
 
 CONSTR = {'U', 'AUC'}
 
@@ -191,6 +191,9 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
     only = os.environ.get('INSEE', '').split()
     ci, cn = int(os.environ.get('CHUNK', '0')), int(os.environ.get('CHUNKS', '1'))
     comms = [c for k, c in enumerate(sorted(comms, key=lambda x: x['code'])) if k % cn == ci]
+    if only: comms = [c for c in comms if c['code'] in only]
+    if not comms or STOP: continue
+    PM = charger_pm(dep)
     for c in comms:
         if STOP: break
         insee, nom = c['code'], c['nom']
