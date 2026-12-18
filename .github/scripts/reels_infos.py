@@ -4,7 +4,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(__file__))
 from reels_commun import *
 PAL = {'vert': dict(fond=VERT_F, accent=VERT, clair=(214, 232, 220), badge=(39, 174, 96), ombre=(10, 26, 16)),
        'terra': dict(fond=(163, 70, 44), accent=(163, 70, 44), clair=(250, 226, 214), badge=(196, 92, 60), ombre=(36, 16, 10))}
-IDS = os.environ.get('IDS', '').split()
+IDS = [x for x in os.environ.get('INSEE', '').split() if x != '-']
 for sc in json.load(open('.github/data/reels_infos.json')):
     if IDS and sc['id'] not in IDS: continue
     p = PAL[sc['palette']]
@@ -60,6 +60,6 @@ for sc in json.load(open('.github/data/reels_infos.json')):
         ff.stdin.write((Image.blend(last, fin, min(1, (i + 1) / XF)) if i < XF else fin).tobytes())
     ff.stdin.close(); ff.wait()
     if ff.returncode == 0: os.replace(tmp, nom_f + '.mp4')
-    txt = sc['hook'] + '\n\n' + '\n'.join('• ' + x for x in sc['points']) + '\n\n' + sc['fin'] + ' sur https://terrenurbanisme.com\nContact : contact@terrenurbanisme.com'
+    txt = sc['hook'] + '\n\n' + '\n'.join('• ' + x for x in sc['points']) + '\n\n' + (sc['fin'] + '\nVérifiez-le sur https://terrenurbanisme.com' if sc['fin'].endswith('?') else sc['fin'] + ' sur https://terrenurbanisme.com') + '\nContact : contact@terrenurbanisme.com'
     open(nom_f + '.txt', 'w', encoding='utf-8').write(txt)
     print(nom_f, dur)
