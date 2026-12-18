@@ -1,1 +1,1 @@
-select statut, count(*) from terrains_dispo group by 1
+select distinct commune from terrains_dispo where commune ~ '[''’ÉÈéèêëîïôöûüàâç ]' order by 1
