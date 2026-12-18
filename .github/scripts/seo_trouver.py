@@ -48,10 +48,10 @@ P.append(page('guides/trouver-terrain-constructible.html',
  'Comment trouver un terrain constructible : 7 méthodes efficaces | TerrenUrbanisme',
  'Comment trouver un terrain constructible : 7 méthodes efficaces',
  "Trouver un terrain constructible sans y passer des mois : annonces, mairie, cadastre, PLU, notaires, terrains divisibles et recherche par commune. Les méthodes qui marchent, et comment les combiner.",
- "Les meilleurs terrains à bâtir partent souvent avant d'être publiés. Voici les sept méthodes pour les trouver, de la plus courante à la plus efficace.",
- '''<p>Chercher un terrain constructible demande souvent des semaines d'annonces, de repérages sur place et de démarches en mairie. Le problème est simple : la plupart des terrains à bâtir ne sont jamais mis en vente sur les sites d'annonces, et ceux qui le sont partent vite. Les méthodes ci-dessous permettent de sortir de cette impasse.</p>
+ "Trouver un terrain à bâtir demande méthode et patience. Voici sept méthodes complémentaires pour y parvenir, de la plus courante à la plus rapide.",
+ '''<p>Chercher un terrain constructible demande souvent des semaines d'annonces, de repérages sur place et de démarches en mairie. Les méthodes ci-dessous se complètent et permettent d'élargir la recherche au-delà des seuls terrains mis en vente.</p>
 <h2>1. Les sites d'annonces et les agences</h2>
-<p>C'est le point de départ, mais pas le meilleur. Les terrains publiés sont visibles de tous, la concurrence est forte et les prix sont souvent au plus haut. Créez des alertes sur plusieurs sites et contactez les agences du secteur : elles connaissent parfois des terrains avant leur publication.</p>
+<p>Le point de départ naturel. Créez des alertes sur plusieurs sites et rapprochez-vous des agences immobilières du secteur : elles connaissent le marché local et peuvent vous accompagner dans l'achat.</p>
 <h2>2. Le plan local d'urbanisme de la commune</h2>
 <p>Le PLU indique où l'on peut construire : les zones <strong>U</strong> (urbaines) et <strong>AU</strong> (à urbaniser) sont constructibles, les zones A et N le sont rarement. Consulter le zonage permet de cibler les secteurs où chercher. <a href="/guides/zones-plu.html">Comprendre les zones du PLU</a>.</p>
 <h2>3. Le cadastre, parcelle par parcelle</h2>
@@ -99,7 +99,7 @@ P.append(page('guides/trouver-proprietaire-terrain.html',
 P.append(page('guides/terrain-hors-annonces.html',
  'Trouver un terrain à bâtir hors annonces (off-market) | TerrenUrbanisme',
  'Trouver un terrain à bâtir hors annonces',
- "Les meilleurs terrains ne sont jamais publiés. Comment repérer les terrains à bâtir hors marché, contacter leurs propriétaires et acheter avant la concurrence.",
+ "Beaucoup de terrains constructibles ne sont pas mis en vente. Comment repérer les terrains à bâtir hors marché, contacter leurs propriétaires et acheter avant la concurrence.",
  "Une grande partie des terrains à bâtir se vendent sans jamais passer par une annonce. Voici comment les trouver avant tout le monde.",
  '''<p>Successions, propriétaires âgés, terrains hérités en indivision, grandes parcelles jamais divisées : beaucoup de terrains constructibles dorment sans être à vendre. Leurs propriétaires n'ont simplement jamais été sollicités.</p>
 <h2>Pourquoi chercher hors annonces</h2>

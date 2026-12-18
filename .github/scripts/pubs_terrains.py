@@ -100,9 +100,10 @@ y = texte(d, (80, 125), 'Trouvez votre terrain constructible', F(92), W - 160, (
 ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).rounded_rectangle([64, y + 35, W - 64, y + 175], 22, fill=(18, 48, 30, 225)); img = Image.alpha_composite(img, ov); d = ImageDraw.Draw(img)
 texte(d, (92, y + 58), 'Chaque point est un terrain situé en zone constructible du PLU.', F(38, 'Regular'), W - 190, (240, 247, 242), 1.3)
 logo(img, 80, 1230, 56); img.convert('RGB').save(f'{dos}/1.png')
-SL = [('Le constat', 'Les meilleurs terrains se vendent souvent avant d\'être publiés. Ceux qui restent sont fréquemment surévalués, ou situés en zone agricole ou naturelle.'),
+SL = [('Notre objectif', 'Faciliter votre recherche. Repérages, recherches au cadastre et lecture du plan local d\'urbanisme prennent du temps : TerrenUrbanisme réunit ces informations en quelques minutes, commune par commune.'),
       ('Notre méthode', 'Nous croisons le cadastre, le plan local d\'urbanisme et les bâtiments recensés par l\'IGN pour identifier chaque terrain en zone constructible, nu ou bâti divisible.'),
       ('Pour chaque terrain', 'Référence cadastrale et position exacte, surface, zone du PLU, valeur estimée, contraintes du secteur, et le propriétaire lorsqu\'il s\'agit d\'une société.'),
+      ('Identifier le propriétaire', 'Nous vous accompagnons dans la démarche : un accès direct à la parcelle sur France Cadastre, un guide pas à pas et un modèle de courrier pour prendre contact avec le propriétaire.'),
       ('Un suivi complet', 'Vos terrains restent accessibles à vie dans votre espace : visite, contact du propriétaire, courrier, offre d\'achat, acquisition.')]
 for k, (t, x) in enumerate(SL, 2):
     im = Image.new('RGB', (W, H), CREME if k % 2 else VERT_F); d = ImageDraw.Draw(im); fg = ENCRE if k % 2 else (255, 255, 255); acc = VERT if k % 2 else (190, 230, 205)
@@ -112,5 +113,5 @@ for k, (t, x) in enumerate(SL, 2):
     if k % 2: d.text((90, 1230), 'TerrenUrbanisme', font=F(34), fill=VERT)
     else: logo(im, 90, 1215, 56)
     im.save(f'{dos}/{k}.png')
-cta(f'{dos}/6.png', 'Identifiez les terrains constructibles de votre commune')
+cta(f'{dos}/7.png', 'Identifiez les terrains constructibles de votre commune')
 print('ok')
