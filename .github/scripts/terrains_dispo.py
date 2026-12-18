@@ -121,7 +121,9 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
             for z in cc:
                 p = z['properties']
                 if str(p.get('typesect') or '') in ('01', '1'): zl.append((transform(T, shape(z['geometry'])).buffer(0), 'Carte communale', 'CC'))
-            if not zl:
+            loc = sql(f"select count(*) n from public.zonage_local where insee='{insee}'")
+            if loc and loc[0]['n']:
+                zl = []
                 # PLU absent du Géoportail de l'Urbanisme : zonage numérisé par nos soins (table zonage_local)
                 for z in sql(f"select libelle, typezone, geom from public.zonage_local where insee='{insee}'"):
                     tz = str(z.get('typezone') or '').upper()
