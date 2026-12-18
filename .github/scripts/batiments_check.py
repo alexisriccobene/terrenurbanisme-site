@@ -50,7 +50,7 @@ for insee in communes:
     gs = [shape(par[r['idu']]) for r in rows if r['idu'] in par]
     if not gs: continue
     xs = [b for g in gs for b in (g.bounds[0], g.bounds[2])]; ys = [b for g in gs for b in (g.bounds[1], g.bounds[3])]
-    try: bt = bdtopo((min(ys) - .002, min(xs) - .002, max(ys) + .002, max(xs) + .002))
+    try: bt = bdtopo((min(xs) - .002, min(ys) - .002, max(xs) + .002, max(ys) + .002))
     except Exception as e: print('bdtopo', insee, e); continue
     bl = []
     for b in list(bat) + bt:
@@ -76,5 +76,5 @@ for insee in communes:
             tot['retires'] += 1; maj.append((r['idu'], 'bati', int(libre)))
     for k in range(0, len(maj), 500):
         sql("update terrains_dispo d set statut=v.s, surface_libre=v.l from (values " + ','.join("('%s','%s',%d)" % m for m in maj[k:k+500]) + ") as v(idu,s,l) where d.idu=v.idu")
-    print(insee, len(rows), 'batiments', len(bl))
+    print(insee, len(rows), 'bdtopo', len(bt), 'cadastre', len(bat))
 print('total', tot)
