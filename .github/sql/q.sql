@@ -1,1 +1,1 @@
-select table_name, string_agg(column_name||':'||data_type, ', ' order by ordinal_position) cols from information_schema.columns where table_schema='public' and table_name in ('invitations','invitations_usages','mouvements_credits') group by 1
+select count(*) n, count(*) filter (where user_id is null) sans_user from comptes
