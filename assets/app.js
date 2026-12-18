@@ -865,9 +865,12 @@
     { q: 'Et si une information manque ?', k: ['manque', 'manquant', 'source', 'erreur', 'incomplet', 'regenerer'], a: 'Si une source publique ne répond pas, le rapport le signale clairement. Écrivez-nous dans les 30 jours : nous le régénérons sans frais dès que la source est de nouveau disponible.', l: [] },
     { q: 'Comment résilier mon abonnement ?', k: ['resilier', 'resiliation', 'annuler', 'engagement', 'arreter'], a: 'L\'abonnement est sans engagement : il se résilie en un clic depuis votre espace, rubrique « Gérer mon abonnement ».', l: [['Mon espace', '/connexion.html']] },
     { q: 'Je représente une mairie', k: ['mairie', 'commune', 'maire', 'collectivite', 'intercommunalite', 'habitants'], a: 'Les communes peuvent mettre le rapport complet à la disposition de leurs habitants, depuis le site de la mairie.', l: [['L\'offre pour les communes', '/mairies.html']] },
+    { q: 'Je cherche un terrain constructible', k: ['cherche', 'trouver', 'acheter', 'vendre', 'terrain a batir', 'liste', 'secteur', 'autour', 'proprietaire', 'divisible', 'off', 'annonce'], a: 'Indiquez une commune, un rayon et la surface voulue : vous voyez tout de suite combien de terrains constructibles existent et leur carte. Les 10 meilleurs se débloquent pour 19,90 €, ou 24,90 € avec le rapport d\'urbanisme du terrain de votre choix : référence cadastrale, position exacte, valeur estimée, contraintes et propriétaire quand c\'est une société. Accès à vie, avec le suivi de chaque terrain.', l: [['Trouver un terrain', '/trouver-mon-terrain.html'], ['Autour de moi', '/terrain-constructible-autour-de-moi.html']] },
+    { q: 'Comment contacter le propriétaire ?', k: ['proprietaire', 'contacter', 'nom', 'qui', 'appartient', 'cadastre', 'courrier', 'lettre'], a: 'Si c\'est une société, son nom, son siège et son dirigeant figurent dans votre liste. Pour un particulier, un bouton ouvre directement la parcelle sur France Cadastre pour demander son identité. Ensuite, un courrier simple et sincère fonctionne le mieux.', l: [['Trouver le propriétaire', '/guides/trouver-proprietaire-terrain.html'], ['Modèle de lettre', '/guides/lettre-proprietaire-terrain.html']] },
+    { q: 'Où retrouver mes terrains ?', k: ['mes terrains', 'espace', 'suivi', 'retrouver', 'achete', 'liste achetee', 'acces'], a: 'Dans votre espace « Mes terrains », accessible à vie : ouvrez le lien reçu par e-mail, ou connectez-vous avec l\'adresse e-mail du paiement. Vous y suivez chaque terrain : visite, contact, courrier, offre, achat.', l: [['Mes terrains', '/mes-terrains.html']] },
     { q: 'Parler à quelqu\'un', k: ['contact', 'parler', 'humain', 'telephone', 'appeler', 'joindre', 'conseiller'], a: 'Écrivez-nous à contact@terrenurbanisme.com : nous répondons sous 24 heures ouvrées. Les professionnels peuvent aussi réserver une démonstration en visio.', l: [['Réserver une démonstration', '/tarifs.html#demo']] }
   ];
-  var QUICK = [0, 2, 1, 6, 4, 12];
+  var QUICK = [0, 12, 2, 1, 6, 15];
   var norm = function(t){ return String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' '); };
   var find = function(t){
     var n = ' ' + norm(t) + ' ', best = -1, bs = 0;
@@ -910,7 +913,7 @@
   var started = false;
   var open = function(o){
     pan.hidden = !o; btn.setAttribute('aria-expanded', o ? 'true' : 'false'); root.classList.toggle('on', o);
-    if (o && !started) { started = true; say('bot', 'Bonjour, je réponds à vos questions sur le rapport, les tarifs et votre terrain. Choisissez une question ou écrivez la vôtre.'); }
+    if (o && !started) { started = true; say('bot', 'Bonjour, je réponds à vos questions sur le rapport, les tarifs, votre terrain et la recherche de terrains constructibles. Choisissez une question ou écrivez la vôtre.'); }
     if (o) setTimeout(function(){ inp.focus(); }, 50);
   };
   btn.addEventListener('click', function(){ open(pan.hidden); });
