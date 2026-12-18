@@ -44,11 +44,11 @@ returns json language sql stable security definer set search_path = public as $$
     select c.insee, coalesce(p.prix_m2, (select p2.prix_m2 from terrains_communes c2 join terrains_prix p2 on p2.insee = c2.insee
         where c2.insee <> c.insee and (c2.lat - c.lat)^2 + ((c2.lon - c.lon) * 0.75)^2 < 0.0185 order by (c2.lat - c.lat)^2 + ((c2.lon - c.lon) * 0.75)^2 limit 1)) prix_m2,
       case when p.prix_m2 is not null then 'commune' else 'secteur' end prix_src
-    from terrains_communes c left join terrains_prix p on p.insee = c.insee where c.insee = any((select a from ins)))
+    from terrains_communes c left join terrains_prix p on p.insee = c.insee where c.insee = any(array(select unnest(a) from ins)))
   select coalesce(json_agg(x order by x.commune, x.surface), '[]'::json) from (
     select d.idu, d.commune, d.section, d.numero, d.surface, d.surface_libre, d.statut, d.zone, d.typezone, d.lat, d.lon, d.pm_nom, d.pm_siren, d.pm_forme, px.prix_m2, px.prix_src,
       d.feu, d.erc, d.esa, d.ppr, d.rivage, d.pente
-    from terrains_rows((select a from ins)) d left join px on px.insee = d.insee where d.idu = any(p_idus)) x;
+    from terrains_rows(array(select unnest(a) from ins)) d left join px on px.insee = d.insee where d.idu = any(p_idus)) x;
 $$;
 revoke all on function public.terrains_apercu(text[], int, int, text[]) from public, anon, authenticated;
 revoke all on function public.terrains_liste(text[], int, int, text[]) from public, anon, authenticated;
