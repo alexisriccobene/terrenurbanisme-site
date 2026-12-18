@@ -27,7 +27,9 @@ for insee in INSEE:
         ov = Image.alpha_composite(Image.alpha_composite(degrade((W, H), 0, 560, 235, 215), degrade((W, H), 560, 760, 215, 0)), degrade((W, H), 1400, H, 0, 140)); d = ImageDraw.Draw(ov)
         logo(ov, 70, 96, 50)
         d.text((70, 190), nom.upper() + ('  ·  ' + dep if dep else ''), font=F(34), fill=(240, 196, 176))
-        d.text((62, 236), an, font=F(200), fill=BLANC)
+        fs = 200
+        while d.textlength(an, font=F(fs)) > W - 140 and fs > 90: fs -= 6
+        d.text((62, 236 + (200 - fs) // 2), an, font=F(fs), fill=BLANC)
         texte(d, (70, 470), sous, F(46), W - 160, (245, 232, 224), 1.2)
         return ov
     A = entete('Années 1950', 'Votre commune vue du ciel. Et aujourd\'hui ?')
