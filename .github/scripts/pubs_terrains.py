@@ -48,7 +48,11 @@ def satellite(pts, Z):
     for tx in range(x0 // 256, (x0 + W) // 256 + 1):
         for ty in range(y0 // 256, (y0 + H) // 256 + 1):
             u = f'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&TILEMATRIXSET=PM&FORMAT=image/jpeg&TILEMATRIX={Z}&TILEROW={ty}&TILECOL={tx}'
-            img.paste(Image.open(io.BytesIO(dl(u))).convert('RGB'), (tx * 256 - x0, ty * 256 - y0))
+            t = None
+            for _ in range(3):
+                try: t = Image.open(io.BytesIO(dl(u))).convert('RGB'); break
+                except Exception: pass
+            img.paste(t or Image.new('RGB', (256, 256), (28, 62, 84)), (tx * 256 - x0, ty * 256 - y0))
     big = img.resize((W * 2, H * 2), Image.LANCZOS); d = ImageDraw.Draw(big); n = 0
     for x, y in P:
         X, Y = (x - x0) * 2, (y - y0) * 2
