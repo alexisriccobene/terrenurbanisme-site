@@ -1,2 +1,1 @@
-select a.offre, a.nom, lower(a.email) = 'alexisriccobene04@gmail.com' as ton_mail, a.paye_le, exists(select 1 from auth.users u where lower(u.email) = lower(a.email)) as compte_existe, exists(select 1 from auth.users u where lower(u.email) = lower(a.email) and u.encrypted_password is not null and u.encrypted_password <> '') as mot_de_passe
-from terrains_achats a where a.statut = 'paye' order by paye_le desc;
+select (select count(*) from terrains_blob) blobs, (select count(*) from terrains_passes) passes, (select sum(n_libre+n_div) from terrains_blob) terrains, pg_size_pretty(pg_database_size(current_database())) taille;
