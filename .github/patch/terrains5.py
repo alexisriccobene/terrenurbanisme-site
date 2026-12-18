@@ -74,7 +74,7 @@ async function terrainsValider(sid: string) {
     const lien = terrainsLien(a), zone = (a.nom || '') + (a.rayon ? ' + ' + a.rayon + ' km' : '');
     const pk = a.offre === 'pack';
     const txt = 'Bonjour,\n\nMerci pour votre achat. Votre liste des terrains constructibles (' + zone + ') est disponible pendant 30 jours :\n' + lien + '\n\n' + (pk ? 'Votre achat comprend aussi 1 rapport d\'urbanisme, sur le terrain de votre choix. Ouvrez la liste, puis cliquez sur « Choisir ce terrain pour mon rapport » : connectez-vous avec cette adresse e-mail et le rapport est lancé.\n\n' : '') + 'À bientôt,\nTerrenUrbanisme\nhttps://terrenurbanisme.com';
-    const html = '<div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:auto;color:#2A1D17;line-height:1.55"><p>Bonjour,</p><p>Merci pour votre achat. Votre <b>liste des terrains constructibles</b> (' + escH(zone) + ') est disponible pendant 30 jours.</p><p style="text-align:center;margin:26px 0"><a href="' + lien + '" style="background:#A3462C;color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px;display:inline-block">Ouvrir ma liste</a></p>' + (pk ? '<p>Votre achat comprend aussi <b>1 rapport d\'urbanisme</b>, sur le terrain de votre choix. Ouvrez la liste, puis cliquez sur « Choisir ce terrain pour mon rapport » : connectez-vous avec cette adresse e-mail et le rapport est lancé.</p>' : '') + '<p>À bientôt,<br>TerrenUrbanisme<br><a href="https://terrenurbanisme.com" style="color:#A3462C">terrenurbanisme.com</a></p></div>';
+    const html = '<div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:auto;color:#2A1D17;line-height:1.55"><p>Bonjour,</p><p>Merci pour votre achat. Votre <b>liste des terrains constructibles</b> (' + String(zone).replace(/[&<>"]/g, (x: string) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' } as any)[x]) + ') est disponible pendant 30 jours.</p><p style="text-align:center;margin:26px 0"><a href="' + lien + '" style="background:#A3462C;color:#fff;text-decoration:none;font-weight:700;padding:14px 24px;border-radius:12px;display:inline-block">Ouvrir ma liste</a></p>' + (pk ? '<p>Votre achat comprend aussi <b>1 rapport d\'urbanisme</b>, sur le terrain de votre choix. Ouvrez la liste, puis cliquez sur « Choisir ce terrain pour mon rapport » : connectez-vous avec cette adresse e-mail et le rapport est lancé.</p>' : '') + '<p>À bientôt,<br>TerrenUrbanisme<br><a href="https://terrenurbanisme.com" style="color:#A3462C">terrenurbanisme.com</a></p></div>';
     try { await smtpSimple([email], 'Votre liste de terrains constructibles · ' + zone, txt, html); } catch (e) { console.error('terrains mail', String(e && e.message || e).slice(0, 160)); }
   }
   return a;
@@ -136,6 +136,6 @@ async function terrainsCheckout(req: Request) {
 '''
 s = s[:a] + CODE + s[b:]
 assert "terrains') === 'paiement'" in s
-for f in ('async function upsertCompte', 'function escH', 'async function smtpSimple', 'function demoIllimite'):
+for f in ('async function upsertCompte', 'async function smtpSimple', 'function demoIllimite'):
     assert f in s, f
 open(p, 'w', encoding='utf-8').write(s); print('patch terrains5 applique')
