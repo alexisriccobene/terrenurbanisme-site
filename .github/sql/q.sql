@@ -1,1 +1,1 @@
-select r.typezone, count(*) from terrains_rows(array['2A288','2A247','2A114','2B251','33063','06088']) r group by 1 order by 2 desc;
+select (select count(*) from terrains_blob) blobs, (select count(*) from terrains_passes) passes, (select sum(n_libre+n_div) from terrains_blob) terrains, pg_size_pretty(pg_database_size(current_database())) taille;
