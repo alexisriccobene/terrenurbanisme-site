@@ -1,1 +1,1 @@
-select (select count(*) from terrains_blob) blobs, (select count(*) from terrains_passes) passes, (select sum(n_libre+n_div) from terrains_blob) terrains, pg_size_pretty(pg_database_size(current_database())) taille;
+select json_agg(json_build_object('insee',insee,'nom',nom,'l',n_libre,'d',n_div)) from terrains_blob where n_libre+n_div>0;
