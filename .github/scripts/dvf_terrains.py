@@ -3,6 +3,7 @@ import os, io, csv, gzip, json, time, statistics, urllib.request
 UA = {'User-Agent': 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)'}
 REF = os.environ['REF']; TOK = os.environ['SUPABASE_ACCESS_TOKEN']
 DEPS = os.environ.get('DEPS', '2A,2B').split(',')
+if DEPS == ['TOUS']: DEPS = ['%02d' % i for i in range(1, 96) if i != 20] + ['2A', '2B', '971', '972', '973', '974']
 def sql(q):
     rq = urllib.request.Request(f'https://api.supabase.com/v1/projects/{REF}/database/query', data=json.dumps({'query': q}).encode(), headers={'Authorization': 'Bearer ' + TOK, 'Content-Type': 'application/json', 'User-Agent': UA['User-Agent']}, method='POST')
     with urllib.request.urlopen(rq, timeout=180) as r: return json.loads(r.read() or b'[]')
