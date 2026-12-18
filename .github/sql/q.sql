@@ -1,1 +1,1 @@
-select count(*) n, count(*) filter (where feu is null) sans_feu, count(*) filter (where pm_nom is not null) societes, count(distinct insee) communes from terrains_rows(array(select insee from terrains_blob where insee like '90%'))
+select count(*) blobs, sum(n_libre+n_div) terrains, count(*) filter (where maj = current_date and insee not like '2%' and insee not like '90%') nouvelles, pg_size_pretty(pg_database_size(current_database())) db from terrains_blob
