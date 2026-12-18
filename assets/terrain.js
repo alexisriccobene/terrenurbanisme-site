@@ -200,11 +200,8 @@
       return; }
     var a = e.target.closest('.tt-fc'); if (!a) return;
     var tr = a.closest('tr.tt-row'), r = full && tr ? full[+tr.dataset.i] : null; if (!r) return;
-    var ins = r.idu.slice(0, 5), f = document.createElement('form');
-    f.method = 'POST'; f.action = 'https://france-cadastre.fr/matrice'; f.target = '_blank'; f.rel = 'noopener';
-    var v = { dep: /^97/.test(ins) ? ins.slice(0, 3) : ins.slice(0, 2), commune: r.commune, insee_commune: ins, section: r.section, plan: r.numero, prefixe: r.idu.slice(5, 8), lat: r.lat, lng: r.lon };
-    Object.keys(v).forEach(function(k){ var i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v[k]; f.appendChild(i); });
-    document.body.appendChild(f); f.submit(); f.remove();
+    var slug = r.commune.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    window.open('https://france-cadastre.fr/cadastre/' + slug + '&id=' + encodeURIComponent(r.idu), '_blank', 'noopener');
   });
   function lignesExport(){
     return vue.map(function(i){ var r = full[i]; return r; });
