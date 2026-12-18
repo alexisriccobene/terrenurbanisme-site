@@ -1,1 +1,1 @@
-select table_name from information_schema.tables where table_schema='public' and (table_name ilike '%credit%' or table_name ilike '%achat%' or table_name ilike '%command%' or table_name ilike '%invit%' or table_name ilike '%solde%')
+select table_name, string_agg(column_name||':'||data_type, ', ' order by ordinal_position) cols from information_schema.columns where table_schema='public' and table_name in ('invitations','invitations_usages','mouvements_credits') group by 1
