@@ -97,7 +97,8 @@ pts = [(float(r['lat']), float(r['lon'])) for r in sql("select lat, lon from ter
 img, _ = satellite(pts, 17); img = degrade(img, 0, 820, 245, 60); img = degrade(img, 1000, H, 0, 230); d = ImageDraw.Draw(img)
 d.text((80, 80), 'NOUVEAU', font=F(30), fill=(190, 230, 205))
 y = texte(d, (80, 125), 'Trouvez votre terrain constructible', F(92), W - 160, (255, 255, 255), 1.05)
-texte(d, (80, y + 55), 'Chaque point est un terrain situé en zone constructible du PLU.', F(38, 'Regular'), W - 200, (230, 240, 234), 1.3)
+ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); ImageDraw.Draw(ov).rounded_rectangle([64, y + 35, W - 64, y + 175], 22, fill=(18, 48, 30, 225)); img = Image.alpha_composite(img, ov); d = ImageDraw.Draw(img)
+texte(d, (92, y + 58), 'Chaque point est un terrain situé en zone constructible du PLU.', F(38, 'Regular'), W - 190, (240, 247, 242), 1.3)
 logo(img, 80, 1230, 56); img.convert('RGB').save(f'{dos}/1.png')
 SL = [('Le constat', 'Les meilleurs terrains se vendent souvent avant d\'être publiés. Ceux qui restent sont fréquemment surévalués, ou situés en zone agricole ou naturelle.'),
       ('Notre méthode', 'Nous croisons le cadastre, le plan local d\'urbanisme et les bâtiments recensés par l\'IGN pour identifier chaque terrain en zone constructible, nu ou bâti divisible.'),
