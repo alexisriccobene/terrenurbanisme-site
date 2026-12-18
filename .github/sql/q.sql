@@ -1,1 +1,2 @@
-select insee, nom, n_libre, n_div, n_libre+n_div n from terrains_blob where insee like '2A%' or insee like '2B%' order by n desc limit 25;
+select zone, statut, count(*) n, round(avg(surface)) surf_moy, count(*) filter (where surface < 300) petits, count(*) filter (where feu='rouge') rouges
+from terrains_rows(array['2A288']) group by 1,2 order by n desc limit 15;
