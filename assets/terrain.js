@@ -18,6 +18,8 @@
   $('tt-f').addEventListener('submit', function(e){
     e.preventDefault(); $('tt-err').textContent = '';
     if (!com){ $('tt-err').textContent = 'Choisissez une commune dans la liste.'; return; }
+    var s1 = +$('tt-min').value, s2 = +$('tt-max').value;
+    if (!s1 || !s2 || s2 <= s1){ $('tt-err').textContent = 'Indiquez la surface minimum et maximum que vous recherchez (le maximum doit être plus grand que le minimum).'; return; }
     var b = this.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Recherche…';
     last = { insee: com.code, nom: com.nom, rayon: $('tt-r').value, smin: $('tt-min').value, smax: $('tt-max').value, type: $('tt-t').value };
     fetch(FN + '?terrains=apercu', { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '' }, body: JSON.stringify(last) })
@@ -25,7 +27,7 @@
       .then(function(){ b.disabled = false; b.textContent = 'Rechercher'; if (auto){ auto = false; unlock(offreAuto); } });
   });
   function show(j){
-    full = null; $('tt-acces').textContent = ''; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dls').hidden = true; $('tt-inclus').hidden = true;
+    full = null; selection = false; $('tt-lock-t').textContent = 'Recevez les 10 meilleurs terrains pour votre recherche'; $('tt-acces').textContent = ''; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dls').hidden = true; $('tt-inclus').hidden = true;
     var res = $('tt-res'), vide = $('tt-vide'); res.hidden = true; vide.hidden = true;
     if (!j || !j.ok){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; return; }
     if (!j.couvert || !j.total){ vide.hidden = false; vide.innerHTML = j.couvert ? 'Aucun terrain ne correspond à ces critères. Élargissez le rayon ou la surface.' : '<b>' + esc(com.nom) + '</b> : la recherche couvre pour l\'instant la Corse, et uniquement les communes dont le zonage est publié. Élargissez le rayon pour inclure les communes voisines.'; return; }
@@ -60,7 +62,7 @@
     setTimeout(function(){ map.invalidateSize(); }, 50);
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  var full = null, auto = false, paye = null, offreAuto = null, cleUrl = null, rapAuto = null, pack = false;
+  var selection = false, full = null, auto = false, paye = null, offreAuto = null, cleUrl = null, rapAuto = null, pack = false;
   function token(){ var A = window.TUAuth; return (A && A.client) ? A.client.auth.getSession().then(function(r){ return r.data.session ? r.data.session.access_token : null; }) : Promise.resolve(null); }
   token.em = function(){ var A = window.TUAuth; return A ? A.user().then(function(u){ return u ? u.email : ''; }) : Promise.resolve(''); };
   function note(t){ var n = document.querySelector('.tt-note'); n.textContent = t; n.style.color = '#F6EEE9'; n.style.fontSize = '15px'; n.style.fontWeight = '600'; }
@@ -90,7 +92,7 @@
         if (!x.j || !x.j.ok) return note('La liste n\'a pas pu être chargée. Réessayez dans un instant.');
         if (x.j.cle) cleGarde(x.j.cle);
         if (paye || cleUrl){ paye = null; try { history.replaceState(null, '', urlRetour()); } catch (e) {} }
-        pack = !!x.j.pack;
+        pack = !!x.j.pack; selection = !!x.j.selection;
         showFull(x.j.liste || [], x.j.acces_jusqu);
         if (rapAuto){ var ri = full.findIndex(function(r){ return r.idu === rapAuto; }); rapAuto = null; if (ri >= 0) lancerRapport(ri); }
       });
@@ -134,7 +136,7 @@
   }
   function showFull(l, fin){
     full = l; sel = null;
-    $('tt-lock').hidden = true; $('tt-dls').hidden = false; $('tt-inclus').hidden = !pack; $('tt-flt').hidden = false;
+    $('tt-lock').hidden = !selection; if (selection){ $('tt-lock-t').textContent = 'Débloquez 10 nouveaux terrains'; } $('tt-dls').hidden = false; $('tt-inclus').hidden = !pack; $('tt-flt').hidden = false;
     var cs = {}; l.forEach(function(r){ cs[r.commune] = 1; });
     $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(19);
@@ -154,7 +156,7 @@
     vue.sort(function(x, y){ var a = full[x], b = full[y];
       if (tri === 'sd') return b.surface - a.surface; if (tri === 'pa' || tri === 'pd'){ var va = (valeur(a) || {}).total || 0, vb = (valeur(b) || {}).total || 0; if (!va !== !vb) return va ? -1 : 1; return tri === 'pa' ? va - vb : vb - va; } if (tri === 'ld') return (b.surface_libre || b.surface) - (a.surface_libre || a.surface);
       if (tri === 'co') return a.commune.localeCompare(b.commune) || a.surface - b.surface; return a.surface - b.surface; });
-    $('tt-h3').textContent = 'Liste complète · ' + fmt(vue.length) + ' terrain' + (vue.length > 1 ? 's' : '');
+    $('tt-h3').textContent = (selection ? 'Vos terrains · ' : 'Liste complète · ') + fmt(vue.length) + ' terrain' + (vue.length > 1 ? 's' : '');
     $('tt-ex').innerHTML = vue.map(function(i){ var r = full[i];
       return '<tr class="tt-row" data-i="' + i + '"><td data-l="Terrain"><b class="tt-ref">' + esc(ref(r)) + '</b><span class="tt-com">' + esc(r.commune) + '</span><div class="tt-acts"><button type="button" class="tt-b tt-vert tt-loc">Voir sur la carte</button>' + (pack ? '<button type="button" class="tt-b tt-or tt-rap">Choisir ce terrain pour mon rapport</button>' : '<a class="tt-b" href="' + rapport(r) + '" target="_blank" rel="noopener">Rapport d\'urbanisme · 14,90 €</a>') + '</div></td><td data-l="Surface">' + fmt(r.surface) + ' m²</td><td data-l="Zone">' + esc(r.zone) + '</td><td data-l="Type">' + (r.statut === 'libre' ? 'Terrain nu' : 'Divisible · ' + fmt(r.surface_libre) + ' m² libres') + feuHtml(r) + '</td><td data-l="Valeur estimée">' + valeurHtml(r) + '</td><td data-l="Propriétaire">' + proprio(r) + '</td></tr>';
     }).join('') || '<tr><td colspan="6">Aucun terrain avec ces critères.</td></tr>';
