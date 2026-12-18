@@ -27,12 +27,12 @@
       .then(function(){ b.disabled = false; b.textContent = 'Rechercher'; if (auto){ auto = false; unlock(offreAuto); } });
   });
   function show(j){
-    full = null; selection = false; $('tt-lock-t').textContent = 'Recevez les 10 meilleurs terrains pour votre recherche'; $('tt-acces').textContent = ''; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dls').hidden = true; $('tt-inclus').hidden = true;
+    full = null; selection = false; $('tt-lock-t').textContent = 'Débloquez les 10 meilleurs terrains de votre recherche'; $('tt-head').after($('tt-lock')); $('tt-veil').hidden = false; $('tt-acces').textContent = ''; $('tt-flt').hidden = true; $('tt-lock').hidden = false; $('tt-h3').textContent = 'Aperçu de la liste'; $('tt-dls').hidden = true; $('tt-inclus').hidden = true;
     var res = $('tt-res'), vide = $('tt-vide'); res.hidden = true; vide.hidden = true;
     if (!j || !j.ok){ $('tt-err').textContent = 'La recherche n\'a pas abouti. Réessayez dans un instant.'; return; }
     if (!j.couvert || !j.total){ vide.hidden = false; vide.innerHTML = j.couvert ? 'Aucun terrain ne correspond à ces critères. Élargissez le rayon ou la surface.' : '<b>' + esc(com.nom) + '</b> : les terrains de cette commune ne sont pas encore disponibles (plan d\'urbanisme non publié ou en cours d\'intégration). Élargissez le rayon pour voir les communes voisines.'; return; }
     res.hidden = false;
-    $('tt-tot').textContent = fmt(j.total); $('tt-lbl').textContent = j.total > 1 ? 'terrains constructibles trouvés' : 'terrain constructible trouvé';
+    $('tt-tot').textContent = fmt(j.total); $('tt-lock-s').textContent = 'Sélectionnés pour vous parmi les ' + fmt(j.total) + ' terrains trouvés : ceux qui correspondent le mieux à votre surface, en commençant par les terrains sans contrainte majeure.'; $('tt-lbl').textContent = j.total > 1 ? 'terrains constructibles trouvés' : 'terrain constructible trouvé';
     var nl = j.communes.reduce(function(a, c){ return a + c.libres; }, 0), nd = j.total - nl;
     $('tt-sub').textContent = fmt(nl) + ' terrain' + (nl > 1 ? 's' : '') + ' nu' + (nl > 1 ? 's' : '') + ' et ' + fmt(nd) + ' terrain' + (nd > 1 ? 's' : '') + ' bâti' + (nd > 1 ? 's' : '') + ' divisible' + (nd > 1 ? 's' : '') + ' · ' + j.communes.length + ' commune' + (j.communes.length > 1 ? 's' : '');
     $('tt-com-l').innerHTML = j.communes.sort(function(a, b){ return (b.libres + b.divisibles) - (a.libres + a.divisibles); }).map(function(c){ return '<li><span>' + esc(c.nom) + (c.km ? ' <small>· ' + c.km + ' km</small>' : '') + '</span><b>' + fmt(c.libres + c.divisibles) + '</b></li>'; }).join('');
@@ -136,7 +136,7 @@
   }
   function showFull(l, fin){
     full = l; sel = null;
-    $('tt-lock').hidden = !selection; if (selection){ $('tt-lock-t').textContent = 'Débloquez 10 nouveaux terrains'; } $('tt-dls').hidden = false; $('tt-inclus').hidden = !pack; $('tt-flt').hidden = false;
+    $('tt-veil').hidden = true; $('tt-lock').hidden = !selection; if (selection){ $('tt-lock-t').textContent = 'Débloquez 10 nouveaux terrains'; $('tt-lock-s').textContent = 'Chaque achat vous donne 10 nouveaux terrains, jamais les mêmes. Changez de commune, de rayon ou de surface si vous le souhaitez.'; document.querySelector('.tt-src').after($('tt-lock')); } $('tt-dls').hidden = false; $('tt-inclus').hidden = !pack; $('tt-flt').hidden = false;
     var cs = {}; l.forEach(function(r){ cs[r.commune] = 1; });
     $('f-com').innerHTML = '<option value="">Toutes les communes</option>' + Object.keys(cs).sort().map(function(c){ return '<option>' + esc(c) + '</option>'; }).join('');
     if (layer) layer.remove(); layer = L.layerGroup().addTo(map); map.setMaxZoom(19);
@@ -236,6 +236,7 @@
       doc.save('terrains-' + (last ? last.nom : 'liste').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-') + '.pdf');
     }).catch(function(){ alert('Le PDF n\'a pas pu être créé. Réessayez dans un instant.'); }).then(function(){ bt.disabled = false; bt.textContent = t0; });
   });
+  $('tt-veil-b').addEventListener('click', function(){ $('tt-lock').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   [].forEach.call(document.querySelectorAll('.tt-offre button'), function(bt){ bt.addEventListener('click', function(){ unlock(bt.dataset.offre, bt); }); });
   if (q.get('c') && q.get('n')){
     com = { code: q.get('c'), nom: q.get('n') }; inp.value = q.get('n');
