@@ -57,7 +57,7 @@ def satellite(pts, Z):
     for x, y in P:
         X, Y = (x - x0) * 2, (y - y0) * 2
         if 0 < X < W * 2 and 0 < Y < H * 2:
-            r = 13; d.ellipse([X - r - 5, Y - r - 5, X + r + 5, Y + r + 5], fill=(255, 255, 255)); d.ellipse([X - r, Y - r, X + r, Y + r], fill=VERT); n += 1
+            r = 14; d.ellipse([X - r - 6, Y - r - 6, X + r + 6, Y + r + 6], fill=(255, 255, 255)); d.ellipse([X - r, Y - r, X + r, Y + r], fill=(39, 174, 96)); n += 1
     return big.resize((W, H), Image.LANCZOS), n
 def degrade(img, y0, y1, a0, a1, col=(12, 30, 19)):
     ov = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov)
@@ -97,7 +97,7 @@ pts = [(float(r['lat']), float(r['lon'])) for r in sql("select lat, lon from ter
 img, _ = satellite(pts, 17); img = degrade(img, 0, 640, 230, 0); img = degrade(img, 1000, H, 0, 230); d = ImageDraw.Draw(img)
 d.text((80, 80), 'NOUVEAU', font=F(30), fill=(190, 230, 205))
 y = texte(d, (80, 125), 'Trouvez votre terrain constructible', F(92), W - 160, (255, 255, 255), 1.05)
-texte(d, (80, y + 20), 'Chaque point est un terrain situé en zone constructible du PLU.', F(38, 'Regular'), W - 200, (230, 240, 234), 1.3)
+texte(d, (80, y + 55), 'Chaque point est un terrain situé en zone constructible du PLU.', F(38, 'Regular'), W - 200, (230, 240, 234), 1.3)
 logo(img, 80, 1230, 56); img.convert('RGB').save(f'{dos}/1.png')
 SL = [('Le constat', 'Les meilleurs terrains se vendent souvent avant d\'être publiés. Ceux qui restent sont fréquemment surévalués, ou situés en zone agricole ou naturelle.'),
       ('Notre méthode', 'Nous croisons le cadastre, le plan local d\'urbanisme et les bâtiments recensés par l\'IGN pour identifier chaque terrain en zone constructible, nu ou bâti divisible.'),
