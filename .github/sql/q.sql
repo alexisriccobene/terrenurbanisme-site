@@ -1,1 +1,1 @@
-select feu, count(*) n, count(*) filter (where rivage) rivage, count(*) filter (where erc) erc, count(*) filter (where esa) esa, count(*) filter (where ppr) ppr, count(*) filter (where pente>=25) pente from terrains_dispo where statut in ('libre','divisible') group by 1 order by 1
+select table_name, string_agg(column_name, ',' order by ordinal_position) cols from information_schema.columns where table_schema='public' and table_name in ('comptes','dossiers','credits','achats','commandes','invites') group by 1
