@@ -1,1 +1,1 @@
-select commune, count(*) from terrains_dispo where insee in ('2A247','2A041') group by 1
+select string_agg(distinct insee, ' ' order by insee) l from terrains_dispo where statut in ('libre','divisible','bati','public')
