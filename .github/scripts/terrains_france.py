@@ -55,7 +55,11 @@ def charger_pm(dep):
         if PMCON is None:
             rq = urllib.request.Request('https://www.data.gouv.fr/api/1/datasets/r/913b0f65-3a22-4049-beb0-c33e5084df79', headers=UA, method='HEAD')
             with urllib.request.urlopen(rq, timeout=60) as r: pq = r.geturl()
-            con = duckdb.connect(); con.execute('install httpfs; load httpfs')
+            loc = '/tmp/pm.parquet'
+            if not os.path.exists(loc):
+                t1 = time.time(); urllib.request.urlretrieve(pq, loc); print('fichier PM telecharge', int(time.time()-t1), 's')
+            pq = loc
+            con = duckdb.connect()
             cols = [c[0] for c in con.execute(f"describe select * from '{pq}'").fetchall()]
             low = {c.lower(): c for c in cols}
             def col(*keys):
@@ -162,6 +166,12 @@ def place_ok():
     except Exception: return True, 0
 nb_com = 0
 STOP = False
+DEBUT = time.time(); MAX_S = int(os.environ.get('MAX_MIN', '330')) * 60
+FAITES = set()
+if not os.environ.get('INSEE', '').strip() and os.environ.get('REPRISE', '1') == '1':
+    sql("create table if not exists public.terrains_passes (insee text primary key, statut text, maj date default current_date); alter table public.terrains_passes enable row level security; revoke all on public.terrains_passes from anon, authenticated;")
+    FAITES = {r['insee'] for r in sql("select insee from terrains_blob union select insee from terrains_passes")}
+    print('communes deja calculees', len(FAITES))
 PUBLIC = {'COM', 'DEPT', 'COLL', 'ETAT', 'REG', 'CTC', 'EPCI', 'CC', 'CA', 'SIVU', 'SIVOM', 'SMIX', 'SYND', 'EPA', 'EPIC'}
 def zones(bb):
     # Grandes communes : l'API renvoie au plus 500 objets par appel ; on découpe la commune en carreaux
@@ -193,11 +203,14 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
     comms = [c for k, c in enumerate(sorted(comms, key=lambda x: x['code'])) if k % cn == ci]
     if only: comms = [c for c in comms if c['code'] in only]
     if not comms or STOP: continue
+    if all(c['code'] in FAITES for c in comms): continue
     PM = charger_pm(dep)
     for c in comms:
         if STOP: break
         insee, nom = c['code'], c['nom']
         if only and insee not in only: continue
+        if insee in FAITES: continue
+        if time.time() - DEBUT > MAX_S: print('ARRET : limite de temps atteinte, reprise au prochain lancement'); STOP = True; break
         try:
             t0 = time.time()
             par = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-parcelles.json.gz')['features']
@@ -227,7 +240,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
                         except Exception: pass
                 if zl: print(insee, 'zonage local', len(zl))
             tot['communes'] += 1
-            if not zl: tot['sans_zonage'] += 1; print(f'{insee} {nom} : pas de zone constructible publiée'); continue
+            if not zl: tot['sans_zonage'] += 1; print(f'{insee} {nom} : pas de zone constructible publiée'); sql(f"insert into public.terrains_passes (insee, statut) values ('{insee}', 'sans_zonage') on conflict (insee) do update set statut = excluded.statut, maj = current_date"); continue
             zt = STRtree([z[0] for z in zl])
             nb_com += 1
             if nb_com % 25 == 1:
@@ -270,7 +283,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
                 la = sum(r[10] for r in rows) / len(rows); lo = sum(r[11] for r in rows) / len(rows)
                 sql("insert into public.terrains_blob (insee, nom, lat, lon, n_libre, n_div, data, maj) values (" + ','.join([q(insee), q(nom), str(round(la, 6)), str(round(lo, 6)), str(nl), str(nd), q(json.dumps(data, ensure_ascii=False, separators=(',', ':')))]) + ", current_date) on conflict (insee) do update set nom=excluded.nom, lat=excluded.lat, lon=excluded.lon, n_libre=excluded.n_libre, n_div=excluded.n_div, data=excluded.data, maj=current_date")
             else:
-                sql(f"delete from public.terrains_blob where insee = '{insee}'")
+                sql(f"delete from public.terrains_blob where insee = '{insee}'"); sql(f"insert into public.terrains_passes (insee, statut) values ('{insee}', 'aucun') on conflict (insee) do update set statut = excluded.statut, maj = current_date")
             print(f"{insee} {nom} : {sum(1 for r in rows if r[7]=='libre')} libres, {sum(1 for r in rows if r[7]=='divisible')} divisibles")
         except Exception as e:
             tot['erreurs'] += 1; print(f'{insee} {nom} : erreur {str(e)[:150]}')
