@@ -1,1 +1,1 @@
-select insee, nom, n_libre+n_div tot from terrains_blob where insee like '2A%' or insee like '2B%' order by 3 desc limit 30
+select 'blob' t, insee, n_libre, n_div, maj::text from terrains_blob where insee='33449' union all select 'passe', insee, null, null, statut from terrains_passes where insee='33449' union all select 'dep33', count(*)::text, null,null,null from terrains_blob where insee like '33%' union all select 'tot', count(*)::text,null,null,null from terrains_blob
