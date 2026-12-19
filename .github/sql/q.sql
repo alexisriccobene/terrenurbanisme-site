@@ -1,1 +1,1 @@
-delete from terrains_blob where n_libre + n_div = 0 returning insee;
+select (select count(*) from (select 1 from terrains_blob b, jsonb_array_elements(b.data::jsonb) e where terrains_exclu(e->>7, e->>8) limit 1) z) reste, count(*) blobs, sum(n_libre+n_div) terr, pg_size_pretty(pg_database_size(current_database())) db from terrains_blob;
