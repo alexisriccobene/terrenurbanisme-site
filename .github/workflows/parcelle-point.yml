@@ -1,0 +1,17 @@
+name: Parcelle et zone d'un point
+on:
+  workflow_dispatch:
+    inputs:
+      lon: { required: true }
+      lat: { required: true }
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          [[ "${{ inputs.lon }}" =~ ^[0-9.-]+$ && "${{ inputs.lat }}" =~ ^[0-9.-]+$ ]] || exit 1
+          G=$(jq -rn --arg x "${{ inputs.lon }}" --arg y "${{ inputs.lat }}" '{type:"Point",coordinates:[($x|tonumber),($y|tonumber)]}|@uri')
+          echo PARCELLE; curl -s "https://apicarto.ign.fr/api/cadastre/parcelle?geom=$G" | jq -c '.features[]|.properties|{code_insee,section,numero,contenance}'
+          echo ZONE; curl -s "https://apicarto.ign.fr/api/gpu/zone-urba?geom=$G" | jq -c '.features[]|.properties|{libelle,libelong,typezone,partition}'
