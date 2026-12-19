@@ -1,1 +1,1 @@
-select count(*) blobs, (select count(*) from terrains_passes) passes, sum(n_libre+n_div) terr, pg_size_pretty(pg_database_size(current_database())) db from terrains_blob
+select insee, nom, n_libre+n_div tot from terrains_blob where insee like '2A%' or insee like '2B%' order by 3 desc limit 30
