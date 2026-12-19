@@ -184,6 +184,18 @@ if ZKEY and MODE == 'zernio':
     except Exception as e: etat({'zernio': 'échec : ' + str(e)[:300]}); print('::error::' + str(e)[:400]); sys.exit(1)
     sys.exit(0)
 
+if ZKEY and MODE == 'zernio_annuler':
+    # Annule dans Zernio les publications (TikTok et YouTube) des identifiants listés dans tiktok_demande.json « annuler » ; elles seront reprogrammées avec le contenu à jour
+    done = json.load(open(DONE, encoding='utf-8')) if os.path.exists(DONE) else {}
+    for pid in json.load(open('.github/social/tiktok_demande.json')).get('annuler', []):
+        for k in ('tiktok', 'youtube'):
+            t = done.get(pid, {}).get(k)
+            if not t or not t.get('id'): continue
+            try: zreq('/posts/' + t['id'], method='DELETE'); done[pid][k + '_annule'] = t; del done[pid][k]; print('annulé', pid, k, flush=True)
+            except Exception as e: print('::error::annulation %s %s : %s' % (pid, k, str(e)[:300]))
+    json.dump(done, open(DONE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    sys.exit(0)
+
 if ZKEY and MODE in ('zernio_planifier', 'zernio_replanifier'):
     # Programme dans Zernio toutes les vidéos TikTok à venir (visibles dans le calendrier Zernio)
     plan = json.load(open(PLAN, encoding='utf-8')); done = json.load(open(DONE, encoding='utf-8')) if os.path.exists(DONE) else {}
