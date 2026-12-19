@@ -1,1 +1,1 @@
-select (select count(*) from (select 1 from terrains_blob b, jsonb_array_elements(b.data::jsonb) e where terrains_exclu(e->>7, e->>8) limit 1) z) reste, count(*) blobs, sum(n_libre+n_div) terr, (select n_libre+n_div from terrains_blob where insee='75056') paris, pg_size_pretty(pg_database_size(current_database())) db from terrains_blob
+select insee, nom, n_libre l, n_div d from terrains_blob order by insee
