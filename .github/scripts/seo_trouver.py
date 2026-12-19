@@ -57,7 +57,7 @@ P.append(page('guides/trouver-terrain-constructible.html',
 <h2>3. Le cadastre, parcelle par parcelle</h2>
 <p>En croisant le cadastre et le zonage, on repère les parcelles non bâties situées en zone constructible : ce sont les terrains à bâtir potentiels, qu'ils soient à vendre ou non. Fait à la main, ce travail prend des jours pour une seule commune.</p>
 <h2>4. Les terrains bâtis divisibles</h2>
-<p>Une grande parcelle qui porte déjà une maison peut souvent être divisée pour détacher un lot à bâtir. Ces terrains ne sont presque jamais annoncés et offrent les meilleures opportunités. <a href="/guides/terrain-divisible.html">Repérer un terrain divisible</a>.</p>
+<p>Une grande parcelle qui porte déjà une maison peut souvent être divisée pour détacher un lot à bâtir. Ces terrains à bâtir sont souvent méconnus. <a href="/guides/terrain-divisible.html">Repérer un terrain divisible</a>.</p>
 <h2>5. Le contact direct avec les propriétaires</h2>
 <p>Une fois la parcelle repérée, il reste à joindre son propriétaire : par un courrier, par la mairie, ou en demandant un relevé de propriété. <a href="/guides/trouver-proprietaire-terrain.html">Trouver le propriétaire d'un terrain</a> et <a href="/guides/lettre-proprietaire-terrain.html">le modèle de lettre à lui envoyer</a>.</p>
 <h2>6. Les notaires, géomètres et constructeurs</h2>
@@ -100,7 +100,7 @@ P.append(page('guides/terrain-hors-annonces.html',
  'Trouver un terrain à bâtir hors annonces (off-market) | TerrenUrbanisme',
  'Trouver un terrain à bâtir hors annonces',
  "Beaucoup de terrains constructibles ne sont pas mis en vente. Comment repérer les terrains à bâtir hors marché, contacter leurs propriétaires et acheter avant la concurrence.",
- "Une grande partie des terrains à bâtir se vendent sans jamais passer par une annonce. Voici comment les trouver avant tout le monde.",
+ "Une grande partie des terrains à bâtir se vendent sans jamais passer par une annonce. Voici comment les repérer.",
  '''<p>Successions, propriétaires âgés, terrains hérités en indivision, grandes parcelles jamais divisées : beaucoup de terrains constructibles dorment sans être à vendre. Leurs propriétaires n'ont simplement jamais été sollicités.</p>
 <h2>Pourquoi chercher hors annonces</h2>
 <ul><li><strong>Moins de concurrence</strong> : vous êtes souvent le seul acheteur.</li><li><strong>Un prix négocié</strong> en direct, sans surenchère.</li><li><strong>Plus de choix</strong> : vous ciblez exactement la commune et la surface que vous voulez.</li></ul>
@@ -136,7 +136,7 @@ P.append(page('guides/terrain-divisible.html',
  'Terrain divisible : comment repérer un lot à bâtir',
  "Repérer une grande parcelle bâtie dont on peut détacher un lot à bâtir : surface libre, règles du PLU, accès, réseaux. La méthode et les vérifications avant de proposer un achat.",
  "Une grande parcelle déjà bâtie cache souvent un terrain à bâtir. Voici comment le repérer et vérifier que la division est possible.",
- '''<p>Les terrains bâtis divisibles sont l'un des gisements de foncier les plus intéressants : le propriétaire garde sa maison et vend une partie de son jardin. Ces lots sont rarement annoncés.</p>
+ '''<p>Les terrains bâtis divisibles sont l'un des gisements de foncier les plus intéressants : le propriétaire garde sa maison et vend une partie de son jardin. Ces lots sont souvent méconnus.</p>
 <h2>Les signes d'un terrain divisible</h2>
 <ul><li>Une parcelle grande au regard du quartier, souvent plus de 2 000 m².</li><li>Une surface libre importante, loin de la maison existante.</li><li>Un accès possible depuis la voie publique.</li><li>Une zone constructible du PLU.</li></ul>
 <h2>Les vérifications indispensables</h2>
