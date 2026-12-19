@@ -1,1 +1,1 @@
-select statut, count(*) from terrains_passes group by 1
+select pg_size_pretty(pg_database_size(current_database())) db, (select count(*) from terrains_blob) b
