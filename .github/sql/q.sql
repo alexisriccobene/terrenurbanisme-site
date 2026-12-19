@@ -1,1 +1,1 @@
-select pg_size_pretty(pg_database_size(current_database())) db, (select count(*) from terrains_blob) b
+select insee, nom, n_libre+n_div n from terrains_blob where insee in ('75056','69123','13055','2B042','2B037')
