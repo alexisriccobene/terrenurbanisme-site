@@ -1,0 +1,3887 @@
+{
+ "genere": "2026-12-18T19:06+01:00",
+ "posts": {
+  "posts": [
+   {
+    "_id": "6b24484e372624103c4b0813",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vrai ou faux : sans PLU, on ne peut pas construire. Faux.\n\nToutes les communes ne disposen",
+    "mediaItems": [
+     {
+      "_id": "6b24484f372624103c4b0817",
+      "url": "https://media.zernio.com/media/1797539917927_aeec18d440dc6f9a_yt-j-2026-12-20.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-20T17:00:00.000Z",
+    "status": "scheduled",
+    "createdAt": "2026-12-17T20:38:39.348Z",
+    "platforms": [
+     {
+      "_id": "6b24484f372624103c4b0815",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-20T17:00:00.000Z",
+      "status": "pending"
+     }
+    ]
+   },
+   {
+    "_id": "6b23139c7c7780981b65487b",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Ce terrain est-il constructible ? Avant d'acheter ou de construire, la réponse se trouve d",
+    "mediaItems": [
+     {
+      "_id": "6b23139d7c7780981b65487e",
+      "url": "https://media.zernio.com/media/1797460891420_8b31ca89189bfd44_TU-Motion-Rapport-1.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-19T17:00:00.000Z",
+    "status": "scheduled",
+    "createdAt": "2026-12-16T22:41:33.685Z",
+    "platforms": [
+     {
+      "_id": "6b23139d7c7780981b65487c",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-19T17:00:00.000Z",
+      "status": "pending"
+     }
+    ]
+   },
+   {
+    "_id": "6b220bb8db55e64f68f05ce9",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "500 mètres. C'est, en principe, le rayon autour d'un monument historique dans lequel vos t",
+    "mediaItems": [
+     {
+      "_id": "6b220bb8db55e64f68f05ced",
+      "url": "https://media.zernio.com/media/1797393335290_a3b3c0e8d02f5d05_yt-j-2026-12-18.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-18T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-16T03:55:36.772Z",
+    "platforms": [
+     {
+      "_id": "6b220bb8db55e64f68f05ceb",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-18T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-18T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=3BXwL8-_qVQ"
+     }
+    ]
+   },
+   {
+    "_id": "6b24484473aaa65fdd6d52ab",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Ce que reçoit un agent immobilier, dès 19,90 € par mois.\n\nDécouvrez l'offre : terrenurbani",
+    "mediaItems": [
+     {
+      "_id": "6b24484573aaa65fdd6d52ae",
+      "url": "https://media.zernio.com/media/1797539906325_86da5d57eb6a17ac_TU-Agents-Rapport-1.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-17T20:38:28.523Z",
+    "status": "published",
+    "createdAt": "2026-12-17T20:38:29.451Z",
+    "platforms": [
+     {
+      "_id": "6b24484573aaa65fdd6d52ac",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-17T20:38:28.523Z",
+      "status": "published",
+      "publishedAt": "2026-12-17T20:38:57.031Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7720375190647033121"
+     }
+    ]
+   },
+   {
+    "_id": "6b20fb4252860a338ab8c561",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Un terrain en pente, une vue dégagée… et des règles particulières : hauteur mesurée depuis",
+    "mediaItems": [
+     {
+      "_id": "6b20fb4352860a338ab8c566",
+      "url": "https://media.zernio.com/media/1797323584406_fca68f34498d01c2_TU-Reel-30.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-17T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-15T08:33:07.572Z",
+    "platforms": [
+     {
+      "_id": "6b20fb4352860a338ab8c564",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-17T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-17T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=ZyqdwN6AYX8"
+     }
+    ]
+   },
+   {
+    "_id": "6b2313977f2f0798b506c08c",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Ajouter un étage",
+    "mediaItems": [
+     {
+      "_id": "6b2313987f2f0798b506c097",
+      "url": "https://media.zernio.com/media/1797460886541_bcf22b5bbd08c250_LI-2026-11-28.jpg"
+     }
+    ],
+    "scheduledFor": "2026-12-16T22:41:27.640Z",
+    "status": "published",
+    "createdAt": "2026-12-16T22:41:28.556Z",
+    "platforms": [
+     {
+      "_id": "6b2313987f2f0798b506c095",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-16T22:41:27.640Z",
+      "status": "published",
+      "publishedAt": "2026-12-16T22:41:32.596Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7720035659137748257"
+     }
+    ]
+   },
+   {
+    "_id": "6b1f2d6b0b5070526902691b",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Surélever sa maison permet de gagner de la surface sans réduire le jardin. Mais tout dépen",
+    "mediaItems": [
+     {
+      "_id": "6b1f2d6b0b50705269026922",
+      "url": "https://media.zernio.com/media/1797205354190_9f339dd04ed11c74_yt-j-2026-12-16.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-16T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-13T23:42:35.759Z",
+    "platforms": [
+     {
+      "_id": "6b1f2d6b0b5070526902691e",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-16T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-16T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=yVxjkiNIDZ4"
+     }
+    ]
+   },
+   {
+    "_id": "6b220bb21590bd839061ef0f",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Terrain agricole : deviendra-t-il constructible ?\n\nVérifiez votre terrain en quelques minu",
+    "mediaItems": [
+     {
+      "_id": "6b220bb31590bd839061ef17",
+      "url": "https://media.zernio.com/media/1797393329375_6c41dc500af78579_TK-TU-Reel-29.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-16T03:55:31.002Z",
+    "status": "published",
+    "createdAt": "2026-12-16T03:55:31.631Z",
+    "platforms": [
+     {
+      "_id": "6b220bb31590bd839061ef15",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-16T03:55:31.002Z",
+      "status": "published",
+      "publishedAt": "2026-12-16T03:55:52.403Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7719745586609573159"
+     }
+    ]
+   },
+   {
+    "_id": "6b1d99b083ea691648ffcd36",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Acheter une terre agricole en espérant qu'elle devienne constructible : un pari risqué.\n\nE",
+    "mediaItems": [
+     {
+      "_id": "6b1d99b183ea691648ffcd43",
+      "url": "https://media.zernio.com/media/1797101999085_f3fbd3f670266050_TU-Reel-29.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-15T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-12T19:00:01.796Z",
+    "platforms": [
+     {
+      "_id": "6b1d99b183ea691648ffcd41",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-15T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-15T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=164-WgxuUf0"
+     }
+    ]
+   },
+   {
+    "_id": "6b20fb3cd79ed25ffafec8b2",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Un monument historique à moins de 500 mètres, et votre projet change de cadre.\n\nDans les a",
+    "mediaItems": [
+     {
+      "_id": "6b20fb3dd79ed25ffafec8b8",
+      "url": "https://media.zernio.com/media/1797323579164_4820972888e7f423_TU-Reel-01.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-15T08:33:00.668Z",
+    "status": "published",
+    "createdAt": "2026-12-15T08:33:01.613Z",
+    "platforms": [
+     {
+      "_id": "6b20fb3dd79ed25ffafec8b6",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-15T08:33:00.668Z",
+      "status": "published",
+      "publishedAt": "2026-12-15T08:33:25.704Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7719445943606660385"
+     }
+    ]
+   },
+   {
+    "_id": "6b1cc3ce36ea1d5f10a922d2",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Un monument historique à moins de 500 mètres, et votre projet change de cadre.\n\nDans les a",
+    "mediaItems": [
+     {
+      "_id": "6b1cc3cf36ea1d5f10a922d5",
+      "url": "https://media.zernio.com/media/1797047244755_80dca0d169d030ea_TU-Reel-01.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-14T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-12T03:47:27.160Z",
+    "platforms": [
+     {
+      "_id": "6b1cc3cf36ea1d5f10a922d3",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-14T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-14T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=HMyY6de_v4E"
+     }
+    ]
+   },
+   {
+    "_id": "6b1f2d660b507052690268fc",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Servitudes et risques : ce qui doit figurer au dossier\n\nVérifiez votre terrain en quelques",
+    "mediaItems": [
+     {
+      "_id": "6b1f2d660b50705269026904",
+      "url": "https://media.zernio.com/media/1797205348038_1b9b1888c6f82dae_TU-Reel-28.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-13T23:42:30.157Z",
+    "status": "published",
+    "createdAt": "2026-12-13T23:42:30.930Z",
+    "platforms": [
+     {
+      "_id": "6b1f2d660b50705269026902",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-13T23:42:30.157Z",
+      "status": "published",
+      "publishedAt": "2026-12-13T23:42:55.406Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718938213804477735"
+     }
+    ]
+   },
+   {
+    "_id": "6b1b098505c152e1754e37ab",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Servitudes d'utilité publique, zones inondables, retrait-gonflement des argiles, état des ",
+    "mediaItems": [
+     {
+      "_id": "6b1b098605c152e1754e37b0",
+      "url": "https://media.zernio.com/media/1796934020573_cabd81d17f090eb3_TU-Reel-28.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-13T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-10T20:20:22.407Z",
+    "platforms": [
+     {
+      "_id": "6b1b098605c152e1754e37ae",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-13T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-13T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=4aN3GI67DEs"
+     }
+    ]
+   },
+   {
+    "_id": "6b1d99aa429c4a6dd42bc2e8",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vous héritez d'un terrain. Avant de le vendre, de le partager ou d'y construire, une quest",
+    "mediaItems": [
+     {
+      "_id": "6b1d99ab429c4a6dd42bc2f0",
+      "url": "https://media.zernio.com/media/1797101993447_ec981771217e403f_TU-Reel-02.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-12T18:59:55.019Z",
+    "status": "published",
+    "createdAt": "2026-12-12T18:59:55.879Z",
+    "platforms": [
+     {
+      "_id": "6b1d99ab429c4a6dd42bc2ee",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-12T18:59:55.019Z",
+      "status": "published",
+      "publishedAt": "2026-12-12T19:00:17.134Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718494335792155937"
+     }
+    ]
+   },
+   {
+    "_id": "6b1a2dab367be8a3a831dfd3",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vous héritez d'un terrain. Avant de le vendre, de le partager ou d'y construire, une quest",
+    "mediaItems": [
+     {
+      "_id": "6b1a2dac367be8a3a831dfd9",
+      "url": "https://media.zernio.com/media/1796877738881_276cdc832eddf715_TU-Reel-02.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-12T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-10T04:42:20.624Z",
+    "platforms": [
+     {
+      "_id": "6b1a2dac367be8a3a831dfd6",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-12T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-12T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=r5Xd75F2hOQ"
+     }
+    ]
+   },
+   {
+    "_id": "6b1cc3c936ea1d5f10a922bc",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une piscine pour l'été",
+    "mediaItems": [
+     {
+      "_id": "6b1cc3c936ea1d5f10a922c1",
+      "url": "https://media.zernio.com/media/1797047239837_1227d9ed40d8ee12_Dec-d08-1.jpg"
+     }
+    ],
+    "scheduledFor": "2026-12-12T03:47:21.171Z",
+    "status": "published",
+    "createdAt": "2026-12-12T03:47:21.998Z",
+    "platforms": [
+     {
+      "_id": "6b1cc3c936ea1d5f10a922bf",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-12T03:47:21.171Z",
+      "status": "published",
+      "publishedAt": "2026-12-12T03:47:26.143Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718258760635944225"
+     }
+    ]
+   },
+   {
+    "_id": "6b18b324e0dfe10f89190460",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une piscine pour l'été ? C'est en décembre qu'il faut s'en occuper.\n\nUn bassin non couvert",
+    "mediaItems": [
+     {
+      "_id": "6b18b325e0dfe10f89190465",
+      "url": "https://media.zernio.com/media/1796780835402_203975d30dc267f1_yt-j-2026-12-11.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-11T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-09T01:47:17.051Z",
+    "platforms": [
+     {
+      "_id": "6b18b325e0dfe10f89190463",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-11T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-11T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=RK73CL_Ogds"
+     }
+    ]
+   },
+   {
+    "_id": "6b1b09800934bf9bdb4a05f0",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Délais d'instruction",
+    "mediaItems": [
+     {
+      "_id": "6b1b09810934bf9bdb4a05f4",
+      "url": "https://media.zernio.com/media/1796934015519_0159637463720d89_LI-2026-11-26.jpg"
+     }
+    ],
+    "scheduledFor": "2026-12-10T20:20:16.567Z",
+    "status": "published",
+    "createdAt": "2026-12-10T20:20:17.521Z",
+    "platforms": [
+     {
+      "_id": "6b1b09810934bf9bdb4a05f2",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-10T20:20:16.567Z",
+      "status": "published",
+      "publishedAt": "2026-12-10T20:20:22.752Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717772813586664737"
+     }
+    ]
+   },
+   {
+    "_id": "6b178a1a91ef156bc3e13711",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Combien de temps faut-il pour obtenir une autorisation d'urbanisme ?\n\nPour un permis de co",
+    "mediaItems": [
+     {
+      "_id": "6b178a1b91ef156bc3e13717",
+      "url": "https://media.zernio.com/media/1796704793566_b32950366397e45e_yt-j-2026-12-10.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-10T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-08T04:39:55.228Z",
+    "platforms": [
+     {
+      "_id": "6b178a1b91ef156bc3e13715",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-10T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-10T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=nrmpjivPKgU"
+     }
+    ]
+   },
+   {
+    "_id": "6b1a2da726d0158aeeb68ef8",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Un terrain se vend au prix de ce que l'acquéreur pourra y bâtir.\n\nSurface, emprise au sol,",
+    "mediaItems": [
+     {
+      "_id": "6b1a2da826d0158aeeb68efb",
+      "url": "https://media.zernio.com/media/1796877734065_572c5185252da345_TU-Reel-08.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-10T04:42:15.537Z",
+    "status": "published",
+    "createdAt": "2026-12-10T04:42:16.185Z",
+    "platforms": [
+     {
+      "_id": "6b1a2da826d0158aeeb68ef9",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-10T04:42:15.537Z",
+      "status": "published",
+      "publishedAt": "2026-12-10T04:42:37.094Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717530712412343591"
+     }
+    ]
+   },
+   {
+    "_id": "6b15e88c64b3dc347d5f6422",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Un terrain se vend au prix de ce que l'acquéreur pourra y bâtir.\n\nSurface, emprise au sol,",
+    "mediaItems": [
+     {
+      "_id": "6b15e88d64b3dc347d5f6427",
+      "url": "https://media.zernio.com/media/1796597899519_71c352223dce3c2c_TU-Reel-08.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-09T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-06T22:58:21.176Z",
+    "platforms": [
+     {
+      "_id": "6b15e88d64b3dc347d5f6425",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-09T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-09T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=XXDPnmXQ9-8"
+     }
+    ]
+   },
+   {
+    "_id": "6b18b31ee0dfe10f89190454",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Le rapport complet. Voici ce que vous obtenez.\n\nQuel point vérifiez-vous en premier ?\n\nter",
+    "mediaItems": [
+     {
+      "_id": "6b18b31fe0dfe10f8919045b",
+      "url": "https://media.zernio.com/media/1796780829183_a9b2acbdc3ab0fd9_TK-TU-Serie-06.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-09T01:47:10.341Z",
+    "status": "published",
+    "createdAt": "2026-12-09T01:47:11.291Z",
+    "platforms": [
+     {
+      "_id": "6b18b31fe0dfe10f89190459",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-09T01:47:10.341Z",
+      "status": "published",
+      "publishedAt": "2026-12-09T01:47:35.775Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717114763473374497"
+     }
+    ]
+   },
+   {
+    "_id": "6b1453899f827bad6fcd26c6",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Le rapport complet. Voici ce que vous obtenez.\n\nPlan cadastral, vue aérienne, plan de zona",
+    "mediaItems": [
+     {
+      "_id": "6b14538a9f827bad6fcd26cd",
+      "url": "https://media.zernio.com/media/1796494216392_23146e791dbc7b44_TU-Serie-06.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-08T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-05T18:10:18.836Z",
+    "platforms": [
+     {
+      "_id": "6b14538a9f827bad6fcd26cb",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-08T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-08T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=WPMAV3iOaXw"
+     }
+    ]
+   },
+   {
+    "_id": "6b178a1591ef156bc3e13702",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une vue sur la mer, mais aucune construction possible ? La loi Littoral en est souvent la ",
+    "mediaItems": [
+     {
+      "_id": "6b178a1591ef156bc3e13706",
+      "url": "https://media.zernio.com/media/1796704788139_c83ba9ebe89036b6_TU-Reel-06.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-08T04:39:49.303Z",
+    "status": "published",
+    "createdAt": "2026-12-08T04:39:49.924Z",
+    "platforms": [
+     {
+      "_id": "6b178a1591ef156bc3e13704",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-08T04:39:49.303Z",
+      "status": "published",
+      "publishedAt": "2026-12-08T04:40:13.600Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7716788252576976161"
+     }
+    ]
+   },
+   {
+    "_id": "6b13065b2120f52e6dccb1a5",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une vue sur la mer, mais aucune construction possible ? La loi Littoral en est souvent la ",
+    "mediaItems": [
+     {
+      "_id": "6b13065c2120f52e6dccb1ab",
+      "url": "https://media.zernio.com/media/1796408922369_f2399e15fc4f8a72_TU-Reel-06.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-07T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-04T18:28:44.379Z",
+    "platforms": [
+     {
+      "_id": "6b13065c2120f52e6dccb1a9",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-07T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-07T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=HvQEwDMVLuE"
+     }
+    ]
+   },
+   {
+    "_id": "6b15e8872ad234b3824288f6",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Le cadastre et la constructibilité",
+    "mediaItems": [
+     {
+      "_id": "6b15e8882ad234b3824288f9",
+      "url": "https://media.zernio.com/media/1796597894656_40d20542f1017d4e_LI-2026-11-24.jpg"
+     }
+    ],
+    "scheduledFor": "2026-12-06T22:58:15.507Z",
+    "status": "published",
+    "createdAt": "2026-12-06T22:58:16.044Z",
+    "platforms": [
+     {
+      "_id": "6b15e8882ad234b3824288f7",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-06T22:58:15.507Z",
+      "status": "published",
+      "publishedAt": "2026-12-06T22:58:21.329Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7716329165145836839"
+     }
+    ]
+   },
+   {
+    "_id": "6b11b5720a4478834f4e49e4",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vrai ou faux : le cadastre dit si un terrain est constructible. Faux.\n\nLe cadastre est ava",
+    "mediaItems": [
+     {
+      "_id": "6b11b5730a4478834f4e49e7",
+      "url": "https://media.zernio.com/media/1796322673826_834e547190026fab_yt-j-2026-12-06.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-06T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-03T18:31:15.094Z",
+    "platforms": [
+     {
+      "_id": "6b11b5730a4478834f4e49e5",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-06T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-06T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=jiyapN2-2LA"
+     }
+    ]
+   },
+   {
+    "_id": "6b1453849e7dff6c9049188f",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "3 erreurs qui coûtent cher avant d'acheter un terrain.\n\nLaquelle de ces erreurs vous a déj",
+    "mediaItems": [
+     {
+      "_id": "6b1453869e7dff6c90491896",
+      "url": "https://media.zernio.com/media/1796494211531_9d6ac949d6635961_TK-TU-Serie-05.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-05T18:10:12.983Z",
+    "status": "published",
+    "createdAt": "2026-12-05T18:10:14.100Z",
+    "platforms": [
+     {
+      "_id": "6b1453869e7dff6c90491894",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-05T18:10:12.983Z",
+      "status": "published",
+      "publishedAt": "2026-12-05T18:10:38.306Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715883970629537057"
+     }
+    ]
+   },
+   {
+    "_id": "6b11b56ffb18a6088f48a573",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "3 erreurs qui coûtent cher avant d'acheter un terrain.\n\n1. Croire l'annonce : « constructi",
+    "mediaItems": [
+     {
+      "_id": "6b11b570fb18a6088f48a579",
+      "url": "https://media.zernio.com/media/1796322670663_f5190374228379c8_TU-Serie-05.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-05T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-03T18:31:12.358Z",
+    "platforms": [
+     {
+      "_id": "6b11b570fb18a6088f48a577",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-05T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-05T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=a1IBR6gAMB8"
+     }
+    ]
+   },
+   {
+    "_id": "6b130651df99289723d09090",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "5 pièges avant d'acheter un terrain",
+    "mediaItems": [
+     {
+      "_id": "6b130652df99289723d09096",
+      "url": "https://media.zernio.com/media/1796408912774_399561e9ed46e29b_Pub-risques-3.jpg"
+     }
+    ],
+    "scheduledFor": "2026-12-04T18:28:33.740Z",
+    "status": "published",
+    "createdAt": "2026-12-04T18:28:34.688Z",
+    "platforms": [
+     {
+      "_id": "6b130652df99289723d09094",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-04T18:28:33.740Z",
+      "status": "published",
+      "publishedAt": "2026-12-04T18:28:43.894Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715517558882864417"
+     }
+    ]
+   },
+   {
+    "_id": "6b0f33e316eee270c900150d",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Ce que l'annonce ne vous dit pas :\n1. Le terrain est en zone agricole ou naturelle.\n2. Les",
+    "mediaItems": [
+     {
+      "_id": "6b0f33e416eee270c9001510",
+      "url": "https://media.zernio.com/media/1796158433752_159dd0a013636883_yt-j-2026-12-04.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-04T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-01T20:53:56.169Z",
+    "platforms": [
+     {
+      "_id": "6b0f33e416eee270c900150e",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-04T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-04T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=rJoXmkMD-Bo"
+     }
+    ]
+   },
+   {
+    "_id": "6b11b56a0215e3792747d473",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vendre une partie de votre terrain pour financer un projet ? Avant de mandater un géomètre",
+    "mediaItems": [
+     {
+      "_id": "6b11b56b0215e3792747d477",
+      "url": "https://media.zernio.com/media/1796322665151_f02e520a4b6fd222_TU-Reel-05.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-03T18:31:06.690Z",
+    "status": "published",
+    "createdAt": "2026-12-03T18:31:07.178Z",
+    "platforms": [
+     {
+      "_id": "6b11b56b0215e3792747d475",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-03T18:31:06.690Z",
+      "status": "published",
+      "publishedAt": "2026-12-03T18:31:32.060Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715147187239292193"
+     }
+    ]
+   },
+   {
+    "_id": "6b0e38ce65f384bd27444c4b",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vendre une partie de votre terrain pour financer un projet ? Avant de mandater un géomètre",
+    "mediaItems": [
+     {
+      "_id": "6b0e38ce65f384bd27444c4f",
+      "url": "https://media.zernio.com/media/1796094157674_8540b8e70bf5388a_TU-Reel-05.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-03T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-12-01T03:02:38.924Z",
+    "platforms": [
+     {
+      "_id": "6b0e38ce65f384bd27444c4d",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-03T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-03T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=UO2gIKSKadk"
+     }
+    ]
+   },
+   {
+    "_id": "6b0c9206bdd054285600a438",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "À enregistrer avant votre prochaine visite : les 6 vérifications à faire avant d'acheter u",
+    "mediaItems": [
+     {
+      "_id": "6b0c9206bdd054285600a43e",
+      "url": "https://media.zernio.com/media/1795985924188_b3f0416576ea503d_yt-j-2026-12-02.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-02T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-29T20:58:46.842Z",
+    "platforms": [
+     {
+      "_id": "6b0c9206bdd054285600a43c",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-02T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-02T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=l3HAuzX7NEo"
+     }
+    ]
+   },
+   {
+    "_id": "6b0f33dc78fab4805ffb8431",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une seule lettre décide si vous pouvez construire.\n\nQuelle est la lettre de votre terrain ",
+    "mediaItems": [
+     {
+      "_id": "6b0f33dd78fab4805ffb843e",
+      "url": "https://media.zernio.com/media/1796158427870_d25c3cc6c5aabf25_TK-TU-Serie-04.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-01T20:53:49.005Z",
+    "status": "published",
+    "createdAt": "2026-12-01T20:53:49.945Z",
+    "platforms": [
+     {
+      "_id": "6b0f33dd78fab4805ffb8439",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-01T20:53:49.005Z",
+      "status": "published",
+      "publishedAt": "2026-12-01T20:54:10.994Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7714441785518427431"
+     }
+    ]
+   },
+   {
+    "_id": "6b0b13630ec8af84b6c17cd8",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une seule lettre décide si vous pouvez construire.\n\nU : urbaine, constructible selon le rè",
+    "mediaItems": [
+     {
+      "_id": "6b0b13640ec8af84b6c17cde",
+      "url": "https://media.zernio.com/media/1795887969939_75bb5cbddd12c5de_TU-Serie-04.mp4"
+     }
+    ],
+    "scheduledFor": "2026-12-01T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-28T17:46:12.432Z",
+    "platforms": [
+     {
+      "_id": "6b0b13640ec8af84b6c17cdc",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-12-01T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-12-01T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=bi899yMyZ-A"
+     }
+    ]
+   },
+   {
+    "_id": "6b0e38ca618cf99178317eff",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Construire au printemps : déposez maintenant",
+    "mediaItems": [
+     {
+      "_id": "6b0e38ca618cf99178317f04",
+      "url": "https://media.zernio.com/media/1796094150441_05cf168c9c2e4b95_Dec-d01-1.jpg"
+     },
+     {
+      "_id": "6b0e38ca618cf99178317f05",
+      "url": "https://media.zernio.com/media/1796094151352_64387ba8f081de3e_Dec-d01-2.jpg"
+     },
+     {
+      "_id": "6b0e38ca618cf99178317f06",
+      "url": "https://media.zernio.com/media/1796094152524_88d2aae922697859_Dec-d01-3.jpg"
+     },
+     {
+      "_id": "6b0e38ca618cf99178317f07",
+      "url": "https://media.zernio.com/media/1796094153224_f3a02390ad50ad55_Dec-d01-4.jpg"
+     }
+    ],
+    "scheduledFor": "2026-12-01T03:02:34.061Z",
+    "status": "published",
+    "createdAt": "2026-12-01T03:02:34.739Z",
+    "platforms": [
+     {
+      "_id": "6b0e38ca618cf99178317f02",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-12-01T03:02:34.061Z",
+      "status": "published",
+      "publishedAt": "2026-12-01T03:02:38.603Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7714165411163524385"
+     }
+    ]
+   },
+   {
+    "_id": "6b09c8f134fe28522196e68d",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vous voulez construire ou agrandir au printemps ? C'est maintenant que tout se joue.\n\nEntr",
+    "mediaItems": [
+     {
+      "_id": "6b09c8f134fe28522196e690",
+      "url": "https://media.zernio.com/media/1795803376261_1520901acb30c2f2_yt-j-2026-11-30.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-30T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-27T18:16:17.898Z",
+    "platforms": [
+     {
+      "_id": "6b09c8f134fe28522196e68e",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-30T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-30T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=YPn1H2l2R0w"
+     }
+    ]
+   },
+   {
+    "_id": "6b0c91fc3fab78787d3cf961",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Surélever, agrandir, ajouter une véranda ou une piscine : avant de faire une offre, sachez",
+    "mediaItems": [
+     {
+      "_id": "6b0c91fd3fab78787d3cf968",
+      "url": "https://media.zernio.com/media/1795985914977_e834ba91edc9ae9e_TU-Reel-09.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-29T20:58:36.328Z",
+    "status": "published",
+    "createdAt": "2026-11-29T20:58:37.282Z",
+    "platforms": [
+     {
+      "_id": "6b0c91fd3fab78787d3cf966",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-29T20:58:36.328Z",
+      "status": "published",
+      "publishedAt": "2026-11-29T20:58:58.342Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7713700843219914017"
+     }
+    ]
+   },
+   {
+    "_id": "6b08c7c4a33a3a16d972e56c",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Surélever, agrandir, ajouter une véranda ou une piscine : avant de faire une offre, sachez",
+    "mediaItems": [
+     {
+      "_id": "6b08c7c4a33a3a16d972e571",
+      "url": "https://media.zernio.com/media/1795737538330_c313bbab7b87ef3e_TU-Reel-09.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-29T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-26T23:59:00.607Z",
+    "platforms": [
+     {
+      "_id": "6b08c7c4a33a3a16d972e56f",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-29T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-29T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=FIx0Wl0QTpc"
+     }
+    ]
+   },
+   {
+    "_id": "6b0b135e0ec8af84b6c17cbf",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Ce terrain, de 1950 à aujourd'hui.\n\nVous aimeriez voir votre terrain en 1950 ?\n\nterrenurba",
+    "mediaItems": [
+     {
+      "_id": "6b0b135f0ec8af84b6c17cc2",
+      "url": "https://media.zernio.com/media/1795887964742_e84c84bfba68da07_TK-TU-Serie-03.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-28T17:46:06.364Z",
+    "status": "published",
+    "createdAt": "2026-11-28T17:46:07.265Z",
+    "platforms": [
+     {
+      "_id": "6b0b135f0ec8af84b6c17cc0",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-28T17:46:06.364Z",
+      "status": "published",
+      "publishedAt": "2026-11-28T17:46:29.680Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7713280156965539105"
+     }
+    ]
+   },
+   {
+    "_id": "6b076c61c48fa1e1b4bb95ce",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Ce terrain, de 1950 à aujourd'hui.\n\nPhotographies aériennes de l'IGN de 1950 à 2015, plan ",
+    "mediaItems": [
+     {
+      "_id": "6b076c62c48fa1e1b4bb95d4",
+      "url": "https://media.zernio.com/media/1795648608613_1ce9bc1258774bc1_TU-Serie-03.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-28T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-25T23:16:50.267Z",
+    "platforms": [
+     {
+      "_id": "6b076c62c48fa1e1b4bb95d2",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-28T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-28T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=ewk_xtjStNw"
+     }
+    ]
+   },
+   {
+    "_id": "6b09c8e8a8389422324fecb8",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vrai ou faux : sans PLU",
+    "mediaItems": [
+     {
+      "_id": "6b09c8e9a8389422324fecbd",
+      "url": "https://media.zernio.com/media/1795803366809_9b78f4e409f47943_Mois-m12-1.jpg"
+     },
+     {
+      "_id": "6b09c8e9a8389422324fecbe",
+      "url": "https://media.zernio.com/media/1795803367722_f83c93cc5819d50f_Mois-m12-2.jpg"
+     }
+    ],
+    "scheduledFor": "2026-11-27T18:16:08.645Z",
+    "status": "published",
+    "createdAt": "2026-11-27T18:16:09.562Z",
+    "platforms": [
+     {
+      "_id": "6b09c8e9a8389422324fecbb",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-27T18:16:08.645Z",
+      "status": "published",
+      "publishedAt": "2026-11-27T18:16:14.278Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712916742787321121"
+     }
+    ]
+   },
+   {
+    "_id": "6b05f89affb9c02940ccdd01",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vrai ou faux : dans une commune sans PLU, on ne peut pas construire ?\n\nFaux. Sans PLU, la ",
+    "mediaItems": [
+     {
+      "_id": "6b05f89bffb9c02940ccdd04",
+      "url": "https://media.zernio.com/media/1795553433484_6a9d41bbd08333b3_yt-j-2026-11-27.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-27T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-24T20:50:35.303Z",
+    "platforms": [
+     {
+      "_id": "6b05f89bffb9c02940ccdd02",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-27T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-27T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=boCHKiajHfg"
+     }
+    ]
+   },
+   {
+    "_id": "6b04d833f01ef3cff58bfa61",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une piscine dans votre jardin : est-ce autorisé chez vous ?\n\nTout dépend du règlement de v",
+    "mediaItems": [
+     {
+      "_id": "6b04d834f01ef3cff58bfa6c",
+      "url": "https://media.zernio.com/media/1795479601851_2b86d60dbd38e5a0_TU-Reel-03.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-26T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-24T00:20:04.244Z",
+    "platforms": [
+     {
+      "_id": "6b04d834f01ef3cff58bfa69",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-26T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-26T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=6hjsJ_-HDm8"
+     }
+    ]
+   },
+   {
+    "_id": "6aff58006d5355fc88b5379f",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une piscine dans votre jardin : est-ce autorisé chez vous ?\n\nTout dépend du règlement de v",
+    "mediaItems": [
+     {
+      "_id": "6aff58016d5355fc88b537b2",
+      "url": "https://media.zernio.com/media/1795119102844_25a7f0b18fe73901_TU-Reel-03.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-26T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:45.190Z",
+    "platforms": [
+     {
+      "_id": "6aff58016d5355fc88b537b0",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-26T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-26T17:01:13.431Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712526325822606631"
+     }
+    ]
+   },
+   {
+    "_id": "6b0324477f5b330dd5ea57a0",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Une pièce en plus, un garage transformé, une véranda : agrandir sa maison est un projet fr",
+    "mediaItems": [
+     {
+      "_id": "6b0324487f5b330dd5ea57a3",
+      "url": "https://media.zernio.com/media/1795368000093_7525f749917b222b_yt-j-2026-11-25.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-25T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-22T17:20:08.478Z",
+    "platforms": [
+     {
+      "_id": "6b0324487f5b330dd5ea57a1",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-25T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-25T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=EHnC9zpp9vk"
+     }
+    ]
+   },
+   {
+    "_id": "6aff57fdad189d024ac4a16c",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Agrandir sa maison",
+    "mediaItems": [
+     {
+      "_id": "6aff57fead189d024ac4a170",
+      "url": "https://media.zernio.com/media/1795119100865_5f2ea61e2dc3944d_LI-2026-11-21.jpg"
+     }
+    ],
+    "scheduledFor": "2026-11-25T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:42.622Z",
+    "platforms": [
+     {
+      "_id": "6aff57fead189d024ac4a16e",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-25T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-25T17:05:46.692Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712156413212020001"
+     }
+    ]
+   },
+   {
+    "_id": "6b01d0083f568e70c46545dd",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Constructible ou pas ? Vous avez 3 secondes.\n\n1 344 m² à Sotta, en Corse-du-Sud. Réponse :",
+    "mediaItems": [
+     {
+      "_id": "6b01d0093f568e70c46545e1",
+      "url": "https://media.zernio.com/media/1795280903459_38809939dd3cd3f0_TU-Serie-02.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-24T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-21T17:08:25.643Z",
+    "platforms": [
+     {
+      "_id": "6b01d0093f568e70c46545df",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-24T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-24T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=pZwk02rTV1Y"
+     }
+    ]
+   },
+   {
+    "_id": "6aff57fba778149aefbecf38",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Constructible ou pas ? Vous avez 3 secondes.\n\nVous aviez répondu oui ou non ?\n\nterrenurban",
+    "mediaItems": [
+     {
+      "_id": "6aff57fca778149aefbecf3c",
+      "url": "https://media.zernio.com/media/1795119098257_778564b4c915b5ff_TK-TU-Serie-02.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-24T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:40.648Z",
+    "platforms": [
+     {
+      "_id": "6aff57fca778149aefbecf3a",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-24T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-24T17:01:23.014Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711784188843773217"
+     }
+    ]
+   },
+   {
+    "_id": "6b00869297bb35e1b98797fb",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Un terrain à 150 000 €. Plus de 10 000 € de frais de notaire. Et une seule question qui dé",
+    "mediaItems": [
+     {
+      "_id": "6b00869297bb35e1b987980d",
+      "url": "https://media.zernio.com/media/1795196561028_ce6ed8ccf89dd869_yt-j-2026-11-23.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-23T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-20T17:42:42.844Z",
+    "platforms": [
+     {
+      "_id": "6b00869297bb35e1b987980b",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-23T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-23T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=feg98eSvsXA"
+     }
+    ]
+   },
+   {
+    "_id": "6aff57f94ca23faf59150deb",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vérifier coûte moins qu'un plein",
+    "mediaItems": [
+     {
+      "_id": "6aff57fa4ca23faf59150dee",
+      "url": "https://media.zernio.com/media/1795119096129_a4d3b02be9286a9a_Pub-risques-2.jpg"
+     }
+    ],
+    "scheduledFor": "2026-11-23T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:38.020Z",
+    "platforms": [
+     {
+      "_id": "6aff57fa4ca23faf59150dec",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-23T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-23T17:04:19.436Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711413839140605216"
+     }
+    ]
+   },
+   {
+    "_id": "6aff5808a778149aefbecfab",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vous vendez un terrain ou une maison avec du foncier ?\n\nUn acheteur ne paie pas des mètres",
+    "mediaItems": [
+     {
+      "_id": "6aff5809a778149aefbecfb8",
+      "url": "https://media.zernio.com/media/1795119111455_6e6199fc70855a33_yt-j-2026-11-22.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-22T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:53.284Z",
+    "platforms": [
+     {
+      "_id": "6aff5809a778149aefbecfb6",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-22T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-22T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=qj12-Nlbg1Q"
+     }
+    ]
+   },
+   {
+    "_id": "6aff57f6a778149aefbecf23",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Vendeurs : vendez mieux",
+    "mediaItems": [
+     {
+      "_id": "6aff57f7a778149aefbecf26",
+      "url": "https://media.zernio.com/media/1795119091819_ee1ff3504634936d_Mois-m11-1.jpg"
+     },
+     {
+      "_id": "6aff57f7a778149aefbecf27",
+      "url": "https://media.zernio.com/media/1795119092796_c7eba34341bf7327_Mois-m11-2.jpg"
+     },
+     {
+      "_id": "6aff57f7a778149aefbecf28",
+      "url": "https://media.zernio.com/media/1795119093682_be82c4c78bf8f921_Mois-m11-3.jpg"
+     }
+    ],
+    "scheduledFor": "2026-11-22T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:35.786Z",
+    "platforms": [
+     {
+      "_id": "6aff57f7a778149aefbecf24",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-22T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-22T17:00:50.520Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711041862814977312"
+     }
+    ]
+   },
+   {
+    "_id": "6aff58046d5355fc88b537cc",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Cette annonce peut vous coûter cher.\n\n« Terrain constructible » : sur l'annonce, tout a l'",
+    "mediaItems": [
+     {
+      "_id": "6aff58056d5355fc88b537d6",
+      "url": "https://media.zernio.com/media/1795119107442_ab9b0c07dd5eab32_TU-Serie-01.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-21T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:49.167Z",
+    "platforms": [
+     {
+      "_id": "6aff58056d5355fc88b537d4",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-21T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-21T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=clMlD4BHIvY"
+     }
+    ]
+   },
+   {
+    "_id": "6aff57f2a778149aefbecefb",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Cette annonce peut vous coûter cher.\n\nVous aviez déjà vérifié le règlement de votre terrai",
+    "mediaItems": [
+     {
+      "_id": "6aff57f3a778149aefbecf04",
+      "url": "https://media.zernio.com/media/1795119089489_463e093a6162fdad_TK-TU-Serie-01.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-21T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:31.593Z",
+    "platforms": [
+     {
+      "_id": "6aff57f3a778149aefbecf02",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-21T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-21T17:03:17.235Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7710671420296252704"
+     }
+    ]
+   },
+   {
+    "_id": "6aff5802a778149aefbecf65",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Feux de forêt, inondation, retrait-gonflement des argiles : les risques changent tout dans",
+    "mediaItems": [
+     {
+      "_id": "6aff5803a778149aefbecf76",
+      "url": "https://media.zernio.com/media/1795119105478_0a08b8767b27679e_TU-Reel-07.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-20T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:47.208Z",
+    "platforms": [
+     {
+      "_id": "6aff5803a778149aefbecf74",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-20T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-20T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=ILX97J5Pu3M"
+     }
+    ]
+   },
+   {
+    "_id": "6aff57f0a778149aefbecee2",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Feux de forêt, inondation, retrait-gonflement des argiles : les risques changent tout dans",
+    "mediaItems": [
+     {
+      "_id": "6aff57f1a778149aefbecee9",
+      "url": "https://media.zernio.com/media/1795119087111_b173f754cada3cba_TU-Reel-07.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-20T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T20:11:29.248Z",
+    "platforms": [
+     {
+      "_id": "6aff57f1a778149aefbecee7",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-20T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-20T17:03:49.744Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7710300482408926496"
+     }
+    ]
+   },
+   {
+    "_id": "6afede6b1486d934f42c5a0d",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Architectes, maîtres d'œuvre : avant la première esquisse, il faut les règles de la zone.\n",
+    "mediaItems": [
+     {
+      "_id": "6afede6c1486d934f42c5a10",
+      "url": "https://media.zernio.com/media/1795087978155_ae37b5b1c9685cd9_TU-Reel-21.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-19T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-19T11:33:00.412Z",
+    "platforms": [
+     {
+      "_id": "6afede6c1486d934f42c5a0e",
+      "platform": "youtube",
+      "accountId": {
+       "_id": "6afedbd8a7188eb33bc575ad",
+       "platform": "youtube"
+      },
+      "scheduledFor": "2026-11-19T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-19T17:00:00.000Z",
+      "platformPostUrl": "https://www.youtube.com/watch?v=vtIhi4k0PWo"
+     }
+    ]
+   },
+   {
+    "_id": "6afdda7dde902f9edaf406f3",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "30 minutes de recherches pour savoir si un terrain est constructible… ou 3 minutes.\n\nComme",
+    "mediaItems": [
+     {
+      "_id": "6afdda7ede902f9edaf406fe",
+      "url": "https://media.zernio.com/media/1795021436461_044bd3f816ae7d70_TU-Demo-v5.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-18T17:03:57.859Z",
+    "status": "published",
+    "createdAt": "2026-11-18T17:03:58.768Z",
+    "platforms": [
+     {
+      "_id": "6afdda7ede902f9edaf406fc",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-18T17:03:57.859Z",
+      "status": "published",
+      "publishedAt": "2026-11-18T17:04:24.150Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709558452682575137"
+     }
+    ]
+   },
+   {
+    "_id": "6afdcf3fff34006be3023256",
+    "userId": {
+     "_id": "6afdca3046a6457ab61f1147"
+    },
+    "content": "Avant le compromis : 5 vérifications d'urbanisme\n\nVérifiez votre terrain en quelques minut",
+    "mediaItems": [
+     {
+      "_id": "6afdcf40ff34006be302325e",
+      "url": "https://media.zernio.com/media/1795018558270_9298552c2043b8e2_TK-TU-Reel-20.mp4"
+     }
+    ],
+    "scheduledFor": "2026-11-18T17:00:00.000Z",
+    "status": "published",
+    "createdAt": "2026-11-18T16:16:00.655Z",
+    "platforms": [
+     {
+      "_id": "6afdcf40ff34006be302325c",
+      "platform": "tiktok",
+      "accountId": {
+       "_id": "6afdcb05f4f13bacbd3d1591",
+       "platform": "tiktok"
+      },
+      "scheduledFor": "2026-11-18T17:00:00.000Z",
+      "status": "published",
+      "publishedAt": "2026-11-18T17:01:31.529Z",
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709557706423618849"
+     }
+    ]
+   }
+  ]
+ },
+ "posts_p2": {},
+ "analytics": {
+  "posts": [
+   {
+    "_id": "6b2468eedb67f4f54115a8a9",
+    "content": "Ce que reçoit un agent immobilier, dès 19,90 € par mois. Découvrez l'offre : terrenurbanis",
+    "publishedAt": "2026-12-17T20:38:36.000Z",
+    "scheduledFor": "2026-12-17T20:38:36.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 0,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 760,
+     "igReelsAvgWatchTime": 1920,
+     "igReelsVideoViewTotalTime": 1497000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0,
+      "newViewer": 0,
+      "nonFollower": 1,
+      "returnViewer": 0
+     },
+     "replays": 0,
+     "videoDurationSeconds": 15.2,
+     "engagementRate": 0.26,
+     "lastUpdated": "2026-12-18T14:34:12Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 760,
+       "igReelsAvgWatchTime": 1920,
+       "igReelsVideoViewTotalTime": 1497000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0,
+        "newViewer": 0,
+        "nonFollower": 1,
+        "returnViewer": 0
+       },
+       "replays": 0,
+       "videoDurationSeconds": 15.2,
+       "engagementRate": 0.26,
+       "lastUpdated": "2026-12-18T14:34:12Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7720375190647033121?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7720375190647033121?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b2325608c5b5283a99a1049",
+    "content": "Surélever sa maison permet de gagner de la surface sans réduire le jardin. Mais tout dépen",
+    "publishedAt": "2026-12-16T22:41:30.000Z",
+    "scheduledFor": "2026-12-16T22:41:30.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 95,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 249,
+     "igReelsAvgWatchTime": 2310,
+     "igReelsVideoViewTotalTime": 620000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0.01,
+      "newViewer": 0.63,
+      "nonFollower": 0.99,
+      "returnViewer": 0.37
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-18T14:34:12Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 95,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 249,
+       "igReelsAvgWatchTime": 2310,
+       "igReelsVideoViewTotalTime": 620000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0.01,
+        "newViewer": 0.63,
+        "nonFollower": 0.99,
+        "returnViewer": 0.37
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T14:34:12Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7720035659137748257?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7720035659137748257?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+    "mediaItems": [
+     {
+      "url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/86a7af5b85cb46a3ae96462e0314cc34~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_9d3c0142&x-expires=179875800"
+     }
+    ]
+   },
+   {
+    "_id": "6b2225fcfa9269acfc18b764",
+    "content": "Terrain agricole : deviendra-t-il constructible ? Vérifiez votre terrain en quelques minut",
+    "publishedAt": "2026-12-16T03:55:33.000Z",
+    "scheduledFor": "2026-12-16T03:55:33.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 210,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "clicks": 0,
+     "views": 214,
+     "igReelsAvgWatchTime": 3340,
+     "igReelsVideoViewTotalTime": 767000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.14,
+      "follower": 0,
+      "newViewer": 0.86,
+      "nonFollower": 1
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0.48,
+     "lastUpdated": "2026-12-18T14:34:12Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 210,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 214,
+       "igReelsAvgWatchTime": 3340,
+       "igReelsVideoViewTotalTime": 767000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.14,
+        "follower": 0,
+        "newViewer": 0.86,
+        "nonFollower": 1
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0.48,
+       "lastUpdated": "2026-12-18T14:34:12Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7719745586609573159?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7719745586609573159?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b2116b054fc31402d79d119",
+    "content": "Un monument historique à moins de 500 mètres, et votre projet change de cadre. Dans les ab",
+    "publishedAt": "2026-12-15T08:33:03.000Z",
+    "scheduledFor": "2026-12-15T08:33:03.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 237,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 242,
+     "igReelsAvgWatchTime": 2390,
+     "igReelsVideoViewTotalTime": 614000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0,
+      "newViewer": 0.77,
+      "nonFollower": 1,
+      "returnViewer": 0.23
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0.42,
+     "lastUpdated": "2026-12-18T14:34:12Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 237,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 242,
+       "igReelsAvgWatchTime": 2390,
+       "igReelsVideoViewTotalTime": 614000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0,
+        "newViewer": 0.77,
+        "nonFollower": 1,
+        "returnViewer": 0.23
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0.42,
+       "lastUpdated": "2026-12-18T14:34:12Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7719445943606660385?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7719445943606660385?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b1f35a3c55d14cbc95b25bd",
+    "content": "Servitudes et risques : ce qui doit figurer au dossier Vérifiez votre terrain en quelques ",
+    "publishedAt": "2026-12-13T23:42:32.000Z",
+    "scheduledFor": "2026-12-13T23:42:32.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 470,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 480,
+     "igReelsAvgWatchTime": 2790,
+     "igReelsVideoViewTotalTime": 1415000,
+     "profileViews": 1,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.15,
+      "follower": 0,
+      "newViewer": 0.85,
+      "nonFollower": 1
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0.21,
+     "lastUpdated": "2026-12-18T14:34:12Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 470,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 480,
+       "igReelsAvgWatchTime": 2790,
+       "igReelsVideoViewTotalTime": 1415000,
+       "profileViews": 1,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.15,
+        "follower": 0,
+        "newViewer": 0.85,
+        "nonFollower": 1
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0.21,
+       "lastUpdated": "2026-12-18T14:34:12Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718938213804477735?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718938213804477735?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b1da5014ae011f577fc8b89",
+    "content": "Vous héritez d'un terrain. Avant de le vendre, de le partager ou d'y construire, une quest",
+    "publishedAt": "2026-12-12T18:59:58.000Z",
+    "scheduledFor": "2026-12-12T18:59:58.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 610,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 628,
+     "igReelsAvgWatchTime": 2470,
+     "igReelsVideoViewTotalTime": 1607000,
+     "profileViews": 2,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.22,
+      "follower": 0,
+      "newViewer": 0.78,
+      "nonFollower": 1
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0.16,
+     "lastUpdated": "2026-12-18T14:34:12Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 610,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 628,
+       "igReelsAvgWatchTime": 2470,
+       "igReelsVideoViewTotalTime": 1607000,
+       "profileViews": 2,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.22,
+        "follower": 0,
+        "newViewer": 0.78,
+        "nonFollower": 1
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0.16,
+       "lastUpdated": "2026-12-18T14:34:12Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718494335792155937?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718494335792155937?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b1cde3f91b35dfeab6d366e",
+    "content": "Une piscine pour l'été ? C'est en décembre qu'il faut s'en occuper. Un bassin non couvert ",
+    "publishedAt": "2026-12-12T03:47:23.000Z",
+    "scheduledFor": "2026-12-12T03:47:23.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 662,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 717,
+     "igReelsAvgWatchTime": 2410,
+     "igReelsVideoViewTotalTime": 1807000,
+     "profileViews": 5,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0,
+      "newViewer": 0.86,
+      "nonFollower": 1,
+      "returnViewer": 0.14
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-18T14:34:12Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 662,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 717,
+       "igReelsAvgWatchTime": 2410,
+       "igReelsVideoViewTotalTime": 1807000,
+       "profileViews": 5,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0,
+        "newViewer": 0.86,
+        "nonFollower": 1,
+        "returnViewer": 0.14
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T14:34:12Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718258760635944225?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7718258760635944225?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+    "mediaItems": [
+     {
+      "url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/6ef610143d624dfbb410fd2cce13e4d7~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_4cba7431&x-expires=179834760"
+     }
+    ]
+   },
+   {
+    "_id": "6b1b1246bbaa85a4a22bb4b2",
+    "content": "Combien de temps faut-il pour obtenir une autorisation d'urbanisme ? Pour un permis de con",
+    "publishedAt": "2026-12-10T20:20:19.000Z",
+    "scheduledFor": "2026-12-10T20:20:19.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 694,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 711,
+     "igReelsAvgWatchTime": 2640,
+     "igReelsVideoViewTotalTime": 1992000,
+     "profileViews": 3,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.84,
+      "nonFollower": 1,
+      "returnViewer": 0.16,
+      "follower": 0
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-17T19:15:13Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 694,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 711,
+       "igReelsAvgWatchTime": 2640,
+       "igReelsVideoViewTotalTime": 1992000,
+       "profileViews": 3,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.84,
+        "nonFollower": 1,
+        "returnViewer": 0.16,
+        "follower": 0
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-17T19:15:13Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717772813586664737?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717772813586664737?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+    "mediaItems": [
+     {
+      "url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/700cba8338524ba19898ae37fc950fc2~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_508cbda5&x-expires=179822880"
+     }
+    ]
+   },
+   {
+    "_id": "6b1a4d3d8cf8f7a15d1b2bd8",
+    "content": "Un terrain se vend au prix de ce que l'acquéreur pourra y bâtir. Surface, emprise au sol, ",
+    "publishedAt": "2026-12-10T04:42:18.000Z",
+    "scheduledFor": "2026-12-10T04:42:18.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 718,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 733,
+     "igReelsAvgWatchTime": 2790,
+     "igReelsVideoViewTotalTime": 2156000,
+     "profileViews": 4,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.1,
+      "follower": 0,
+      "newViewer": 0.9,
+      "nonFollower": 1
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0.14,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 718,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 733,
+       "igReelsAvgWatchTime": 2790,
+       "igReelsVideoViewTotalTime": 2156000,
+       "profileViews": 4,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.1,
+        "follower": 0,
+        "newViewer": 0.9,
+        "nonFollower": 1
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0.14,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717530712412343591?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717530712412343591?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b18c281dada7d75321f4586",
+    "content": "Le rapport complet. Voici ce que vous obtenez. Quel point vérifiez-vous en premier ? terre",
+    "publishedAt": "2026-12-09T01:47:13.000Z",
+    "scheduledFor": "2026-12-09T01:47:13.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 290,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 292,
+     "igReelsAvgWatchTime": 1930,
+     "igReelsVideoViewTotalTime": 598000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "nonFollower": 0.99,
+      "returnViewer": 0.21,
+      "follower": 0.01,
+      "newViewer": 0.79
+     },
+     "replays": 0,
+     "videoDurationSeconds": 21.004,
+     "engagementRate": 0.34,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 290,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 292,
+       "igReelsAvgWatchTime": 1930,
+       "igReelsVideoViewTotalTime": 598000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "nonFollower": 0.99,
+        "returnViewer": 0.21,
+        "follower": 0.01,
+        "newViewer": 0.79
+       },
+       "replays": 0,
+       "videoDurationSeconds": 21.004,
+       "engagementRate": 0.34,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717114763473374497?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7717114763473374497?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b17bf4fa9546d26f918d8d4",
+    "content": "Une vue sur la mer, mais aucune construction possible ? La loi Littoral en est souvent la ",
+    "publishedAt": "2026-12-08T04:39:51.000Z",
+    "scheduledFor": "2026-12-08T04:39:51.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 285,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 289,
+     "igReelsAvgWatchTime": 2790,
+     "igReelsVideoViewTotalTime": 847000,
+     "profileViews": 1,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.69,
+      "nonFollower": 1,
+      "returnViewer": 0.31,
+      "follower": 0
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 285,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 289,
+       "igReelsAvgWatchTime": 2790,
+       "igReelsVideoViewTotalTime": 847000,
+       "profileViews": 1,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.69,
+        "nonFollower": 1,
+        "returnViewer": 0.31,
+        "follower": 0
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7716788252576976161?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7716788252576976161?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b15fe72df78d40412d54e03",
+    "content": "Vrai ou faux : le cadastre dit si un terrain est constructible. Faux. Le cadastre est avan",
+    "publishedAt": "2026-12-06T22:58:18.000Z",
+    "scheduledFor": "2026-12-06T22:58:18.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 555,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 565,
+     "igReelsAvgWatchTime": 3230,
+     "igReelsVideoViewTotalTime": 1973000,
+     "profileViews": 4,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0,
+      "newViewer": 0.72,
+      "nonFollower": 1,
+      "returnViewer": 0.28
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 555,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 565,
+       "igReelsAvgWatchTime": 3230,
+       "igReelsVideoViewTotalTime": 1973000,
+       "profileViews": 4,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0,
+        "newViewer": 0.72,
+        "nonFollower": 1,
+        "returnViewer": 0.28
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7716329165145836839?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7716329165145836839?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+    "mediaItems": [
+     {
+      "url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/6b5cf838e4664ec997b11b90ee89c3ed~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_654ba221&x-expires=179789760"
+     }
+    ]
+   },
+   {
+    "_id": "6b1480ab5bd4258fc93d2d8e",
+    "content": "3 erreurs qui coûtent cher avant d'acheter un terrain. Laquelle de ces erreurs vous a déjà",
+    "publishedAt": "2026-12-05T18:10:15.000Z",
+    "scheduledFor": "2026-12-05T18:10:15.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 286,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 293,
+     "igReelsAvgWatchTime": 1970,
+     "igReelsVideoViewTotalTime": 614000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "nonFollower": 1,
+      "returnViewer": 0.19,
+      "follower": 0,
+      "newViewer": 0.81
+     },
+     "replays": 0,
+     "videoDurationSeconds": 27.467,
+     "engagementRate": 0.7,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 286,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 293,
+       "igReelsAvgWatchTime": 1970,
+       "igReelsVideoViewTotalTime": 614000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "nonFollower": 1,
+        "returnViewer": 0.19,
+        "follower": 0,
+        "newViewer": 0.81
+       },
+       "replays": 0,
+       "videoDurationSeconds": 27.467,
+       "engagementRate": 0.7,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715883970629537057?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715883970629537057?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b13070ff83f425fb968df29",
+    "content": "Ce que l'annonce ne vous dit pas : 1. Le terrain est en zone agricole ou naturelle. 2. Les",
+    "publishedAt": "2026-12-04T18:28:41.000Z",
+    "scheduledFor": "2026-12-04T18:28:41.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 358,
+     "likes": 0,
+     "comments": 0,
+     "shares": 1,
+     "saves": 1,
+     "clicks": 0,
+     "views": 373,
+     "igReelsAvgWatchTime": 2220,
+     "igReelsVideoViewTotalTime": 890000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.17,
+      "follower": 0.01,
+      "newViewer": 0.83,
+      "nonFollower": 0.99
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0.56,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 358,
+       "likes": 0,
+       "comments": 0,
+       "shares": 1,
+       "saves": 1,
+       "clicks": 0,
+       "views": 373,
+       "igReelsAvgWatchTime": 2220,
+       "igReelsVideoViewTotalTime": 890000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.17,
+        "follower": 0.01,
+        "newViewer": 0.83,
+        "nonFollower": 0.99
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0.56,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715517558882864417?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715517558882864417?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+    "mediaItems": [
+     {
+      "url": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-i-photomode-euttp/f2ba19089d2b4c3aad882d450dc63af1~tplv-photomode-image-cover:640:0:q70.webp?dr=1350&refresh_token=v3_1c5d914d&x-expires=179770320"
+     }
+    ]
+   },
+   {
+    "_id": "6b11d04055bd391aa91cd607",
+    "content": "Vendre une partie de votre terrain pour financer un projet ? Avant de mandater un géomètre",
+    "publishedAt": "2026-12-03T18:31:09.000Z",
+    "scheduledFor": "2026-12-03T18:31:09.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 619,
+     "likes": 3,
+     "comments": 0,
+     "shares": 0,
+     "saves": 2,
+     "clicks": 0,
+     "views": 619,
+     "igReelsAvgWatchTime": 2760,
+     "igReelsVideoViewTotalTime": 1871000,
+     "profileViews": 2,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.12,
+      "follower": 0,
+      "newViewer": 0.88,
+      "nonFollower": 1
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0.81,
+     "lastUpdated": "2026-12-18T10:37:06Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 619,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 619,
+       "igReelsAvgWatchTime": 2760,
+       "igReelsVideoViewTotalTime": 1871000,
+       "profileViews": 2,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.12,
+        "follower": 0,
+        "newViewer": 0.88,
+        "nonFollower": 1
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0.81,
+       "lastUpdated": "2026-12-18T10:37:06Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715147187239292193?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7715147187239292193?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b0f348a8a98e41531254a4f",
+    "content": "Une seule lettre décide si vous pouvez construire. Quelle est la lettre de votre terrain ?",
+    "publishedAt": "2026-12-01T20:53:52.000Z",
+    "scheduledFor": "2026-12-01T20:53:52.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 680,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 695,
+     "igReelsAvgWatchTime": 1780,
+     "igReelsVideoViewTotalTime": 1303000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.24,
+      "follower": 0,
+      "newViewer": 0.76,
+      "nonFollower": 1
+     },
+     "replays": 0,
+     "videoDurationSeconds": 24.61,
+     "engagementRate": 0.29,
+     "lastUpdated": "2026-12-17T22:57:50Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 680,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 695,
+       "igReelsAvgWatchTime": 1780,
+       "igReelsVideoViewTotalTime": 1303000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.24,
+        "follower": 0,
+        "newViewer": 0.76,
+        "nonFollower": 1
+       },
+       "replays": 0,
+       "videoDurationSeconds": 24.61,
+       "engagementRate": 0.29,
+       "lastUpdated": "2026-12-17T22:57:50Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7714441785518427431?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7714441785518427431?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b0e454841a08d4285a34dd2",
+    "content": "Vous voulez construire ou agrandir au printemps ? C'est maintenant que tout se joue. Entre",
+    "publishedAt": "2026-12-01T03:02:37.000Z",
+    "scheduledFor": "2026-12-01T03:02:37.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 637,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "clicks": 0,
+     "views": 697,
+     "igReelsAvgWatchTime": 2560,
+     "igReelsVideoViewTotalTime": 1832000,
+     "profileViews": 1,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.91,
+      "nonFollower": 1,
+      "returnViewer": 0.09,
+      "follower": 0
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0.47,
+     "lastUpdated": "2026-12-18T02:52:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 637,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 697,
+       "igReelsAvgWatchTime": 2560,
+       "igReelsVideoViewTotalTime": 1832000,
+       "profileViews": 1,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.91,
+        "nonFollower": 1,
+        "returnViewer": 0.09,
+        "follower": 0
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0.47,
+       "lastUpdated": "2026-12-18T02:52:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7714165411163524385?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7714165411163524385?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b0ca41106b31d12b611800f",
+    "content": "Surélever, agrandir, ajouter une véranda ou une piscine : avant de faire une offre, sachez",
+    "publishedAt": "2026-11-29T20:58:39.000Z",
+    "scheduledFor": "2026-11-29T20:58:39.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 714,
+     "likes": 2,
+     "comments": 0,
+     "shares": 0,
+     "saves": 3,
+     "clicks": 0,
+     "views": 746,
+     "igReelsAvgWatchTime": 2730,
+     "igReelsVideoViewTotalTime": 2146000,
+     "profileViews": 1,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "returnViewer": 0.15,
+      "follower": 0,
+      "newViewer": 0.85,
+      "nonFollower": 1
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0.7,
+     "lastUpdated": "2026-12-18T02:52:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 714,
+       "likes": 2,
+       "comments": 0,
+       "shares": 0,
+       "saves": 3,
+       "clicks": 0,
+       "views": 746,
+       "igReelsAvgWatchTime": 2730,
+       "igReelsVideoViewTotalTime": 2146000,
+       "profileViews": 1,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "returnViewer": 0.15,
+        "follower": 0,
+        "newViewer": 0.85,
+        "nonFollower": 1
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0.7,
+       "lastUpdated": "2026-12-18T02:52:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7713700843219914017?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7713700843219914017?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b0b418355d2d08610ddd98a",
+    "content": "Ce terrain, de 1950 à aujourd'hui. Vous aimeriez voir votre terrain en 1950 ? terrenurbani",
+    "publishedAt": "2026-11-28T17:46:09.000Z",
+    "scheduledFor": "2026-11-28T17:46:09.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 714,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 729,
+     "igReelsAvgWatchTime": 5510,
+     "igReelsVideoViewTotalTime": 4348000,
+     "profileViews": 3,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.73,
+      "nonFollower": 1,
+      "returnViewer": 0.27,
+      "follower": 0
+     },
+     "replays": 0,
+     "videoDurationSeconds": 24.418,
+     "engagementRate": 0.14,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 714,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 729,
+       "igReelsAvgWatchTime": 5510,
+       "igReelsVideoViewTotalTime": 4348000,
+       "profileViews": 3,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.73,
+        "nonFollower": 1,
+        "returnViewer": 0.27,
+        "follower": 0
+       },
+       "replays": 0,
+       "videoDurationSeconds": 24.418,
+       "engagementRate": 0.14,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7713280156965539105?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7713280156965539105?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b09e2e7b158d834229ba8e1",
+    "content": "Vrai ou faux : dans une commune sans PLU, on ne peut pas construire ? Faux. Sans PLU, la c",
+    "publishedAt": "2026-11-27T18:16:11.000Z",
+    "scheduledFor": "2026-11-27T18:16:11.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 656,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 681,
+     "igReelsAvgWatchTime": 2080,
+     "igReelsVideoViewTotalTime": 1521000,
+     "profileViews": 2,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.84,
+      "nonFollower": 1,
+      "returnViewer": 0.16,
+      "follower": 0
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-18T02:52:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 656,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 681,
+       "igReelsAvgWatchTime": 2080,
+       "igReelsVideoViewTotalTime": 1521000,
+       "profileViews": 2,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.84,
+        "nonFollower": 1,
+        "returnViewer": 0.16,
+        "follower": 0
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T02:52:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712916742787321121?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712916742787321121?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b0893e8e933fc7c1f5695c1",
+    "content": "Une piscine dans votre jardin : est-ce autorisé chez vous ? Tout dépend du règlement de vo",
+    "publishedAt": "2026-11-26T17:00:53.000Z",
+    "scheduledFor": "2026-11-26T17:00:53.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 246,
+     "likes": 5,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 249,
+     "igReelsAvgWatchTime": 3290,
+     "igReelsVideoViewTotalTime": 914000,
+     "profileViews": 2,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0.02,
+      "newViewer": 0.76,
+      "nonFollower": 0.98,
+      "returnViewer": 0.24
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 2.03,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 246,
+       "likes": 5,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 249,
+       "igReelsAvgWatchTime": 3290,
+       "igReelsVideoViewTotalTime": 914000,
+       "profileViews": 2,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0.02,
+        "newViewer": 0.76,
+        "nonFollower": 0.98,
+        "returnViewer": 0.24
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 2.03,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712526325822606631?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712526325822606631?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b071e36c21216c9be1e0ed7",
+    "content": "Une pièce en plus, un garage transformé, une véranda : agrandir sa maison est un projet fr",
+    "publishedAt": "2026-11-25T17:05:44.000Z",
+    "scheduledFor": "2026-11-25T17:05:44.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 243,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 244,
+     "igReelsAvgWatchTime": 1710,
+     "igReelsVideoViewTotalTime": 454000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.81,
+      "nonFollower": 0.99,
+      "returnViewer": 0.19,
+      "follower": 0.01
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0.41,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 243,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 244,
+       "igReelsAvgWatchTime": 1710,
+       "igReelsVideoViewTotalTime": 454000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.81,
+        "nonFollower": 0.99,
+        "returnViewer": 0.19,
+        "follower": 0.01
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0.41,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712156413212020001?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7712156413212020001?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b05ddb476fa98506f80179b",
+    "content": "Constructible ou pas ? Vous avez 3 secondes. Vous aviez répondu oui ou non ? terrenurbanis",
+    "publishedAt": "2026-11-24T17:00:54.000Z",
+    "scheduledFor": "2026-11-24T17:00:54.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 331,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 1,
+     "clicks": 0,
+     "views": 386,
+     "igReelsAvgWatchTime": 3990,
+     "igReelsVideoViewTotalTime": 1551000,
+     "profileViews": 4,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.83,
+      "nonFollower": 0.99,
+      "returnViewer": 0.17,
+      "follower": 0.01
+     },
+     "replays": 0,
+     "videoDurationSeconds": 25.167,
+     "engagementRate": 0.6,
+     "lastUpdated": "2026-12-18T10:37:06Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 331,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 386,
+       "igReelsAvgWatchTime": 3990,
+       "igReelsVideoViewTotalTime": 1551000,
+       "profileViews": 4,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.83,
+        "nonFollower": 0.99,
+        "returnViewer": 0.17,
+        "follower": 0.01
+       },
+       "replays": 0,
+       "videoDurationSeconds": 25.167,
+       "engagementRate": 0.6,
+       "lastUpdated": "2026-12-18T10:37:06Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711784188843773217?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711784188843773217?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b0487fd4cfd3ee77ba08e3e",
+    "content": "Un terrain à 150 000 €. Plus de 10 000 € de frais de notaire. Et une seule question qui dé",
+    "publishedAt": "2026-11-23T17:04:13.000Z",
+    "scheduledFor": "2026-11-23T17:04:13.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 260,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 265,
+     "igReelsAvgWatchTime": 4470,
+     "igReelsVideoViewTotalTime": 1284000,
+     "profileViews": 3,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.79,
+      "nonFollower": 0.99,
+      "returnViewer": 0.21,
+      "follower": 0.01
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0.38,
+     "lastUpdated": "2026-12-18T10:37:06Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 260,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 265,
+       "igReelsAvgWatchTime": 4470,
+       "igReelsVideoViewTotalTime": 1284000,
+       "profileViews": 3,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.79,
+        "nonFollower": 0.99,
+        "returnViewer": 0.21,
+        "follower": 0.01
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0.38,
+       "lastUpdated": "2026-12-18T10:37:06Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711413839140605216?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711413839140605216?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b033e891ccca55cbc097a6d",
+    "content": "Vous vendez un terrain ou une maison avec du foncier ? Un acheteur ne paie pas des mètres ",
+    "publishedAt": "2026-11-22T17:00:45.000Z",
+    "scheduledFor": "2026-11-22T17:00:45.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 241,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 243,
+     "igReelsAvgWatchTime": 3010,
+     "igReelsVideoViewTotalTime": 773000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "nonFollower": 0.99,
+      "returnViewer": 0.24,
+      "follower": 0.01,
+      "newViewer": 0.76
+     },
+     "replays": 0,
+     "videoDurationSeconds": 0,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-18T10:37:06Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 241,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 243,
+       "igReelsAvgWatchTime": 3010,
+       "igReelsVideoViewTotalTime": 773000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "nonFollower": 0.99,
+        "returnViewer": 0.24,
+        "follower": 0.01,
+        "newViewer": 0.76
+       },
+       "replays": 0,
+       "videoDurationSeconds": 0,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T10:37:06Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711041862814977312?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7711041862814977312?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b01f7ffa7b91e5adc6e0cbc",
+    "content": "Cette annonce peut vous coûter cher. Vous aviez déjà vérifié le règlement de votre terrain",
+    "publishedAt": "2026-11-21T17:02:58.000Z",
+    "scheduledFor": "2026-11-21T17:02:58.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 244,
+     "likes": 1,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 251,
+     "igReelsAvgWatchTime": 3350,
+     "igReelsVideoViewTotalTime": 922000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "nonFollower": 0.99,
+      "returnViewer": 0.21,
+      "follower": 0.01,
+      "newViewer": 0.79
+     },
+     "replays": 0,
+     "videoDurationSeconds": 23.967,
+     "engagementRate": 0.41,
+     "lastUpdated": "2026-12-18T10:37:06Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 244,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 251,
+       "igReelsAvgWatchTime": 3350,
+       "igReelsVideoViewTotalTime": 922000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "nonFollower": 0.99,
+        "returnViewer": 0.21,
+        "follower": 0.01,
+        "newViewer": 0.79
+       },
+       "replays": 0,
+       "videoDurationSeconds": 23.967,
+       "engagementRate": 0.41,
+       "lastUpdated": "2026-12-18T10:37:06Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7710671420296252704?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7710671420296252704?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6b00b9bb0b8668c7d1119c13",
+    "content": "Feux de forêt, inondation, retrait-gonflement des argiles : les risques changent tout dans",
+    "publishedAt": "2026-11-20T17:03:29.000Z",
+    "scheduledFor": "2026-11-20T17:03:29.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 245,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 248,
+     "igReelsAvgWatchTime": 2020,
+     "igReelsVideoViewTotalTime": 535000,
+     "profileViews": 0,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.77,
+      "nonFollower": 0.98,
+      "returnViewer": 0.23,
+      "follower": 0.02
+     },
+     "replays": 0,
+     "videoDurationSeconds": 14.722,
+     "engagementRate": 0,
+     "lastUpdated": "2026-12-17T22:57:50Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 245,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 248,
+       "igReelsAvgWatchTime": 2020,
+       "igReelsVideoViewTotalTime": 535000,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.77,
+        "nonFollower": 0.98,
+        "returnViewer": 0.23,
+        "follower": 0.02
+       },
+       "replays": 0,
+       "videoDurationSeconds": 14.722,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-17T22:57:50Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7710300482408926496?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7710300482408926496?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6afdffcb0ea6490b3b87103a",
+    "content": "30 minutes de recherches pour savoir si un terrain est constructible… ou 3 minutes. Commen",
+    "publishedAt": "2026-11-18T17:04:00.000Z",
+    "scheduledFor": "2026-11-18T17:04:00.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 304,
+     "likes": 12,
+     "comments": 0,
+     "shares": 0,
+     "saves": 2,
+     "clicks": 0,
+     "views": 328,
+     "igReelsAvgWatchTime": 3900,
+     "igReelsVideoViewTotalTime": 1361000,
+     "profileViews": 3,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0.01,
+      "newViewer": 0.92,
+      "nonFollower": 0.99,
+      "returnViewer": 0.08
+     },
+     "replays": 0,
+     "videoDurationSeconds": 21.3,
+     "engagementRate": 4.61,
+     "lastUpdated": "2026-12-17T22:57:50Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 304,
+       "likes": 12,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 328,
+       "igReelsAvgWatchTime": 3900,
+       "igReelsVideoViewTotalTime": 1361000,
+       "profileViews": 3,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0.01,
+        "newViewer": 0.92,
+        "nonFollower": 0.99,
+        "returnViewer": 0.08
+       },
+       "replays": 0,
+       "videoDurationSeconds": 21.3,
+       "engagementRate": 4.61,
+       "lastUpdated": "2026-12-17T22:57:50Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709558452682575137?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709558452682575137?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6afdffcb0ea6490b3b871039",
+    "content": "Avant le compromis : 5 vérifications d'urbanisme Vérifiez votre terrain en quelques minute",
+    "publishedAt": "2026-11-18T17:01:02.000Z",
+    "scheduledFor": "2026-11-18T17:01:02.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 244,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 2,
+     "clicks": 0,
+     "views": 261,
+     "igReelsAvgWatchTime": 9920,
+     "igReelsVideoViewTotalTime": 2728000,
+     "profileViews": 4,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "follower": 0.01,
+      "newViewer": 0.92,
+      "nonFollower": 0.99,
+      "returnViewer": 0.08
+     },
+     "replays": 0,
+     "videoDurationSeconds": 19.621,
+     "engagementRate": 0.82,
+     "lastUpdated": "2026-12-17T22:57:50Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 244,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 261,
+       "igReelsAvgWatchTime": 9920,
+       "igReelsVideoViewTotalTime": 2728000,
+       "profileViews": 4,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "follower": 0.01,
+        "newViewer": 0.92,
+        "nonFollower": 0.99,
+        "returnViewer": 0.08
+       },
+       "replays": 0,
+       "videoDurationSeconds": 19.621,
+       "engagementRate": 0.82,
+       "lastUpdated": "2026-12-17T22:57:50Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709557706423618849?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709557706423618849?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6afdcb071779cd7a6306a3ac",
+    "content": "Votre client demande : « je peux construire ? » Vous avez la réponse en 3 minutes ? Zone P",
+    "publishedAt": "2026-11-17T18:19:02.000Z",
+    "scheduledFor": "2026-11-17T18:19:02.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 228,
+     "likes": 3,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 256,
+     "igReelsAvgWatchTime": 2750,
+     "igReelsVideoViewTotalTime": 724000,
+     "profileViews": 2,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "nonFollower": 0.99,
+      "returnViewer": 0.03,
+      "follower": 0.01,
+      "newViewer": 0.97
+     },
+     "replays": 0,
+     "videoDurationSeconds": 18.505,
+     "engagementRate": 1.32,
+     "lastUpdated": "2026-12-16T19:49:08Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 228,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 256,
+       "igReelsAvgWatchTime": 2750,
+       "igReelsVideoViewTotalTime": 724000,
+       "profileViews": 2,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "nonFollower": 0.99,
+        "returnViewer": 0.03,
+        "follower": 0.01,
+        "newViewer": 0.97
+       },
+       "replays": 0,
+       "videoDurationSeconds": 18.505,
+       "engagementRate": 1.32,
+       "lastUpdated": "2026-12-16T19:49:08Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709206612111609121?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7709206612111609121?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   },
+   {
+    "_id": "6afdcb071779cd7a6306a3a7",
+    "content": "Votre terrain est-il constructible ? Une adresse suffit pour le savoir. Zonage, règles de ",
+    "publishedAt": "2026-11-12T15:07:10.000Z",
+    "scheduledFor": "2026-11-12T15:07:10.000Z",
+    "status": "published",
+    "analytics": {
+     "impressions": 0,
+     "reach": 629,
+     "likes": 3,
+     "comments": 0,
+     "shares": 1,
+     "saves": 0,
+     "clicks": 0,
+     "views": 676,
+     "igReelsAvgWatchTime": 2670,
+     "igReelsVideoViewTotalTime": 1893000,
+     "profileViews": 8,
+     "websiteClicks": 0,
+     "audienceTypes": {
+      "newViewer": 0.97,
+      "nonFollower": 1,
+      "returnViewer": 0.03,
+      "follower": 0
+     },
+     "replays": 0,
+     "videoDurationSeconds": 19.7,
+     "engagementRate": 0.64,
+     "lastUpdated": "2026-12-18T06:44:56Z"
+    },
+    "platforms": [
+     {
+      "platform": "tiktok",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 629,
+       "likes": 3,
+       "comments": 0,
+       "shares": 1,
+       "saves": 0,
+       "clicks": 0,
+       "views": 676,
+       "igReelsAvgWatchTime": 2670,
+       "igReelsVideoViewTotalTime": 1893000,
+       "profileViews": 8,
+       "websiteClicks": 0,
+       "audienceTypes": {
+        "newViewer": 0.97,
+        "nonFollower": 1,
+        "returnViewer": 0.03,
+        "follower": 0
+       },
+       "replays": 0,
+       "videoDurationSeconds": 19.7,
+       "engagementRate": 0.64,
+       "lastUpdated": "2026-12-18T06:44:56Z"
+      },
+      "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7707301742702087456?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+     }
+    ],
+    "platform": "tiktok",
+    "platformPostUrl": "https://www.tiktok.com/@terrenurbanisme/video/7707301742702087456?utm_campaign=tt4d_open_api&utm_source=7608030276714774544"
+   }
+  ],
+  "accounts": [
+   {
+    "_id": "6afdcb05f4f13bacbd3d1591",
+    "platform": "tiktok",
+    "followersCount": 24
+   }
+  ]
+ },
+ "analytics_p2": {
+  "accounts": [
+   {
+    "_id": "6afdcb05f4f13bacbd3d1591",
+    "platform": "tiktok",
+    "followersCount": 24
+   }
+  ]
+ }
+}

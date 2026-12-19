@@ -1,0 +1,24 @@
+name: Feu tricolore des terrains
+on:
+  workflow_dispatch:
+    inputs:
+      insee: { default: '' }
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: { chunk: [0, 1, 2, 3, 4, 5] }
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+      CHUNK: ${{ matrix.chunk }}
+      CHUNKS: 6
+      INSEE: ${{ github.event.inputs.insee }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely pyproj && python3 .github/scripts/feux_terrains.py

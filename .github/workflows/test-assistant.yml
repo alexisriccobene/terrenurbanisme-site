@@ -1,0 +1,11 @@
+name: Test assistant
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          curl -s -X POST 'https://nmoigruxnhsidrhqtzid.supabase.co/functions/v1/stripe-webhook?assistant=1' -H 'Content-Type: text/plain;charset=UTF-8' -d '{"page":"/","messages":[{"role":"user","content":"Je cherche un terrain pour construire ma maison vers Bordeaux, vous pouvez m aider ? et comment je connais le proprietaire ?"}]}' | head -c 2500; echo

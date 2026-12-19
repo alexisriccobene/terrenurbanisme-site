@@ -1,0 +1,36 @@
+name: Prospection (import chiffré)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  imp:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          api() { curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d @"$1"; }
+          echo '{"query":"select decrypted_secret as k from vault.decrypted_secrets where name = '"'"'prosp_import_key'"'"'"}' > q.json
+          api q.json | jq -r '.[0].k' > "$RUNNER_TEMP/k.pem"
+          openssl pkeyutl -decrypt -inkey "$RUNNER_TEMP/k.pem" -pkeyopt rsa_padding_mode:oaep -in .github/data/prospects.key.enc -out "$RUNNER_TEMP/p.txt"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in .github/data/prospects.csv.enc -out "$RUNNER_TEMP/c.csv" -pass "file:$RUNNER_TEMP/p.txt"
+          python3 - "$RUNNER_TEMP/c.csv" <<'P'
+          import csv, json, sys
+          CIB = [('mandataire','mandataire'),('mairie','mairie'),('agence','agence'),('expert','expert'),('notaire','notaire'),('diagnost','diagnostiqueur'),('géom','geometre'),('architect','architecte')]
+          PR = {'geometre':1,'architecte':1,'diagnostiqueur':1,'mandataire':1,'notaire':2,'expert':2,'agence':3}
+          rows = []
+          for r in csv.DictReader(open(sys.argv[1], encoding='utf-8')):
+              l = r['listes'].lower(); c = next((b for a, b in CIB if a in l), None)
+              if not c or c == 'mairie' or r.get('blacklist') == '1' or '@' not in r['email']: continue
+              rows.append({'email': r['email'].strip().lower(), 'cible': c, 'listes': r['listes'] or None, 'departement': r['departement'] or None, 'priorite': PR.get(c, 5)})
+          for i in range(0, len(rows), 1500):
+              q = "insert into prospects (email, cible, listes, departement, priorite, statut) select email, cible, listes, departement, priorite, 'attente' from json_populate_recordset(null::prospects, $j$" + json.dumps(rows[i:i+1500]).replace('$j$','') + "$j$) on conflict (email) do nothing;"
+              json.dump({'query': q}, open('b%04d.json' % (i // 1500), 'w'))
+          print('lignes', len(rows))
+          P
+          for f in b*.json; do api "$f" > /dev/null; done
+          echo '{"query":"select cible, statut, count(*) n from prospects group by 1,2 order by 1,2"}' > q.json; api q.json
+          rm -f "$RUNNER_TEMP/k.pem" "$RUNNER_TEMP/p.txt" "$RUNNER_TEMP/c.csv" b*.json
