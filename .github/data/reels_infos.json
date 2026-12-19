@@ -92,5 +92,190 @@
    "En zone non collective, une installation autonome conforme est nécessaire."
   ],
   "fin": "Toutes les règles de votre terrain en quelques minutes"
+ },
+ {
+  "id": "cadastre-plu",
+  "palette": "terra",
+  "badge": "FAUX",
+  "insee": "2A032",
+  "hook": "Le cadastre ne dit pas si votre terrain est constructible.",
+  "points": [
+   "Le cadastre délimite les parcelles et sert au calcul de l'impôt foncier.",
+   "La constructibilité dépend du plan local d'urbanisme ou de la carte communale.",
+   "Sans document local, le règlement national d'urbanisme s'applique."
+  ],
+  "fin": "Ce que dit vraiment la règle sur votre terrain"
+ },
+ {
+  "id": "avant-compromis",
+  "palette": "terra",
+  "badge": "5 VÉRIFICATIONS",
+  "insee": "2B148",
+  "hook": "Avant de signer un compromis pour un terrain, vérifiez ces 5 points.",
+  "points": [
+   "La zone du PLU et ce qu'elle autorise.",
+   "Les servitudes qui grèvent la parcelle.",
+   "Les risques naturels : inondation, incendie, mouvements de terrain.",
+   "Les réseaux et l'assainissement.",
+   "Le droit de préemption de la commune."
+  ],
+  "fin": "Toutes ces vérifications en quelques minutes"
+ },
+ {
+  "id": "agrandir-maison",
+  "palette": "terra",
+  "badge": "LA RÈGLE",
+  "insee": "2B120",
+  "hook": "Agrandir sa maison : déclaration préalable ou permis de construire ?",
+  "points": [
+   "Jusqu'à 20 m² : déclaration préalable.",
+   "En zone urbaine d'un PLU : jusqu'à 40 m², sauf si la surface totale dépasse 150 m².",
+   "Au-delà : permis de construire, avec un architecte si la surface totale dépasse 150 m²."
+  ],
+  "fin": "Ce que permet le PLU sur votre terrain"
+ },
+ {
+  "id": "piscine-regle",
+  "palette": "terra",
+  "badge": "LA RÈGLE",
+  "insee": "2A092",
+  "hook": "Une piscine de plus de 10 m² se déclare en mairie.",
+  "points": [
+   "Jusqu'à 10 m² : en principe aucune formalité.",
+   "De 10 à 100 m², non couverte : déclaration préalable.",
+   "Plus de 100 m², ou un abri de plus de 1,80 m : permis de construire."
+  ],
+  "fin": "Vérifiez les règles de votre terrain avant les travaux"
+ },
+ {
+  "id": "abri-jardin",
+  "palette": "terra",
+  "badge": "LA RÈGLE",
+  "insee": "2A189",
+  "hook": "Un abri de jardin de plus de 5 m² demande une autorisation.",
+  "points": [
+   "Moins de 5 m² : en principe aucune formalité.",
+   "De 5 à 20 m² : déclaration préalable.",
+   "Plus de 20 m² : permis de construire."
+  ],
+  "fin": "Vérifiez les règles de votre terrain avant les travaux"
+ },
+ {
+  "id": "zone-n",
+  "palette": "terra",
+  "badge": "ZONE N",
+  "insee": "2B049",
+  "hook": "En zone N, une maison neuve est en principe interdite.",
+  "points": [
+   "N désigne les zones naturelles et forestières, protégées par le PLU.",
+   "Seules certaines extensions et annexes peuvent y être admises.",
+   "Le règlement de la zone fixe précisément les exceptions."
+  ],
+  "fin": "Quelle est la zone de votre terrain ?"
+ },
+ {
+  "id": "zone-a",
+  "palette": "terra",
+  "badge": "ZONE A",
+  "insee": "2A142",
+  "hook": "En zone A, une maison n'est possible que liée à une exploitation agricole.",
+  "points": [
+   "A désigne les zones agricoles, protégées pour leur potentiel agronomique.",
+   "Les constructions nécessaires à l'exploitation agricole peuvent y être admises.",
+   "Les habitations existantes peuvent parfois s'agrandir, selon le règlement."
+  ],
+  "fin": "Quelle est la zone de votre terrain ?"
+ },
+ {
+  "id": "loi-littoral",
+  "palette": "terra",
+  "badge": "LOI LITTORAL",
+  "insee": "2A041",
+  "hook": "Vue mer, mais inconstructible ? C'est souvent la loi Littoral.",
+  "points": [
+   "Dans une commune littorale, on construit en continuité des agglomérations et villages existants.",
+   "Hors des espaces urbanisés, la bande des 100 mètres du rivage est inconstructible.",
+   "Le PLU doit appliquer ces règles."
+  ],
+  "fin": "Ce que dit la règle sur votre terrain"
+ },
+ {
+  "id": "permis-3-ans",
+  "palette": "terra",
+  "badge": "BON À SAVOIR",
+  "insee": "2B096",
+  "hook": "Un permis de construire est valable 3 ans.",
+  "points": [
+   "Les travaux doivent commencer dans ce délai.",
+   "Il peut être prolongé deux fois, d'un an chacune.",
+   "Une fois commencés, les travaux ne doivent pas être interrompus plus d'un an."
+  ],
+  "fin": "Préparez votre projet sur des bases solides"
+ },
+ {
+  "id": "recours-voisins",
+  "palette": "terra",
+  "badge": "2 MOIS",
+  "insee": "2B309",
+  "hook": "Après un permis, les voisins ont 2 mois pour le contester.",
+  "points": [
+   "Le délai court à partir de l'affichage du permis sur le terrain.",
+   "Le panneau doit rester visible pendant toute la durée du chantier.",
+   "Faites constater l'affichage par un commissaire de justice."
+  ],
+  "fin": "Sécurisez votre projet dès le départ"
+ },
+ {
+  "id": "droit-preemption",
+  "palette": "terra",
+  "badge": "VRAI",
+  "insee": "2A228",
+  "hook": "La commune peut acheter un terrain à la place de l'acquéreur.",
+  "points": [
+   "C'est le droit de préemption urbain.",
+   "Avant la vente, une déclaration d'intention d'aliéner est adressée à la mairie.",
+   "La commune dispose de 2 mois pour se prononcer."
+  ],
+  "fin": "Toutes les règles de votre terrain en quelques minutes"
+ },
+ {
+  "id": "lettre-4-regles",
+  "palette": "vert",
+  "badge": "4 RÈGLES",
+  "insee": "2B093",
+  "hook": "Écrire au propriétaire d'un terrain : 4 règles simples.",
+  "points": [
+   "Présentez-vous et votre projet en quelques lignes.",
+   "Restez courtois : il n'a pas forcément l'intention de vendre.",
+   "Laissez vos coordonnées complètes.",
+   "Relancez une seule fois, après quelques semaines."
+  ],
+  "fin": "Nous vous accompagnons jusqu'au premier courrier"
+ },
+ {
+  "id": "nu-ou-divisible",
+  "palette": "vert",
+  "badge": "2 PISTES",
+  "insee": "2A142",
+  "hook": "Deux façons de trouver où construire : le terrain nu et le terrain divisible.",
+  "points": [
+   "Terrain nu : une parcelle libre, en zone constructible.",
+   "Terrain divisible : une grande parcelle bâtie dont une partie peut être détachée.",
+   "Les deux sont repérés sur la carte de votre commune."
+  ],
+  "fin": "Trouvez votre terrain constructible"
+ },
+ {
+  "id": "zones-u-au",
+  "palette": "vert",
+  "badge": "U ET AU",
+  "insee": "2A271",
+  "hook": "U ou AU : les deux lettres à repérer pour construire.",
+  "points": [
+   "U : zone urbaine, déjà desservie par les réseaux.",
+   "AU : zone à urbaniser, ouverte selon les conditions du règlement.",
+   "Notre carte ne retient que les terrains situés en zone U ou AU ouverte."
+  ],
+  "fin": "Trouvez votre terrain constructible"
  }
 ]

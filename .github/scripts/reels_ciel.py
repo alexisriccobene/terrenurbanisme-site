@@ -51,7 +51,7 @@ for insee in INSEE:
     audio = (f"aevalsrc='0.05*sin(2*PI*196*t)*(0.6+0.4*sin(2*PI*0.25*t))+0.04*sin(2*PI*246.94*t)+0.035*sin(2*PI*293.66*t)+0.02*sin(2*PI*392*t)*(0.5+0.5*sin(2*PI*0.5*t))':s=44100:d={dur}")
     ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-f', 'lavfi', '-i', audio, '-af', f'lowpass=f=1800,afade=t=in:d=0.8,afade=t=out:st={dur - 1.2}:d=1.2',
-                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
+                           '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '25', '-maxrate', '2200k', '-bufsize', '4400k', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', tmp], stdin=subprocess.PIPE)
     total = N1 + N2
     for i in range(total):
         t = i / FPS; s = 1.0 + 0.12 * (i / total)
