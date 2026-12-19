@@ -1,0 +1,21 @@
+name: Statistiques publications
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Statistiques
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          TU_ADMIN_KEY: ${{ secrets.TU_ADMIN_KEY }}
+        run: python3 .github/scripts/stats_pubs.py
+      - name: Enregistrer
+        run: |
+          git config user.name "TerrenUrbanisme publication"; git config user.email "contact@terrenurbanisme.com"
+          git add .github/social/stats_pubs.json; git commit -m "Statistiques publications" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase origin main && git push origin HEAD:main && break; sleep $((i*7)); done

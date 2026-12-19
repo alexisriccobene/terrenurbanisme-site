@@ -1,0 +1,29 @@
+name: Lien de partage d'un rapport
+on:
+  workflow_dispatch:
+    inputs:
+      branche: { description: "branche du rapport de test", required: true }
+      nom: { description: "nom du fichier", required: true }
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      SR: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          [[ "${{ inputs.branche }}" =~ ^t-gh-[0-9A-Za-z-]+$ && "${{ inputs.nom }}" =~ ^[A-Za-z0-9-]+\.pdf$ ]] || exit 1
+          git fetch -q origin "${{ inputs.branche }}"; D=${{ inputs.branche }}; D=${D#t-}
+          git show "FETCH_HEAD:$D/rapport.pdf" > /tmp/r.pdf
+          P="partage/$(openssl rand -hex 12)/${{ inputs.nom }}"
+          U=https://nmoigruxnhsidrhqtzid.supabase.co/storage/v1
+          curl -sf -X POST "$U/object/dossiers/$P" -H "Authorization: Bearer $SR" -H "Content-Type: application/pdf" -H "x-upsert: true" --data-binary @/tmp/r.pdf > /dev/null
+          S=$(curl -sf -X POST "$U/object/sign/dossiers/$P" -H "Authorization: Bearer $SR" -H "Content-Type: application/json" -d '{"expiresIn": 7776000}' | jq -r '.signedURL')
+          K=$(openssl rand -hex 32)
+          printf '%s' "$K" | openssl pkeyutl -encrypt -pubin -inkey .github/partage/cle_publique.txt -pkeyopt rsa_padding_mode:oaep | base64 -w0 > .github/partage/lien.cle
+          printf '%s' "$U$S" | openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$K" | base64 -w0 > .github/partage/lien.enc
+          git config user.name tu-bot; git config user.email bot@terrenurbanisme.com
+          git add .github/partage/lien.enc .github/partage/lien.cle && git commit -qm "lien de partage (chiffré)" && git pull -q --rebase && git push -q
