@@ -4,7 +4,7 @@
 # N'affiche que des totaux dans le journal.
 import functools, builtins
 print = functools.partial(builtins.print, flush=True)
-import os, sys, json, gzip, time, math, urllib.request, urllib.parse, io
+import os, sys, json, gzip, time, math, re, urllib.request, urllib.parse, io
 from shapely.geometry import shape, box, mapping, Point
 from shapely.ops import unary_union, transform
 from shapely.strtree import STRtree
@@ -172,6 +172,10 @@ if not os.environ.get('INSEE', '').strip() and os.environ.get('REPRISE', '1') ==
     sql("create table if not exists public.terrains_passes (insee text primary key, statut text, maj date default current_date); alter table public.terrains_passes enable row level security; revoke all on public.terrains_passes from anon, authenticated;")
     FAITES = {r['insee'] for r in sql("select insee from terrains_blob union select insee from terrains_passes")}
     print('communes deja calculees', len(FAITES))
+EXCLU = re.compile(r'\b(SNCF|AUTOROUTES?|COPROPRIETAIRES|COPROPRIETE|ASSOCIATION SYNDICALE|ASS SYNDICALE|ASL|AFUL|CONSERVATOIRE DU LITTORAL|VOIES NAVIGABLES|ENEDIS|GRDF|AEROPORTS?|GRAND PORT|PORT AUTONOME)\b')
+def exclu(pm):
+    # personnes publiques (SIREN 1… ou 2…), copropriétés, associations syndicales de lotissement, réseaux et ports : terrains non achetables
+    return bool(pm) and (bool(re.match(r'^[12]\d{8}$', str(pm[1] or ''))) or bool(EXCLU.search(str(pm[0] or '').upper())))
 PUBLIC = {'COM', 'DEPT', 'COLL', 'ETAT', 'REG', 'CTC', 'EPCI', 'CC', 'CA', 'SIVU', 'SIVOM', 'SMIX', 'SYND', 'EPA', 'EPIC'}
 def zones(bb):
     # Grandes communes : l'API renvoie au plus 500 objets par appel ; on découpe la commune en carreaux
@@ -276,7 +280,7 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
                     if libre < 1000: continue
                     statut = 'divisible'
                 idu = pr['id']; c0 = g0.representative_point(); pm = PM.get(idu)
-                if pm and pm[2].upper() in PUBLIC: continue
+                if pm and ((pm[2] or '').upper() in PUBLIC or exclu(pm)): continue
                 rows.append((idu, insee, nom, pr.get('section'), pr.get('numero'), int(round(pr.get('contenance') or a)), int(libre), statut, str(best[1][1])[:40], best[1][2], round(c0.y, 6), round(c0.x, 6), pm[0] if pm else None, pm[1] if pm else None, pm[2] if pm else None)); rg.append(g)
                 tot[statut] += 1
             fx = feux(bb, [(r[0], r[10], r[11]) for r in rows], rg) if rows else []
