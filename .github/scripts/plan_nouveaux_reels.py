@@ -27,7 +27,7 @@ for f in sorted(glob.glob(R + '/TT-*.mp4')):
     b = os.path.basename(f)[:-4]; tx = lire(f[:-4] + '.txt')
     tt.append(('reel', b, item(b, tx.split('\n')[0], tx, TAGS_V, tx.split('\n')[0])))
 # carrousels « Trouver un terrain » (validés) : textes
-CHIF = {'02-porto-vecchio': ('Porto-Vecchio', '1 501'), '03-sotta': ('Sotta', '1 314'), '04-figari': ('Figari', '1 298'), '05-bonifacio': ('Bonifacio', '947'),
+CHIF = {'02-porto-vecchio': ('Porto-Vecchio', '1 454'), '03-sotta': ('Sotta', '1 314'), '04-figari': ('Figari', '1 298'), '05-bonifacio': ('Bonifacio', '947'),
         '06-ajaccio': ('Ajaccio', '1 481'), '07-bastia': ('Bastia', '1 040'), '08-lecci': ('Lecci', '682'), '09-calvi': ('Calvi', '731'), '10-propriano': ('Propriano', '352')}
 T1 = ("Trouver un terrain à bâtir demande du temps : repérages, recherches au cadastre, lecture du PLU.\n"
       "TerrenUrbanisme facilite ce travail. En quelques minutes, vous voyez les terrains situés en zone constructible de votre commune, avec leur surface, leur zone et leur valeur estimée.\n"
