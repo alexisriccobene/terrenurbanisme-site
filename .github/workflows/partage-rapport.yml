@@ -22,6 +22,6 @@ jobs:
           U=https://nmoigruxnhsidrhqtzid.supabase.co/storage/v1
           curl -sf -X POST "$U/object/dossiers/$P" -H "Authorization: Bearer $SR" -H "Content-Type: application/pdf" -H "x-upsert: true" --data-binary @/tmp/r.pdf > /dev/null
           S=$(curl -sf -X POST "$U/object/sign/dossiers/$P" -H "Authorization: Bearer $SR" -H "Content-Type: application/json" -d '{"expiresIn": 7776000}' | jq -r '.signedURL')
-          printf '%s' "$U$S" | openssl pkeyutl -encrypt -pubin -inkey .github/partage/cle_publique.pem -pkeyopt rsa_padding_mode:oaep | base64 -w0 > .github/partage/lien.enc
+          printf '%s' "$U$S" | openssl pkeyutl -encrypt -pubin -inkey .github/partage/cle_publique.txt -pkeyopt rsa_padding_mode:oaep | base64 -w0 > .github/partage/lien.enc
           git config user.name tu-bot; git config user.email bot@terrenurbanisme.com
           git add .github/partage/lien.enc && git commit -qm "lien de partage (chiffré)" && git pull -q --rebase && git push -q
