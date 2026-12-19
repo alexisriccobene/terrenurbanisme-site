@@ -1,1 +1,1 @@
-select insee, nom, lat, lon from terrains_blob where insee in ('2A247','2A041') 
+select insee, nom, n_libre+n_div tot from terrains_blob order by n_libre+n_div desc limit 60
