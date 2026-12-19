@@ -1,1 +1,1 @@
-select insee, statut from terrains_passes where insee in ('69123','75056','13055')
+select count(*) blobs, (select count(*) from terrains_passes) passes, sum(n_libre+n_div) terr from terrains_blob
