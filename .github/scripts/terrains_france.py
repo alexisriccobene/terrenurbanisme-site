@@ -213,8 +213,12 @@ for dep in os.environ.get('DEPTS', '2A 2B').split():
         if time.time() - DEBUT > MAX_S: print('ARRET : limite de temps atteinte, reprise au prochain lancement'); STOP = True; break
         try:
             t0 = time.time()
-            par = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-parcelles.json.gz')['features']
-            bat = get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{insee}/cadastre-{insee}-batiments.json.gz').get('features', [])
+            # Paris, Lyon, Marseille : le cadastre est publié par arrondissement ; on les réunit sous le code de la commune
+            ARR = {'75056': range(75101, 75121), '69123': range(69381, 69390), '13055': range(13201, 13217)}
+            par, bat = [], []
+            for code in (ARR[insee] if insee in ARR else [insee]):
+                par += get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{code}/cadastre-{code}-parcelles.json.gz')['features']
+                bat += get(f'https://cadastre.data.gouv.fr/data/etalab-cadastre/latest/geojson/communes/{dep}/{code}/cadastre-{code}-batiments.json.gz').get('features', [])
             if not par: continue
             geoms = [shape(f['geometry']) for f in par]
             bb = unary_union([g.envelope for g in geoms]).bounds
