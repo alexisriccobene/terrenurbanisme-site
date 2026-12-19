@@ -1,1 +1,1 @@
-select 'blob' t, insee, n_libre, n_div, maj::text from terrains_blob where insee='33449' union all select 'passe', insee, null, null, statut from terrains_passes where insee='33449' union all select 'dep33', count(*)::text, null,null,null from terrains_blob where insee like '33%' union all select 'tot', count(*)::text,null,null,null from terrains_blob
+select table_type from information_schema.tables where table_name='terrains_communes'; 
