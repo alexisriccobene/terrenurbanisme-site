@@ -26,4 +26,4 @@ jobs:
           printf '%s' "$K" | openssl pkeyutl -encrypt -pubin -inkey .github/partage/cle_publique.txt -pkeyopt rsa_padding_mode:oaep | base64 -w0 > .github/partage/lien.cle
           printf '%s' "$U$S" | openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$K" | base64 -w0 > .github/partage/lien.enc
           git config user.name tu-bot; git config user.email bot@terrenurbanisme.com
-          git add .github/partage/lien.enc .github/partage/lien.cle && git commit -qm "lien de partage (chiffré)" && git pull -q --rebase && git push -q
+          git add .github/partage/lien.enc .github/partage/lien.cle && git commit -qm "lien de partage (chiffré)"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 6; done
