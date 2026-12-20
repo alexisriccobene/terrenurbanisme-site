@@ -1046,7 +1046,8 @@
    "id": "6b24484e372624103c4b0813",
    "mode": "programmé dans Zernio pour 2026-12-20T18:00:00",
    "statut": "scheduled"
-  }
+  },
+  "tiktok_echecs": 1
  },
  "j-2026-12-21": {
   "youtube_annule": {
@@ -1064,6 +1065,13 @@
   "youtube": {
    "id": "6b26c24f4074eda687b39c37",
    "mode": "programmé dans Zernio pour 2026-12-22T18:00:00",
+   "statut": "scheduled"
+  }
+ },
+ "j-2026-12-23": {
+  "youtube": {
+   "id": "6b281572dfe31c145c77be8e",
+   "mode": "programmé dans Zernio pour 2026-12-23T18:00:00",
    "statut": "scheduled"
   }
  }
