@@ -1047,7 +1047,12 @@
    "mode": "programmé dans Zernio pour 2026-12-20T18:00:00",
    "statut": "scheduled"
   },
-  "tiktok_echecs": 1
+  "tiktok_echecs": 1,
+  "tiktok": {
+   "id": "6b284818bf7686fedb8f4827",
+   "mode": "publication publique (Zernio)",
+   "statut": "publishing"
+  }
  },
  "j-2026-12-21": {
   "youtube_annule": {
