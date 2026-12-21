@@ -1,0 +1,35 @@
+name: Nouvelle fonction
+# Déploie une nouvelle fonction depuis .github/nouvelle/<nom>.ts, range sa copie chiffrée dans .github/deploy/ et retire la version en clair.
+on:
+  workflow_dispatch:
+    inputs:
+      nom: { description: Nom de la fonction, required: true }
+permissions:
+  contents: write
+concurrency: deploy-fonctions
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+      NOM: ${{ inputs.nom }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: 2.58.5 }
+      - name: Déployer
+        run: |
+          set -euo pipefail
+          K=$(curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            -d '{"query":"select decrypted_secret as k from vault.decrypted_secrets where name = '\''tu_deploy_key'\'' limit 1"}' | jq -r '.[0].k')
+          [ ${#K} -eq 64 ] || { echo "::error::clé introuvable"; exit 1; }
+          echo "::add-mask::$K"; printf '%s' "$K" > "$RUNNER_TEMP/k"
+          mkdir -p "supabase/functions/$NOM"; cp ".github/nouvelle/$NOM.ts" "supabase/functions/$NOM/index.ts"
+          npx -y esbuild@0.21.5 "supabase/functions/$NOM/index.ts" --format=esm --log-level=error > /dev/null
+          supabase functions deploy "$NOM" --project-ref "$REF" --no-verify-jwt --yes
+          openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -in "supabase/functions/$NOM/index.ts" -out ".github/deploy/$NOM.ts.enc" -pass "file:$RUNNER_TEMP/k"
+          rm -f "$RUNNER_TEMP/k"; sudo rm -rf supabase || true
+          git rm -q ".github/nouvelle/$NOM.ts"
+          git config user.name "TerrenUrbanisme"; git config user.email "contact@terrenurbanisme.com"
+          git add .github/deploy; git commit -m "Fonction $NOM déployée (copie chiffrée)"; git pull --rebase origin main && git push
