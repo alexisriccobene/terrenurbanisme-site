@@ -1,5 +1,4 @@
 select json_build_object(
- 'communes_avec_terrains',(select count(*) from terrains_communes),
- 'terrains',(select sum(coalesce(nb,0)) from terrains_communes),
- 'passes',(select json_object_agg(statut,n) from (select statut,count(*) n from terrains_passes group by 1) x)
-);
+ 'cols_tc',(select json_agg(column_name) from information_schema.columns where table_name='terrains_communes'),
+ 'cols_tp',(select json_agg(column_name) from information_schema.columns where table_name='terrains_passes'),
+ 'communes_avec_terrains',(select count(*) from terrains_communes));
