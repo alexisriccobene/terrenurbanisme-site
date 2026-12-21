@@ -45,7 +45,7 @@
     fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: (window.TU_CONFIG || {}).supabaseKey || '' }, body: JSON.stringify({ insee: com.c, nom: com.n, rayon: $('hm-r').value, smin: s1 && s2 > s1 ? s1 : '', smax: s1 && s2 > s1 ? s2 : '', type: 'tous' }) })
       .then(function(r){ return r.json(); }).then(function(j){
         if (my !== seq) return;
-        if (!j || !j.ok || !j.couvert || !j.total){ box.innerHTML = '<b>' + esc(com.n) + '</b><span>' + (j && j.couvert ? 'Aucun terrain avec ces surfaces. Élargissez le rayon ou la surface.' : 'Les terrains de cette commune ne sont pas encore disponibles. Élargissez le rayon.') + '</span>'; return; }
+        if (!j || !j.ok || !j.couvert || !j.total){ box.innerHTML = '<b>' + esc(com.n) + '</b><span>' + (j && j.statut === 'aucun' && !(Number($('hm-r').value) > 0) ? 'Aucun terrain disponible en zone constructible dans la commune. Élargissez le rayon pour voir les communes voisines.' : j && j.statut === 'sans_zonage' && !(Number($('hm-r').value) > 0) ? 'Pas de plan d\'urbanisme publié en ligne pour cette commune. Élargissez le rayon pour voir les communes voisines.' : j && j.couvert ? 'Aucun terrain avec ces surfaces. Élargissez le rayon ou la surface.' : 'Terrains non disponibles pour cette commune. Élargissez le rayon.') + '</span>'; return; }
         if (!carte()) return;
         vis.classList.add('on'); map.invalidateSize(); lay.clearLayers();
         var pts = (j.points || []).map(function(p){ L.circle(p, { radius: 260, stroke: true, color: '#fff', weight: 1.5, fillColor: '#A3462C', fillOpacity: .55 }).addTo(lay); return p; });
