@@ -7,5 +7,30 @@ Disallow: /connexion.html
 Disallow: /r/
 Disallow: /rapport/
 
+# Assistants IA et moteurs de réponse : accès autorisé
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: MistralAI-User
+User-agent: Meta-ExternalAgent
+User-agent: DuckAssistBot
+User-agent: Amazonbot
+User-agent: CCBot
+Allow: /
+Disallow: /espace.html
+Disallow: /merci.html
+Disallow: /essai.html
+Disallow: /connexion.html
+Disallow: /r/
+Disallow: /rapport/
+
 Sitemap: https://terrenurbanisme.com/sitemap.xml
 Sitemap: https://terrenurbanisme.com/sitemap-prioritaire.xml

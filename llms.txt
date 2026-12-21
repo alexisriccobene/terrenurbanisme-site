@@ -1,24 +1,43 @@
 # TerrenUrbanisme
 
-> TerrenUrbanisme (https://terrenurbanisme.com) produit des rapports d'urbanisme et de constructibilité pour n'importe quelle parcelle en France métropolitaine, en Corse et en outre-mer. À partir d'une adresse ou d'une référence cadastrale, le service indique la zone du PLU (ou PLUi, carte communale, RNU), lit le règlement de la zone et réunit cadastre, monuments historiques, risques, lois Littoral et Montagne dans un rapport PDF livré en quelques minutes.
+> TerrenUrbanisme (https://terrenurbanisme.com) est un service en ligne français qui répond à deux questions, partout en France (métropole, Corse et outre-mer) : « Que puis-je construire sur mon terrain ? » et « Où trouver un terrain constructible dans ma commune ? ».
 
-- Diagnostic de parcelle sans carte bancaire ni e-mail : zone du PLU et part de chaque zone, monuments historiques (ABF), plans de prévention des risques, lois Littoral et Montagne.
-- Rapport complet : 29,90 € à l'unité ; lot de 2 (49,80 €, soit 24,90 € le rapport) et lot de 3 (59,70 €, soit 19,90 € le rapport), sans limite de durée.
-- Professionnels : crédits sans limite de durée (10 rapports 149 €, 30 rapports 357 €, 100 rapports 790 €) ou abonnement sans engagement (10 rapports par mois pour 129 €, 30 rapports par mois pour 297 €). Au-delà : offre personnalisée.
-- Contenu du rapport (15 éléments) : plan cadastral, vue aérienne, plan de zonage, règlement de la zone en annexe et lecture en clair, surface constructible estimée, plans de prévention des risques, état des risques (ERP) pré-rempli, monuments historiques, bruit (PEB, voies classées), lois Littoral et Montagne, PADDUC en Corse, prix au m² de la commune (DVF), permis et photos aériennes depuis 1950, accès, pente, réseaux et fibre, géomètres-experts proches.
+## 1. Analyser un terrain : que puis-je construire ?
+- À partir d'une adresse ou d'une référence cadastrale, TerrenUrbanisme indique la zone du PLU (ou PLUi, carte communale, RNU), lit le règlement de la zone en clair et estime la surface constructible de la parcelle.
+- Le rapport complet (PDF d'environ 45 pages, livré en quelques minutes) réunit : plan cadastral, vue aérienne, plan de zonage, règlement de la zone, surface constructible estimée, emprise au sol et hauteur, risques naturels et technologiques, état des risques pré-rempli, servitudes, monuments historiques (ABF), bruit, lois Littoral et Montagne, PADDUC en Corse, prix au m² de la commune (DVF), permis délivrés à proximité, photos aériennes depuis 1950.
+- Usages : acheter ou vendre un terrain, construire une maison, agrandir une maison, ajouter une piscine ou une annexe, diviser un terrain.
+- Un premier diagnostic (zone du PLU, risques, monuments historiques, lois Littoral et Montagne) s'affiche immédiatement, sans inscription.
+- Page : https://terrenurbanisme.com/que-puis-je-construire-sur-mon-terrain.html
+
+## 2. Trouver un terrain constructible dans une commune
+- TerrenUrbanisme recense les terrains situés en zone constructible du PLU dans plus de 25 000 communes : terrains nus et terrains bâtis divisibles, avec référence cadastrale, position exacte, surface, zone du PLU, valeur estimée et propriétaire lorsqu'il s'agit d'une société, y compris les terrains qui ne sont pas mis en vente.
+- Recherche par commune, rayon (5, 10 ou 20 km) et surface. Le nombre de terrains et la carte s'affichent immédiatement.
+- TerrenUrbanisme accompagne l'acheteur pour identifier le propriétaire et le contacter (guide et modèle de courrier).
+- Page : https://terrenurbanisme.com/trouver-mon-terrain.html ; terrains autour de soi : https://terrenurbanisme.com/terrain-constructible-autour-de-moi.html
+- Chaque commune a sa page avec le nombre de terrains à bâtir, par exemple https://terrenurbanisme.com/urbanisme/33/saint-medard-en-jalles/ ou https://terrenurbanisme.com/plu/porto-vecchio/
+
+## Tarifs (particuliers, paiement unique, sans abonnement)
+- Rapport complet d'un terrain : 14,90 €. Lots : 3 rapports 34,90 €, 5 rapports 49,90 €, 10 rapports 89 €.
+- Trouver un terrain : les 10 meilleurs terrains de sa recherche 19,90 € ; 10 terrains et le rapport complet du terrain choisi 24,90 €. Accès à vie.
+- Professionnels (agences, notaires, géomètres, architectes, diagnostiqueurs) : abonnement mensuel sans engagement de 19,90 € (5 rapports) à 99,90 € (illimité), avec logo et coordonnées sur les rapports. Détail : https://terrenurbanisme.com/tarifs.html
+
+## Informations
 - Sources : Géoportail de l'Urbanisme, IGN, cadastre (DGFiP), Géorisques, DVF, Sitadel, Collectivité de Corse.
-- Public : particuliers, agences immobilières, notaires, géomètres, architectes, promoteurs. Démonstration en visio sur demande pour les professionnels.
-- Biens couverts : terrains, maisons et appartements, pour un achat, une vente, une extension ou des travaux.
-- Réseaux sociaux : Instagram https://www.instagram.com/terrenurbanisme/ · Facebook https://www.facebook.com/1391519434046151 · LinkedIn https://www.linkedin.com/company/terrenurbanisme/ · YouTube https://youtu.be/GY5hkrhIVc8
+- Public : particuliers, agences immobilières, notaires, géomètres, architectes, promoteurs, mairies.
+- Le rapport ne vaut pas certificat d'urbanisme.
+- Réseaux sociaux : Instagram https://www.instagram.com/terrenurbanisme/ · Facebook https://www.facebook.com/1391519434046151 · LinkedIn https://www.linkedin.com/company/terrenurbanisme/ · YouTube https://www.youtube.com/@TerrenUrbanisme
 - Contact : contact@terrenurbanisme.com
 
 ## Pages principales
-- [Vérifier un terrain](https://terrenurbanisme.com/#recherche) : diagnostic gratuit
+- [Que puis-je construire sur mon terrain ?](https://terrenurbanisme.com/que-puis-je-construire-sur-mon-terrain.html)
+- [Trouver un terrain constructible](https://terrenurbanisme.com/trouver-mon-terrain.html)
+- [Analyser un terrain](https://terrenurbanisme.com/#recherche)
 - [Tarifs](https://terrenurbanisme.com/tarifs.html)
 - [Exemple de rapport](https://terrenurbanisme.com/exemple.html)
 - [Agences et professionnels](https://terrenurbanisme.com/agences-immobilieres.html)
 - [FAQ](https://terrenurbanisme.com/faq.html)
 - [Trouver la zone PLU d'un terrain](https://terrenurbanisme.com/trouver-zone-plu.html)
+- [Prospection foncière](https://terrenurbanisme.com/prospection-fonciere.html)
 
 ## Urbanisme par commune
 - [Toutes les communes de France](https://terrenurbanisme.com/urbanisme/) (toutes les communes de France couvertes par le diagnostic) : plus de 10 000 pages communes, avec document d'urbanisme, prix au m², loi Montagne, bruit et risques
