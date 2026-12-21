@@ -1,0 +1,44 @@
+name: Extrait chiffré d'une fonction
+# Extrait les lignes d'une fonction autour d'un motif et les range chiffrées (clé publique de .github/partage) : rien n'est lisible dans le dépôt public.
+on:
+  workflow_dispatch:
+    inputs:
+      fonction: { required: true }
+      motif: { required: true }
+      contexte: { required: false, default: "30" }
+permissions:
+  contents: write
+jobs:
+  l:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+      F: ${{ inputs.fonction }}
+      M: ${{ inputs.motif }}
+      C: ${{ inputs.contexte }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          [[ "$F" =~ ^[a-z0-9-]+$ && "$C" =~ ^[0-9]+$ ]] || exit 1
+          K=$(curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            -d '{"query":"select decrypted_secret as k from vault.decrypted_secrets where name = '\''tu_deploy_key'\'' limit 1"}' | jq -r '.[0].k')
+          echo "::add-mask::$K"
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -in ".github/deploy/$F.ts.enc" -out "$RUNNER_TEMP/src.ts" -pass "pass:$K"
+          python3 - "$RUNNER_TEMP/src.ts" "$M" "$C" > "$RUNNER_TEMP/out.txt" <<'PY'
+          import re,sys
+          L=open(sys.argv[1]).read().split('\n'); r=re.compile(sys.argv[2]); c=int(sys.argv[3]); seen=set()
+          for i,l in enumerate(L):
+              if r.search(l):
+                  for j in range(max(0,i-c),min(len(L),i+c+1)):
+                      if j not in seen: seen.add(j); print(f"{j+1}: {L[j][:400]}")
+                  print('-----')
+          PY
+          echo "lignes : $(wc -l < $RUNNER_TEMP/out.txt)"
+          A=$(openssl rand -hex 32)
+          printf '%s' "$A" | openssl pkeyutl -encrypt -pubin -inkey .github/partage/cle_publique.txt -pkeyopt rsa_padding_mode:oaep | base64 -w0 > .github/partage/extrait.cle
+          gzip -c "$RUNNER_TEMP/out.txt" | openssl enc -aes-256-cbc -pbkdf2 -salt -pass "pass:$A" | base64 -w0 > .github/partage/extrait.enc
+          rm -f "$RUNNER_TEMP/src.ts" "$RUNNER_TEMP/out.txt"
+          git config user.name "TerrenUrbanisme"; git config user.email "contact@terrenurbanisme.com"
+          git add .github/partage/extrait.enc .github/partage/extrait.cle && git commit -qm "extrait chiffré"; for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 6; done
