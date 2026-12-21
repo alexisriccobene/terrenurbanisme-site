@@ -1,4 +1,4 @@
 select json_build_object(
- 'cols_tc',(select json_agg(column_name) from information_schema.columns where table_name='terrains_communes'),
- 'cols_tp',(select json_agg(column_name) from information_schema.columns where table_name='terrains_passes'),
- 'communes_avec_terrains',(select count(*) from terrains_communes));
+ 'passes',(select json_object_agg(statut,n) from (select statut,count(*) n from terrains_passes group by 1) x),
+ 'blobs',(select count(*) from terrains_blob),
+ 'sans_zonage_ex',(select json_agg(insee) from (select insee from terrains_passes where statut='sans_zonage' order by random() limit 12) x));
