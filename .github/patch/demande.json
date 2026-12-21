@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"terrains9.py","demande":"communes au-dela de 1000"}
+{"fonction":"stripe-webhook","script":"cases_synthese.py","demande":"mot coupé dans les cases de la synthèse"}
