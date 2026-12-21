@@ -14,7 +14,9 @@ for f in glob.glob('plu/*/index.html') + glob.glob('urbanisme/*/*/index.html'):
     tot = r['l'] + r['d']
     if tot < 1: continue
     pl = 's' if tot > 1 else ''
-    T = f'Terrain constructible {nom} : {fmt_t(tot)} terrain{pl} à bâtir, PLU et cadastre | TerrenUrbanisme'
+    # Titre de 70 caractères au plus (recommandation Bing) : la marque saute en premier si le nom de commune est long
+    T = next(t for t in (f'Terrain constructible {nom} : {fmt_t(tot)} terrain{pl} à bâtir | TerrenUrbanisme', f'Terrain constructible {nom} : {fmt_t(tot)} terrain{pl} à bâtir',
+                         f'Terrain constructible {nom} | TerrenUrbanisme', f'Terrain constructible {nom}') if len(t) <= 70 or t == f'Terrain constructible {nom}')
     Dd = (f'{nom} : {fmt_t(tot)} terrain{pl} en zone constructible du PLU ({fmt_t(r["l"])} nu{"s" if r["l"] > 1 else ""}, {fmt_t(r["d"])} bâti{"s" if r["d"] > 1 else ""} divisible{"s" if r["d"] > 1 else ""}). '
           f'Trouvez votre terrain à bâtir, consultez le PLU, le cadastre et les risques, et vérifiez votre parcelle.')
     s = re.sub(r'<title>[^<]*</title>', lambda x: '<title>' + html.escape(T, quote=False) + '</title>', s, count=1)
