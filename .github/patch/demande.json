@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"cases_synthese.py","demande":"mot coupé dans les cases de la synthèse"}
+{"fonction":"stripe-webhook","script":"terrains_sans.py","demande":"communes sans terrain : voisines et message"}
