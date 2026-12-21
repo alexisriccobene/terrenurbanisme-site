@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"terrains_sans.py","demande":"communes sans terrain : voisines et message"}
+{"fonction":"stripe-webhook","script":"terrains_sans2.py","demande":"achat terrains commune sans terrain"}
