@@ -1,0 +1,25 @@
+name: Test espace Mes terrains
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+    steps:
+      - run: |
+          set -e
+          Q='{"query":"select cle, offre, coalesce(array_length(idus,1),0) n, user_id is not null as compte, expire_le from terrains_achats where statut = '\''paye'\'' order by paye_le desc limit 1"}'
+          R=$(curl -s -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d "$Q")
+          K=$(echo "$R" | jq -r '.[0].cle'); echo "::add-mask::$K"
+          echo "$R" | jq -c '.[0] | {offre, n, compte, expire_le}'
+          F=https://$REF.supabase.co/functions/v1/stripe-webhook?terrains=liste
+          A=$(curl -s -X POST "$F" -H 'Content-Type: application/json' -d "{\"mode\":\"mes\",\"cles\":[\"$K\"]}")
+          echo "$A" | jq -c '{ok, achats: (.achats|length), terrains: (.terrains|length), champs: (.terrains[0]|keys), suivi: (.suivi|length)}'
+          I=$(echo "$A" | jq -r '.terrains[0].idu')
+          curl -s -X POST "$F" -H 'Content-Type: application/json' -d "{\"mode\":\"suivi\",\"cles\":[\"$K\"],\"idu\":\"$I\",\"visite\":false}" ; echo
+          curl -s -X POST "$F" -H 'Content-Type: application/json' -d "{\"mode\":\"suivi\",\"cles\":[\"$K\"],\"idu\":\"2A247000ZZ9999\",\"visite\":true}" ; echo
+          curl -s -X POST "$F" -H 'Content-Type: application/json' -d '{"mode":"mes","cles":[]}' ; echo

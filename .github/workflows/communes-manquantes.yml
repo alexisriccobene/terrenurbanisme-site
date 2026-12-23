@@ -1,0 +1,29 @@
+name: Communes manquantes (Trouver un terrain)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          def sql(q):
+              r = urllib.request.Request('https://api.supabase.com/v1/projects/nmoigruxnhsidrhqtzid/database/query', data=json.dumps({'query': q}).encode(), headers={'Authorization': 'Bearer ' + __import__('os').environ['SUPABASE_ACCESS_TOKEN'], 'Content-Type': 'application/json', 'User-Agent': 'tu'})
+              return json.load(urllib.request.urlopen(r, timeout=120))
+          com = json.load(urllib.request.urlopen('https://geo.api.gouv.fr/communes?fields=code,nom,codeDepartement,population&format=json', timeout=120))
+          fait = {r['insee'] for r in sql("select insee from terrains_blob union select insee from terrains_passes")}
+          manq = [c for c in com if c['code'] not in fait]
+          from collections import Counter
+          print('communes', len(com), 'traitees', len(fait), 'manquantes', len(manq))
+          print(Counter(c.get('codeDepartement') for c in manq).most_common(30))
+          manq.sort(key=lambda c: -(c.get('population') or 0))
+          print('plus peuplees', [(c['code'], c['nom'], c.get('population')) for c in manq[:40]])
+          json.dump(manq, open('.github/data/communes_manquantes.json', 'w'), ensure_ascii=False)
+          PY
+          git config user.name tu-bot; git config user.email bot@terrenurbanisme.com
+          git add .github/data/communes_manquantes.json && git commit -m "communes manquantes" && git pull --rebase && git push || true
