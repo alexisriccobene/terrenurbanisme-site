@@ -1,0 +1,8 @@
+Deux façons de trouver où construire : le terrain nu et le terrain divisible.
+
+• Terrain nu : une parcelle libre, en zone constructible.
+• Terrain divisible : une grande parcelle bâtie dont une partie peut être détachée.
+• Les deux sont repérés sur la carte de votre commune.
+
+Trouvez votre terrain constructible sur https://terrenurbanisme.com
+Contact : contact@terrenurbanisme.com

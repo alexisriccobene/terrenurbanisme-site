@@ -1,0 +1,33 @@
+name: Terrains disponibles (calcul)
+on:
+  workflow_dispatch:
+    inputs:
+      depts: { description: 'Départements', default: '2A 2B' }
+      insee: { description: 'Communes (vide = toutes)', default: '' }
+      pm: { description: 'Propriétaires sociétés (1/0)', default: '1' }
+permissions:
+  contents: read
+jobs:
+  calc:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    timeout-minutes: 350
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+      DEPTS: ${{ github.event.inputs.depts }}
+      INSEE: ${{ github.event.inputs.insee }}
+      PM: ${{ github.event.inputs.pm }}
+      CHUNK: ${{ matrix.chunk }}
+      CHUNKS: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q shapely pyproj duckdb
+      - run: python3 .github/scripts/terrains_dispo.py
+      - name: Feu tricolore
+        if: always()
+        run: python3 .github/scripts/feux_terrains.py

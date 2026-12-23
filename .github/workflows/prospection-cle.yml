@@ -1,0 +1,18 @@
+name: Prospection (clé d'import)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  cle:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+    steps:
+      - run: |
+          set -euo pipefail
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out k.pem 2>/dev/null
+          Q=$(jq -n --rawfile k k.pem '{query: ("delete from vault.secrets where name = '\''prosp_import_key'\''; select vault.create_secret($$" + $k + "$$, '\''prosp_import_key'\'');")}')
+          curl -sf -X POST "https://api.supabase.com/v1/projects/$REF/database/query" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" -d "$Q" > /dev/null
+          openssl pkey -in k.pem -pubout
+          rm -f k.pem
