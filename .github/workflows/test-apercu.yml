@@ -1,0 +1,19 @@
+name: Test aperçu terrains (communes)
+on:
+  workflow_dispatch:
+    inputs:
+      communes: { required: false, default: "75056 69123 13055 2A247 2B042" }
+      rayon: { required: false, default: "0" }
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          K=$(grep -ho "sb_publishable_[A-Za-z0-9_-]*" assets/*.js | head -1)
+          for c in ${{ inputs.communes }}; do
+            r=$(curl -s -X POST 'https://nmoigruxnhsidrhqtzid.supabase.co/functions/v1/stripe-webhook?terrains=apercu' -H "apikey: $K" -H 'Content-Type: application/json' -d "{\"insee\":\"$c\",\"rayon\":\"${{ inputs.rayon }}\",\"type\":\"tous\"}")
+            echo "$c $(echo "$r" | jq -c '{couvert,total,statut,n:(.communes|length)}')"
+          done

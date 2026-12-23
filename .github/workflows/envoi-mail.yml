@@ -1,0 +1,24 @@
+name: Envoi d'un e-mail
+# Envoie le message décrit dans .github/mails/<fichier>.json depuis contact@terrenurbanisme.com, puis retire le fichier.
+on:
+  workflow_dispatch:
+    inputs:
+      fichier: { description: Nom du fichier dans .github/mails, required: true }
+permissions:
+  contents: write
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          KEY: ${{ secrets.TU_ADMIN_KEY }}
+          F: ${{ inputs.fichier }}
+        run: |
+          set -euo pipefail
+          code=$(curl -s -o out.txt -w '%{http_code}' -X POST "https://nmoigruxnhsidrhqtzid.supabase.co/functions/v1/envoi-mail" -H "x-tu-admin: ${KEY}" -H 'content-type: application/json' --data-binary @".github/mails/$F")
+          echo "HTTP $code"; jq -c '{ok,err}' out.txt || true
+          [ "$code" = 200 ] || exit 1
+          git rm -q ".github/mails/$F"
+          git config user.name "TerrenUrbanisme"; git config user.email "contact@terrenurbanisme.com"
+          git commit -m "E-mail envoyé"; git pull --rebase origin main && git push

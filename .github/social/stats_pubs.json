@@ -1,0 +1,1206 @@
+{
+ "genere": "2026-12-18T19:06+01:00",
+ "pubs": {
+  "post-biens": {
+   "date": "2026-10-29",
+   "type": "carrousel",
+   "theme": "Pas seulement pour les terrains",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 14,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "li-2026-10-31": {
+   "date": "2026-10-31",
+   "type": "image",
+   "theme": "Une adresse suffit",
+   "video": ""
+  },
+  "nov-m01": {
+   "date": "2026-11-02",
+   "type": "carrousel",
+   "theme": "Le vrai prix du gratuit",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 11,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "li-2026-11-03": {
+   "date": "2026-11-03",
+   "type": "image",
+   "theme": "Pour qui ?",
+   "video": ""
+  },
+  "nov-m02": {
+   "date": "2026-11-04",
+   "type": "carrousel",
+   "theme": "Le PLU en vrai",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 6,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "li-2026-11-05": {
+   "date": "2026-11-05",
+   "type": "image",
+   "theme": "Les tarifs",
+   "video": ""
+  },
+  "nov-m03": {
+   "date": "2026-11-06",
+   "type": "carrousel",
+   "theme": "Le parcours du combattant",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 9,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "li-2026-11-07": {
+   "date": "2026-11-07",
+   "type": "image",
+   "theme": "Trois étapes pour commencer",
+   "video": ""
+  },
+  "nov-m04": {
+   "date": "2026-11-08",
+   "type": "image",
+   "theme": "Le saviez-vous : délais",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "nov-m05": {
+   "date": "2026-11-09",
+   "type": "carrousel",
+   "theme": "Cas type : le terrain en zone N",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 9,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "li-2026-11-10": {
+   "date": "2026-11-10",
+   "type": "image",
+   "theme": "Piscine, garage, abri",
+   "video": ""
+  },
+  "tax-carrousel": {
+   "date": "2026-11-10",
+   "type": "carrousel",
+   "theme": "Simulateur taxe d'aménagement",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "nov-m06": {
+   "date": "2026-11-11",
+   "type": "carrousel",
+   "theme": "Les 5 mots du PLU",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 8,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "li-2026-11-12": {
+   "date": "2026-11-12",
+   "type": "image",
+   "theme": "Un appartement aussi",
+   "video": ""
+  },
+  "reel-tu-16-li": {
+   "date": "2026-11-13",
+   "type": "reel",
+   "theme": "Votre terrain est-il constructible ? Le rapport en 3 minutes",
+   "video": "TU-Reel-16.mp4"
+  },
+  "nov-m07": {
+   "date": "2026-11-13",
+   "type": "carrousel",
+   "theme": "Vrai ou faux : viabilisé",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 7,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-16": {
+   "date": "2026-11-13",
+   "type": "reel",
+   "theme": "Votre terrain est-il constructible ? Le rapport en 3 minutes",
+   "video": "TU-Reel-16.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 21,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "li-2026-11-14": {
+   "date": "2026-11-14",
+   "type": "image",
+   "theme": "Une piscine dans le jardin",
+   "video": ""
+  },
+  "reel-tu-13": {
+   "date": "2026-11-14",
+   "type": "reel",
+   "theme": "Le vendeur dit constructible : avez-vous vérifié ?",
+   "video": "TU-Reel-13.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 7,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "nov-m08": {
+   "date": "2026-11-15",
+   "type": "carrousel",
+   "theme": "Vrai ou faux : refus de permis",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 9,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-02": {
+   "date": "2026-11-15",
+   "type": "reel",
+   "theme": "Vous héritez d'un terrain : est-il constructible ?",
+   "video": "TU-Reel-02.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 8,
+    "comments_count": 1
+   },
+   "facebook": {}
+  },
+  "reel-tu-17-yt": {
+   "date": "2026-11-15",
+   "type": "reel",
+   "theme": "Le terrain de vos rêves est en zone N : ce que ça veut dire",
+   "video": "TU-Reel-17.mp4",
+   "youtube_id": "uIFPY9kcS4k"
+  },
+  "reel-tu-15-li": {
+   "date": "2026-11-16",
+   "type": "reel",
+   "theme": "Professionnels : répondez à vos clients en 3 minutes",
+   "video": "TU-Reel-15.mp4"
+  },
+  "nov-m09": {
+   "date": "2026-11-16",
+   "type": "carrousel",
+   "theme": "Agents : la question piège",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 12,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-18-yt": {
+   "date": "2026-11-16",
+   "type": "reel",
+   "theme": "Tout-à-l'égout ou fosse septique : comment savoir ?",
+   "video": "TU-Reel-18.mp4",
+   "youtube_id": "6f5JEAtDb78"
+  },
+  "reel-tu-15": {
+   "date": "2026-11-16",
+   "type": "reel",
+   "theme": "Professionnels : répondez à vos clients en 3 minutes",
+   "video": "TU-Reel-15.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 11,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-12-li": {
+   "date": "2026-11-17",
+   "type": "reel",
+   "theme": "Que contient un rapport d'urbanisme ?",
+   "video": "TU-Reel-12.mp4"
+  },
+  "li-2026-11-17": {
+   "date": "2026-11-17",
+   "type": "image",
+   "theme": "Viabilisé n'est pas constructible",
+   "video": ""
+  },
+  "reel-tu-19-yt": {
+   "date": "2026-11-17",
+   "type": "reel",
+   "theme": "Votre client demande : « je peux construire ? »",
+   "video": "TU-Reel-19.mp4",
+   "youtube_id": "fhVffDrj9yM"
+  },
+  "reel-tu-12": {
+   "date": "2026-11-17",
+   "type": "reel",
+   "theme": "Que contient un rapport d'urbanisme ?",
+   "video": "TU-Reel-12.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-04-li": {
+   "date": "2026-11-18",
+   "type": "reel",
+   "theme": "Agrandir votre maison : combien de m² reste-t-il ?",
+   "video": "TU-Reel-04.mp4"
+  },
+  "reel-demo-v5": {
+   "date": "2026-11-18",
+   "type": "reel",
+   "theme": "Ce terrain est-il constructible ? 30 min à la main, 3 min avec TerrenUrbanisme",
+   "video": "TU-Demo-v5.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 12,
+    "comments_count": 0
+   },
+   "facebook": {},
+   "youtube_id": "r24m-iUc2dw"
+  },
+  "nov-m10": {
+   "date": "2026-11-18",
+   "type": "image",
+   "theme": "Comparatif des options",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 2,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-20-yt": {
+   "date": "2026-11-18",
+   "type": "reel",
+   "theme": "Avant le compromis : 5 vérifications d'urbanisme",
+   "video": "TU-Reel-20.mp4",
+   "youtube_id": "WdCW7T4YeiY"
+  },
+  "reel-tu-04": {
+   "date": "2026-11-18",
+   "type": "reel",
+   "theme": "Agrandir votre maison : combien de m² reste-t-il ?",
+   "video": "TU-Reel-04.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-11-li": {
+   "date": "2026-11-19",
+   "type": "reel",
+   "theme": "Des rapports d'urbanisme à votre logo",
+   "video": "TU-Reel-11.mp4"
+  },
+  "li-2026-11-19": {
+   "date": "2026-11-19",
+   "type": "image",
+   "theme": "Le certificat d'urbanisme : 18 mois",
+   "video": ""
+  },
+  "pub-risques-1": {
+   "date": "2026-11-19",
+   "type": "image",
+   "theme": "« Constructible » sur l'annonce, refusé en mairie",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 6,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "reel-tu-21-yt": {
+   "date": "2026-11-19",
+   "type": "reel",
+   "theme": "Hauteur, emprise, recul : toutes les règles en une page",
+   "video": "TU-Reel-21.mp4"
+  },
+  "reel-tu-11": {
+   "date": "2026-11-19",
+   "type": "reel",
+   "theme": "Des rapports d'urbanisme à votre logo",
+   "video": "TU-Reel-11.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 4,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-20": {
+   "date": "2026-11-20",
+   "type": "reel",
+   "theme": "Incendie, inondation : votre terrain est-il exposé ?",
+   "video": "TU-Reel-07.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 6,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-21": {
+   "date": "2026-11-21",
+   "type": "reel",
+   "theme": "Le piège de l'annonce « terrain constructible »",
+   "video": "TU-Serie-01.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 7,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-22": {
+   "date": "2026-11-22",
+   "type": "carrousel",
+   "theme": "Vendeurs : vendez mieux",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 7,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-23": {
+   "date": "2026-11-23",
+   "type": "image",
+   "theme": "Vérifier coûte moins qu'un plein",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 4,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-24": {
+   "date": "2026-11-24",
+   "type": "reel",
+   "theme": "Constructible ou pas ? 3 secondes pour deviner",
+   "video": "TU-Serie-02.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 6,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-25": {
+   "date": "2026-11-25",
+   "type": "image",
+   "theme": "Agrandir sa maison",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-26": {
+   "date": "2026-11-26",
+   "type": "reel",
+   "theme": "Une piscine dans votre jardin : est-ce autorisé ?",
+   "video": "TU-Reel-03.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-27": {
+   "date": "2026-11-27",
+   "type": "carrousel",
+   "theme": "Vrai ou faux : sans PLU",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 3,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-28": {
+   "date": "2026-11-28",
+   "type": "reel",
+   "theme": "Ce terrain vu du ciel, de 1950 à aujourd'hui",
+   "video": "TU-Serie-03.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-29": {
+   "date": "2026-11-29",
+   "type": "reel",
+   "theme": "Acheter une maison : quels travaux seront possibles ?",
+   "video": "TU-Reel-09.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-11-30": {
+   "date": "2026-11-30",
+   "type": "carrousel",
+   "theme": "Construire au printemps : déposez maintenant",
+   "video": "",
+   "instagram": {
+    "media_type": "CAROUSEL_ALBUM",
+    "media_product_type": "FEED",
+    "like_count": 5,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-01": {
+   "date": "2026-12-01",
+   "type": "reel",
+   "theme": "Zones U, AU, A, N : une lettre décide si vous pouvez construire",
+   "video": "TU-Serie-04.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 2,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-03": {
+   "date": "2026-12-03",
+   "type": "reel",
+   "theme": "Diviser votre terrain pour vendre un lot : est-ce possible ?",
+   "video": "TU-Reel-05.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 4,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-04": {
+   "date": "2026-12-04",
+   "type": "image",
+   "theme": "5 pièges avant d'acheter un terrain",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 3,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-05": {
+   "date": "2026-12-05",
+   "type": "reel",
+   "theme": "3 erreurs avant d'acheter un terrain",
+   "video": "TU-Serie-05.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 3,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-06": {
+   "date": "2026-12-06",
+   "type": "image",
+   "theme": "Le cadastre et la constructibilité",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 3,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-07": {
+   "date": "2026-12-07",
+   "type": "reel",
+   "theme": "Vue mer, mais inconstructible : pourquoi ? La loi Littoral",
+   "video": "TU-Reel-06.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 2,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-08": {
+   "date": "2026-12-08",
+   "type": "reel",
+   "theme": "Ce que contient un rapport d'urbanisme complet",
+   "video": "TU-Serie-06.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 3,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-09": {
+   "date": "2026-12-09",
+   "type": "reel",
+   "theme": "Vendre un terrain : le potentiel constructible fait le prix",
+   "video": "TU-Reel-08.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 0,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-10": {
+   "date": "2026-12-10",
+   "type": "image",
+   "theme": "Délais d'instruction",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 1,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-11": {
+   "date": "2026-12-11",
+   "type": "image",
+   "theme": "Une piscine pour l'été",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 2,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-12": {
+   "date": "2026-12-12",
+   "type": "reel",
+   "theme": "Vous héritez d'un terrain : est-il constructible ?",
+   "video": "TU-Reel-02.mp4"
+  },
+  "j-2026-12-13": {
+   "date": "2026-12-13",
+   "type": "reel",
+   "theme": "Servitudes et risques : ce qui doit figurer au dossier",
+   "video": "TU-Reel-28.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 1,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-14": {
+   "date": "2026-12-14",
+   "type": "reel",
+   "theme": "Monument historique à proximité : ce qui change pour votre projet",
+   "video": "TU-Reel-01.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 1,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-15": {
+   "date": "2026-12-15",
+   "type": "reel",
+   "theme": "Terrain agricole : deviendra-t-il constructible ?",
+   "video": "TU-Reel-29.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 3,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-16": {
+   "date": "2026-12-16",
+   "type": "image",
+   "theme": "Ajouter un étage",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 1,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-17": {
+   "date": "2026-12-17",
+   "type": "reel",
+   "theme": "Ce que reçoit un agent immobilier",
+   "video": "TU-Agents-Rapport-1.mp4",
+   "instagram": {
+    "media_type": "VIDEO",
+    "media_product_type": "REELS",
+    "like_count": 1,
+    "comments_count": 0
+   },
+   "facebook": {}
+  },
+  "j-2026-12-18": {
+   "date": "2026-12-18",
+   "type": "image",
+   "theme": "Le saviez-vous : abords de monuments",
+   "video": "",
+   "instagram": {
+    "media_type": "IMAGE",
+    "media_product_type": "FEED",
+    "like_count": 0,
+    "comments_count": 0
+   },
+   "facebook": {}
+  }
+ },
+ "youtube": {
+  "uIFPY9kcS4k": {
+   "titre": "Le terrain de vos rêves est en zone N : ce que ça veut dire #Shorts",
+   "publie": "2026-11-15T17:30:58Z",
+   "viewCount": 109,
+   "likeCount": 1,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "6f5JEAtDb78": {
+   "titre": "Tout-à-l'égout ou fosse septique : comment savoir ? #Shorts",
+   "publie": "2026-11-16T17:58:27Z",
+   "viewCount": 284,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "fhVffDrj9yM": {
+   "titre": "Votre client demande : « je peux construire ? » #Shorts",
+   "publie": "2026-11-17T18:19:54Z",
+   "viewCount": 45,
+   "likeCount": 1,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "r24m-iUc2dw": {
+   "titre": "Ce terrain est-il constructible ? 30 min de recherches… ou 3 min #Shorts",
+   "publie": "2026-11-18T12:30:33Z",
+   "viewCount": 0,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "WdCW7T4YeiY": {
+   "titre": "Avant le compromis : 5 vérifications d'urbanisme #Shorts",
+   "publie": "2026-11-18T17:57:13Z",
+   "viewCount": 0,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "3BXwL8-_qVQ": {
+   "titre": "Le saviez-vous : abords de monuments #Shorts",
+   "publie": "2026-12-18T17:00:01Z",
+   "viewCount": 6,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "ZyqdwN6AYX8": {
+   "titre": "Terrain en pente : ce que dit le PLU #Shorts",
+   "publie": "2026-12-17T17:00:34Z",
+   "viewCount": 92,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "yVxjkiNIDZ4": {
+   "titre": "Ajouter un étage #Shorts",
+   "publie": "2026-12-16T17:00:00Z",
+   "viewCount": 18,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "164-WgxuUf0": {
+   "titre": "Terrain agricole : deviendra-t-il constructible ? #Shorts",
+   "publie": "2026-12-15T17:00:08Z",
+   "viewCount": 47,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "HMyY6de_v4E": {
+   "titre": "Monument historique à proximité : ce qui change pour votre projet #Shorts",
+   "publie": "2026-12-14T17:00:36Z",
+   "viewCount": 58,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "4aN3GI67DEs": {
+   "titre": "Servitudes et risques : ce qui doit figurer au dossier #Shorts",
+   "publie": "2026-12-13T17:00:23Z",
+   "viewCount": 54,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "r5Xd75F2hOQ": {
+   "titre": "Vous héritez d'un terrain : est-il constructible ? #Shorts",
+   "publie": "2026-12-12T17:00:38Z",
+   "viewCount": 53,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "RK73CL_Ogds": {
+   "titre": "Une piscine pour l'été #Shorts",
+   "publie": "2026-12-11T17:00:12Z",
+   "viewCount": 2,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "nrmpjivPKgU": {
+   "titre": "Délais d'instruction #Shorts",
+   "publie": "2026-12-10T17:00:12Z",
+   "viewCount": 29,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "XXDPnmXQ9-8": {
+   "titre": "Vendre un terrain : le potentiel constructible fait le prix #Shorts",
+   "publie": "2026-12-09T17:00:08Z",
+   "viewCount": 77,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "WPMAV3iOaXw": {
+   "titre": "Le rapport complet : voici ce que vous obtenez #Shorts",
+   "publie": "2026-12-08T17:00:06Z",
+   "viewCount": 43,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "HvQEwDMVLuE": {
+   "titre": "Vue mer, mais inconstructible : pourquoi ? La loi Littoral #Shorts",
+   "publie": "2026-12-07T17:00:09Z",
+   "viewCount": 73,
+   "likeCount": 1,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "jiyapN2-2LA": {
+   "titre": "Le cadastre et la constructibilité #Shorts",
+   "publie": "2026-12-06T17:00:31Z",
+   "viewCount": 291,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "a1IBR6gAMB8": {
+   "titre": "3 erreurs qui coûtent cher avant d'acheter un terrain #Shorts",
+   "publie": "2026-12-05T17:00:05Z",
+   "viewCount": 14,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "rJoXmkMD-Bo": {
+   "titre": "5 pièges avant d'acheter un terrain #Shorts",
+   "publie": "2026-12-04T17:00:38Z",
+   "viewCount": 139,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "UO2gIKSKadk": {
+   "titre": "Diviser votre terrain pour vendre un lot : est-ce possible ? #Shorts",
+   "publie": "2026-12-03T17:00:39Z",
+   "viewCount": 40,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "l3HAuzX7NEo": {
+   "titre": "La checklist avant d'acheter #Shorts",
+   "publie": "2026-12-02T17:00:17Z",
+   "viewCount": 56,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "bi899yMyZ-A": {
+   "titre": "Une seule lettre décide si vous pouvez construire #Shorts",
+   "publie": "2026-12-01T17:00:21Z",
+   "viewCount": 56,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "YPn1H2l2R0w": {
+   "titre": "Construire au printemps : déposez maintenant #Shorts",
+   "publie": "2026-11-30T17:00:02Z",
+   "viewCount": 36,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "FIx0Wl0QTpc": {
+   "titre": "Acheter une maison : quels travaux seront possibles ? #Shorts",
+   "publie": "2026-11-29T17:00:35Z",
+   "viewCount": 17,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "ewk_xtjStNw": {
+   "titre": "Ce terrain, de 1950 à aujourd'hui #Shorts",
+   "publie": "2026-11-28T17:00:33Z",
+   "viewCount": 184,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "boCHKiajHfg": {
+   "titre": "Vrai ou faux : sans PLU #Shorts",
+   "publie": "2026-11-27T17:00:33Z",
+   "viewCount": 79,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "6hjsJ_-HDm8": {
+   "titre": "Une piscine dans votre jardin : est-ce autorisé ? #Shorts",
+   "publie": "2026-11-26T17:00:09Z",
+   "viewCount": 5,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "EHnC9zpp9vk": {
+   "titre": "Agrandir sa maison #Shorts",
+   "publie": "2026-11-25T17:00:12Z",
+   "viewCount": 38,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "pZwk02rTV1Y": {
+   "titre": "Constructible ou pas ? Vous avez 3 secondes #Shorts",
+   "publie": "2026-11-24T17:00:31Z",
+   "viewCount": 21,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "feg98eSvsXA": {
+   "titre": "Vérifier coûte moins qu'un plein #Shorts",
+   "publie": "2026-11-23T17:00:33Z",
+   "viewCount": 81,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "qj12-Nlbg1Q": {
+   "titre": "Vendeurs : vendez mieux #Shorts",
+   "publie": "2026-11-22T17:00:12Z",
+   "viewCount": 65,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "clMlD4BHIvY": {
+   "titre": "Cette annonce peut vous coûter cher #Shorts",
+   "publie": "2026-11-21T17:00:34Z",
+   "viewCount": 122,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "ILX97J5Pu3M": {
+   "titre": "Incendie, inondation : votre terrain est-il exposé ? #Shorts",
+   "publie": "2026-11-20T17:00:00Z",
+   "viewCount": 32,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "vtIhi4k0PWo": {
+   "titre": "Hauteur, emprise, recul : toutes les règles en une page #Shorts",
+   "publie": "2026-11-19T17:00:02Z",
+   "viewCount": 113,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "YmIr2FuSJnI": {
+   "titre": "Mairies : un bouton « Analyser mon terrain » pour vos habitants #Shorts",
+   "publie": "2026-12-01T09:00:22Z",
+   "viewCount": 7,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "wGExwYcpCDw": {
+   "titre": "Monument historique à proximité : ce qui change pour votre projet #Shorts",
+   "publie": "2026-11-27T18:00:30Z",
+   "viewCount": 97,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "iVo5YmW4x-c": {
+   "titre": "Vendre un terrain : le potentiel constructible fait le prix #Shorts",
+   "publie": "2026-11-26T18:00:12Z",
+   "viewCount": 8,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "OL3hAcqlIuk": {
+   "titre": "Vue mer, mais inconstructible : pourquoi ? La loi Littoral #Shorts",
+   "publie": "2026-11-25T18:00:30Z",
+   "viewCount": 127,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "JpLsYZhOatg": {
+   "titre": "Diviser votre terrain pour vendre un lot : est-ce possible ? #Shorts",
+   "publie": "2026-11-24T18:00:07Z",
+   "viewCount": 11,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "0aGRMXeujzU": {
+   "titre": "2 heures de recherches ou 3 minutes ? #Shorts",
+   "publie": "2026-11-23T18:00:18Z",
+   "viewCount": 39,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "faqKs09lE5s": {
+   "titre": "Acheter une maison : quels travaux seront possibles ? #Shorts",
+   "publie": "2026-11-22T16:30:20Z",
+   "viewCount": 35,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "pTcez6cebow": {
+   "titre": "Une piscine dans votre jardin : est-ce autorisé ? #Shorts",
+   "publie": "2026-11-21T16:30:26Z",
+   "viewCount": 49,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "cH4gMgljMdw": {
+   "titre": "Incendie, inondation : votre terrain est-il exposé ? #Shorts",
+   "publie": "2026-11-20T18:00:18Z",
+   "viewCount": 66,
+   "likeCount": 1,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "haOV3mNHezM": {
+   "titre": "Des rapports d'urbanisme à votre logo #Shorts",
+   "publie": "2026-11-19T18:00:38Z",
+   "viewCount": 46,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "zmGAHoz2OYE": {
+   "titre": "Agrandir votre maison : combien de m² reste-t-il ? #Shorts",
+   "publie": "2026-11-18T18:00:08Z",
+   "viewCount": 103,
+   "likeCount": 1,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "6tPaXGYC_F8": {
+   "titre": "Que contient un rapport d'urbanisme ? #Shorts",
+   "publie": "2026-11-17T18:00:30Z",
+   "viewCount": 91,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "KRf_ZaRLYTA": {
+   "titre": "Professionnels : répondez à vos clients en 3 minutes #Shorts",
+   "publie": "2026-11-16T18:00:23Z",
+   "viewCount": 32,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "5l1i7Sl7ILk": {
+   "titre": "Vous héritez d'un terrain : est-il constructible ? #Shorts",
+   "publie": "2026-11-15T16:30:34Z",
+   "viewCount": 108,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  },
+  "ukvzMUU4r5o": {
+   "titre": "Le vendeur dit constructible : avez-vous vérifié ? #Shorts",
+   "publie": "2026-11-14T16:30:32Z",
+   "viewCount": 108,
+   "likeCount": 0,
+   "dislikeCount": 0,
+   "favoriteCount": 0,
+   "commentCount": 0
+  }
+ }
+}
