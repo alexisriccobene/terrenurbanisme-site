@@ -1,1 +1,2 @@
-select json_agg(json_build_object('t',table_name,'n',(xpath('/row/c/text()', query_to_xml('select count(*) c from public.'||table_name, false, true, '')))[1]::text)) from information_schema.tables where table_schema='public' and (table_name ilike '%cache%' or table_name ilike '%regl%' or table_name ilike '%lecture%' or table_name ilike '%ia%');
+select json_build_object('cols',(select json_agg(column_name) from information_schema.columns where table_name='analyses_reglement'),
+ 'ex',(select json_agg(x) from (select * from analyses_reglement order by random() limit 2) x));
