@@ -1,0 +1,46 @@
+name: Ventes DVF de l'année en cours
+# Le fichier brut de la DGFiP (semestre publié) est géolocalisé et rangé par commune dans le stockage (dossier dvf/<année>/),
+# en attendant la version géolocalisée d'Etalab. À relancer à chaque publication (avril et octobre).
+on:
+  workflow_dispatch:
+    inputs:
+      ressource: { required: true, default: "432a32f6-578a-4e00-96c3-332d6f123f5b" }
+      annee: { required: true, default: "2026" }
+permissions:
+  contents: read
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    outputs:
+      deps: ${{ steps.p.outputs.deps }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/scripts }
+      - id: p
+        run: |
+          set -e
+          curl -sSL --fail --retry 4 -A "TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)" -o brut "https://www.data.gouv.fr/fr/datasets/r/${{ inputs.ressource }}"
+          ls -la brut; if file brut | grep -qi zip; then unzip -p brut > brut.txt; else mv brut brut.txt; fi
+          head -c 600 brut.txt; echo
+          python3 .github/scripts/dvf_annee.py prep brut.txt parts
+          echo "deps=$(cat parts/_deps.json)" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: parts, path: parts, retention-days: 2 }
+  dep:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        dep: ${{ fromJSON(needs.prep.outputs.deps) }}
+    env:
+      SUPABASE_URL: https://nmoigruxnhsidrhqtzid.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/scripts }
+      - uses: actions/download-artifact@v4
+        with: { name: parts, path: parts }
+      - run: pip install -q ijson && python3 .github/scripts/dvf_annee.py dep "${{ matrix.dep }}" parts "${{ inputs.annee }}"
