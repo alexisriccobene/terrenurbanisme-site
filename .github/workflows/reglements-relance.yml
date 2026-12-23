@@ -3,6 +3,8 @@ name: Relance des règlements volumineux
 on:
   schedule: [{ cron: "23 3 * * *" }]
   workflow_dispatch:
+    inputs:
+      manuel: { required: false, default: "" }
 permissions:
   contents: read
 concurrency: { group: reglements-relance, cancel-in-progress: false }
@@ -14,6 +16,7 @@ jobs:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       TU_ADMIN_KEY: ${{ secrets.TU_ADMIN_KEY }}
       REF: nmoigruxnhsidrhqtzid
+      MANUEL: ${{ inputs.manuel }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: .github/scripts }
@@ -25,12 +28,22 @@ jobs:
           req = urllib.request.Request('https://api.supabase.com/v1/projects/%s/database/query' % os.environ['REF'], data=json.dumps({'query': q}).encode(),
                 headers={'Authorization': 'Bearer ' + os.environ['SUPABASE_ACCESS_TOKEN'], 'Content-Type': 'application/json', 'User-Agent': 'TerrenUrbanisme'}, method='POST')
           rows = json.loads(urllib.request.urlopen(req, timeout=60).read())
+          # Relecture ciblée (liste JSON [{url, zone, doc_key}]) : remplace la liste automatique
+          if os.environ.get('MANUEL'): rows = [{'doc_key': m['doc_key'], 'zone': m['zone'], 'analysis': {'url': m['url']}} for m in json.loads(os.environ['MANUEL'])]
+          def miroir(k):
+              # Règlement publié sur le site d'une collectivité : copie officielle sur data.geopf.fr (Géoportail de l'urbanisme)
+              fn = k.split('/')[-1]; code = fn.split('_')[0]
+              try:
+                  d = json.loads(urllib.request.urlopen(urllib.request.Request('https://apicarto.ign.fr/api/gpu/document?partition=DU_' + code, headers={'User-Agent': 'TerrenUrbanisme'}), timeout=60).read())
+                  f = (d.get('features') or [None])[0]
+                  return f and 'https://data.geopf.fr/annexes/gpu/documents/DU_%s/%s/%s' % (code, f['properties']['gpu_doc_id'], fn)
+              except Exception as e: print('miroir', k, repr(e)[:120]); return None
           print('règlements à relire :', len(rows))
           ok = ko = 0
           for r in rows:
               a = r['analysis'] or {}; k = r['doc_key']; z = r['zone'].split('|')[0]
-              if re.search(r'X{4,}|A{4,}', z): print('zone non valide ignorée', z); continue
-              url = a.get('url') or ('https://data.geopf.fr/annexes/gpu/documents/' + k if k.startswith('DU_') else 'https://%s.supabase.co/storage/v1/object/public/%s' % (os.environ['REF'], k) if k.startswith('reglements/') else None)
+              url = a.get('url') or ('https://data.geopf.fr/annexes/gpu/documents/' + k if k.startswith('DU_') else 'https://%s.supabase.co/storage/v1/object/public/%s' % (os.environ['REF'], k) if k.startswith('reglements/') else miroir(k))
+              if url and not re.match(r'^https://(data\.geopf\.fr/|%s\.supabase\.co/)' % os.environ['REF'], url): url = miroir(k)
               if not url: print('adresse inconnue (sera mémorisée au prochain rapport)', k); continue
               env = dict(os.environ, PAYLOAD=json.dumps({'url': url, 'zone': z, 'typeLabel': a.get('typeLabel', ''), 'commune': a.get('commune', ''), 'doc_key': k}))
               try: rc = subprocess.run(['python3', '.github/scripts/reglement.py'], env=env, timeout=1800).returncode

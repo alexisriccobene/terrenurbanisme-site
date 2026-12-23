@@ -41,7 +41,10 @@ n = len(pages); print('pages', n)
 # Codes candidats : la zone exacte, puis la zone sans indice (UBb5 -> UBb), puis la zone mère (UBb -> UB)
 # (UCM2.1.1 -> UCM2.1 -> UCM2 -> UCM ; UCe3-p -> UCe3 -> UCe -> UC)
 cands = [zone]
-z = zone
+# PLUi à codes composites (UEXXXXXX, NpAAAAAA, AAAAAAA) : la zone réelle est le début du code
+zb = re.sub(r'(?<=.)(X{2,}|A{3,}).*$', '', zone)
+if zb and zb != zone: cands.append(zb)
+z = zb if zb else zone
 while True:
     nz = re.sub(r'[-_. ][A-Za-z0-9]*$', '', z) if re.search(r'[-_. ]', z) else re.sub(r'([0-9]+|[a-z]+)$', '', z)
     if not nz or nz == z: break
