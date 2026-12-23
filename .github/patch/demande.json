@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"rapport_rate.py","demande":"rapport raté : nouvel essai, client prévenu, crédit restitué ou offert"}
+{"fonction":"stripe-webhook","script":"dvf_annee.py","demande":"DVF : année en cours incluse"}
