@@ -25,7 +25,12 @@ def post(op, body, timeout=300):
         print('essai', k + 1, op, last); time.sleep(10 * (k + 1))
     fail('appel ' + op + ' en échec : ' + str(last))
 
-rc = subprocess.run(['curl', '-sSL', '--fail', '--proto', '=https', '--proto-redir', '=https', '--max-filesize', '1677721600', '--retry', '3', '-A', 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)', '-o', 'r.pdf', url]).returncode
+# HTTP/1.1 : les gros fichiers de data.geopf.fr coupent souvent en HTTP/2 (curl 92)
+rc = 1
+for essai in range(4):
+    rc = subprocess.run(['curl', '-sSL', '--fail', '--http1.1', '--proto', '=https', '--proto-redir', '=https', '--max-filesize', '1677721600', '--retry', '4', '--retry-all-errors', '--retry-delay', '5', '--connect-timeout', '30', '-A', 'TerrenUrbanisme/1.0 (contact@terrenurbanisme.com)', '-o', 'r.pdf', url]).returncode
+    if not rc: break
+    print('téléchargement, essai', essai + 1, 'curl', rc); time.sleep(20 * (essai + 1))
 if rc: fail('téléchargement du règlement impossible (curl %d)' % rc)
 print('taille', os.path.getsize('r.pdf'))
 if subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', 'r.pdf', 'r.txt']).returncode: fail('PDF illisible (taille %d octets)' % os.path.getsize('r.pdf'))
@@ -34,9 +39,17 @@ if pages and not pages[-1].strip(): pages = pages[:-1]
 n = len(pages); print('pages', n)
 
 # Codes candidats : la zone exacte, puis la zone sans indice (UBb5 -> UBb), puis la zone mère (UBb -> UB)
+# (UCM2.1.1 -> UCM2.1 -> UCM2 -> UCM ; UCe3-p -> UCe3 -> UCe -> UC)
 cands = [zone]
-for c in (re.sub(r'[0-9]+$', '', zone), (re.match(r'^[A-Z]+', zone) or [''])[0]):
-    if c and c not in cands and (len(c) >= 2 or c == zone): cands.append(c)
+z = zone
+while True:
+    nz = re.sub(r'[-_. ][A-Za-z0-9]*$', '', z) if re.search(r'[-_. ]', z) else re.sub(r'([0-9]+|[a-z]+)$', '', z)
+    if not nz or nz == z: break
+    z = nz.rstrip('-_. ')
+    if len(z) >= 2 and z not in cands: cands.append(z)
+m0 = (re.match(r'^[A-Z]+', zone) or [''])[0]
+if m0 and m0 not in cands: cands.append(m0)
+print('codes essayés', cands)
 toc = '\n\n'.join('[Page %d]\n%s' % (i + 1, re.sub(r'[ \t]+', ' ', pages[i]).strip()) for i in range(min(n, 45)))
 want, loc = [], {}
 for cz in cands:

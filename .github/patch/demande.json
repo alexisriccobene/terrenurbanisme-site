@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"cout_ia.py","demande":"mesure du coût IA par rapport (2 appels)"}
+{"fonction":"stripe-webhook","script":"reglement_url.py","demande":"mémorisation de l adresse des gros règlements"}
