@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"reglement_url.py","demande":"mémorisation de l adresse des gros règlements"}
+{"fonction":"stripe-webhook","script":"rapport_rate.py","demande":"rapport raté : nouvel essai, client prévenu, crédit restitué ou offert"}
