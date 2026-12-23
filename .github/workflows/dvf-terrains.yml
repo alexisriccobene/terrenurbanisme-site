@@ -1,0 +1,21 @@
+name: Prix des terrains (DVF)
+on:
+  schedule:
+    - cron: '0 5 25 4,10 *'
+    - cron: '0 5 15 5,11 *'
+  workflow_dispatch:
+    inputs:
+      deps: { default: '2A,2B' }
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      REF: nmoigruxnhsidrhqtzid
+      DEPS: ${{ github.event.inputs.deps || 'TOUS' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/dvf_terrains.py
