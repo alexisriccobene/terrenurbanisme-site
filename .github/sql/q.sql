@@ -1,1 +1,1 @@
-select left(pg_get_functiondef('public.crediter'::regproc), 1500) d;
+select json_agg(json_build_object('z',zone,'m',model,'p',pages,'zt',analysis->'zone_trouvee','car',left(analysis->>'caractere',220),'ch',analysis->'chiffres')) from analyses_reglement where created_at > now() - interval '40 minutes';
