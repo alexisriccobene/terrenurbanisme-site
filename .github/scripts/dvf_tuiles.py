@@ -37,10 +37,16 @@ def main(dep, annees):
             for row in csv.DictReader(io.StringIO(gzip.decompress(b).decode('utf-8', 'replace'))): add(row); n += 1
             print(dep, y, 'geo-dvf', n); ok_years.append(y); continue
         # Année pas encore publiée par Etalab : fichiers communaux préparés par TerrenUrbanisme
-        req = urllib.request.Request('%s/storage/v1/object/list/dvf' % U, data=json.dumps({'prefix': str(y), 'limit': 100000, 'offset': 0}).encode(), method='POST',
-              headers={'Authorization': 'Bearer ' + K, 'apikey': K, 'Content-Type': 'application/json'})
-        try: names = [o['name'] for o in json.loads(urllib.request.urlopen(req, timeout=120).read()) if o.get('name', '').endswith('.csv')]
-        except Exception as e: print(dep, y, 'liste', repr(e)[:120]); names = []
+        # Liste paginée (1 000 noms au plus par page), filtrée sur le département
+        names, off = [], 0
+        while True:
+            req = urllib.request.Request('%s/storage/v1/object/list/dvf' % U, data=json.dumps({'prefix': str(y), 'search': dep, 'limit': 1000, 'offset': off, 'sortBy': {'column': 'name', 'order': 'asc'}}).encode(), method='POST',
+                  headers={'Authorization': 'Bearer ' + K, 'apikey': K, 'Content-Type': 'application/json'})
+            try: page = json.loads(urllib.request.urlopen(req, timeout=120).read())
+            except Exception as e: print(dep, y, 'liste', repr(e)[:120]); break
+            names += [o['name'] for o in page if o.get('name', '').endswith('.csv')]
+            if len(page) < 1000: break
+            off += 1000
         names = [x for x in names if x.startswith(dep) and len(x) == 9]
         def one(nm):
             d = get('%s/storage/v1/object/public/dvf/%s/%s' % (U, y, nm), 60)
