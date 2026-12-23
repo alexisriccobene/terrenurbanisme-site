@@ -1,1 +1,1 @@
-select json_build_object('aucun',(select json_agg(insee) from (select insee from terrains_passes where statut='aucun' order by random() limit 3) a),'sz',(select json_agg(insee) from (select insee from terrains_passes where statut='sans_zonage' order by random() limit 3) b));
+select json_agg(json_build_object('id',jobid,'nom',jobname,'cron',schedule,'actif',active,'cmd',left(command,120))) from cron.job;
