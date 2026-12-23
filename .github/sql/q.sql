@@ -1,2 +1,2 @@
-update analyses_reglement set model = 'absent', analysis = analysis || '{"absent_du_fichier": true, "at": 9000000000000}'::jsonb
-where doc_key like 'reglements/DU_200093201/%' and model = 'aucun' and zone in ('UOP3|v2','UCM1.1.1|v2','UCH|v2','UCM2.1.1|v2') returning zone;
+update analyses_reglement set model = 'obsolete', analysis = analysis || '{"version_remplacee": true, "at": 9000000000000}'::jsonb
+where model = 'aucun' and (doc_key = 'PLU/REGLEMENTS/56121_reglement_20260715.pdf' or doc_key like 'DU_200058014/2e018aad7e25effb980f4d34d2d7829c/%') returning doc_key, zone;
