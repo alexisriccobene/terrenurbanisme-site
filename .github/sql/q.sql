@@ -1,1 +1,1 @@
-select json_agg(json_build_object('t',to_char(cree_le,'HH24:MI:SS'),'m',modele,'in',entree,'out',sortie,'cr',cache_lu,'cw',cache_ecrit) order by cree_le) from ia_usage;
+select json_agg(json_build_object('t',table_name,'n',(xpath('/row/c/text()', query_to_xml('select count(*) c from public.'||table_name, false, true, '')))[1]::text)) from information_schema.tables where table_schema='public' and (table_name ilike '%cache%' or table_name ilike '%regl%' or table_name ilike '%lecture%' or table_name ilike '%ia%');
