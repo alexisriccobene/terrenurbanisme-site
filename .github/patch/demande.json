@@ -1,1 +1,1 @@
-{"fonction":"stripe-webhook","script":"terrains_sans2.py","demande":"achat terrains commune sans terrain"}
+{"fonction":"stripe-webhook","script":"cout_ia.py","demande":"mesure du coût IA par rapport"}
