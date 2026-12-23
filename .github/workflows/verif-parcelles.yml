@@ -1,0 +1,25 @@
+name: Vérifier des parcelles
+# Pour chaque parcelle (insee:section:numero), donne la surface, les zones du PLU qui la touchent et le document d'urbanisme.
+on:
+  workflow_dispatch:
+    inputs:
+      parcelles: { description: "insee:section:numero séparés par des espaces", required: true }
+permissions:
+  contents: read
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { P: "${{ inputs.parcelles }}" }
+        run: |
+          for p in $P; do
+            IFS=: read -r i s n <<< "$p"; [[ "$i$s$n" =~ ^[0-9A-Za-z]+$ ]] || continue
+            echo "=== $p"
+            g=$(curl -s "https://apicarto.ign.fr/api/cadastre/parcelle?code_insee=$i&section=$s&numero=$(printf %04d $n)")
+            echo "$g" | jq -c '.features[0].properties|{contenance}'
+            geom=$(echo "$g" | jq -c '.features[0].geometry' | jq -sRr @uri)
+            echo ZONES; curl -s "https://apicarto.ign.fr/api/gpu/zone-urba?geom=$geom" | jq -c '.features[]|.properties|{libelle,libelong,typezone,partition,datvalid}'
+            echo DOC; curl -s "https://apicarto.ign.fr/api/gpu/document?geom=$geom" | jq -c '.features[]|.properties|{du_type,etat,grid_title,partition}' | head -3
+            echo SECTEUR_CC; curl -s "https://apicarto.ign.fr/api/gpu/secteur-cc?geom=$geom" | jq -c '.features[]|.properties|{libelle,typesect}' | head -3
+          done
+          echo COMMUNE; curl -s "https://apicarto.ign.fr/api/gpu/municipality?insee=2A247" | jq -c '.features[]|.properties' | head -3
