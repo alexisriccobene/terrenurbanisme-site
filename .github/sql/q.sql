@@ -1,1 +1,1 @@
-select json_agg(json_build_object('z',zone,'m',model,'p',pages,'zt',analysis->'zone_trouvee','car',left(analysis->>'caractere',220),'ch',analysis->'chiffres')) from analyses_reglement where created_at > now() - interval '40 minutes';
+select json_agg(json_build_object('k',right(doc_key,60),'z',zone,'m',model,'p',pages)) from analyses_reglement where doc_key like 'reglements/DU_200093201/%' and zone in ('UOP3|v2','UCM1.1.1|v2','UCH|v2','UCM2.1.1|v2');
