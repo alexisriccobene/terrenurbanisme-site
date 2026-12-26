@@ -40,6 +40,7 @@ jobs:
               try: j = json.load(open(f))
               except Exception: continue
               a = j['audits']; n = os.path.basename(f)
+              if 'numericValue' not in a.get('largest-contentful-paint', {}): print('mesure ratée', n, (j.get('runtimeError') or {}).get('code')); continue
               tp = collections.Counter()
               for it in (a.get('third-party-summary', {}).get('details') or {}).get('items', []) or []:
                   tp[(it.get('entity') if isinstance(it.get('entity'), str) else (it.get('entity') or {}).get('text', '?'))] += round(it.get('blockingTime', 0))
