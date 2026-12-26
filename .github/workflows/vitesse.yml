@@ -6,7 +6,7 @@ on:
       base: { required: true, default: "https://terrenurbanisme.com" }
       tag: { required: true, default: "avant" }
 permissions:
-  contents: write
+  contents: read
 jobs:
   m:
     runs-on: ubuntu-latest
@@ -48,12 +48,16 @@ jobs:
                  'TBT': round(a['total-blocking-time']['numericValue']), 'CLS': round(a['cumulative-layout-shift']['numericValue'], 3),
                  'SI': a['speed-index']['numericValue'] / 1000, 'poids_ko': round(a['total-byte-weight']['numericValue'] / 1024),
                  'tiers_ms': dict(tp.most_common(4)),
+                 'lcp_el': str(((a.get('largest-contentful-paint-element', {}).get('details') or {}).get('items') or [{}])[0])[:260],
+                 'bloquants': [x.get('url', '')[-60:] for x in ((a.get('render-blocking-resources', {}).get('details') or {}).get('items') or [])],
+                 'images': [(x.get('url', '')[-50:], round(x.get('wastedBytes', 0) / 1024)) for x in ((a.get('modern-image-formats', {}).get('details') or {}).get('items') or [])][:4],
+                 'js_inutile': [(x.get('url', '')[-40:], round(x.get('wastedBytes', 0) / 1024)) for x in ((a.get('unused-javascript', {}).get('details') or {}).get('items') or [])][:4],
                  'pistes': [(x, round((a[x].get('details') or {}).get('overallSavingsMs', 0))) for x in ('render-blocking-resources', 'unused-javascript', 'unused-css-rules', 'uses-optimized-images', 'modern-image-formats', 'offscreen-images', 'font-display', 'uses-text-compression', 'uses-long-cache-ttl', 'bootup-time', 'mainthread-work-breakdown', 'lcp-lazy-loaded', 'prioritize-lcp-image') if x in a and a[x].get('score') is not None and a[x]['score'] < 0.9]})
           for r in rows: print(json.dumps(r, ensure_ascii=False))
           json.dump(rows, open('out/resume.json', 'w'), ensure_ascii=False, indent=1)
           PY
-      - run: |
-          git config user.name "TerrenUrbanisme" && git config user.email "contact@terrenurbanisme.com"
-          git fetch -q origin tests-rapports && git checkout -q tests-rapports
-          mkdir -p vitesse/${{ inputs.tag }} && cp out/resume.json out/curl.txt vitesse/${{ inputs.tag }}/ && for f in out/*.json; do [ "$f" = out/resume.json ] || gzip -c "$f" > vitesse/${{ inputs.tag }}/$(basename $f).gz; done
-          git add vitesse && git commit -qm "Mesure de vitesse ${{ inputs.tag }}" && git push -q origin tests-rapports
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vitesse-${{ inputs.tag }}
+          path: out
+          retention-days: 14
