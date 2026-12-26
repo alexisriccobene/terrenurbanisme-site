@@ -1,0 +1,59 @@
+name: Mesure de vitesse du site
+# Mesure seule (aucune modification) : temps réels (curl) et Lighthouse ordinateur + mobile sur les pages principales.
+on:
+  workflow_dispatch:
+    inputs:
+      base: { required: true, default: "https://terrenurbanisme.com" }
+      tag: { required: true, default: "avant" }
+permissions:
+  contents: write
+jobs:
+  m:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/scripts }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i -g lighthouse@12.6.1 >/dev/null 2>&1 && lighthouse --version
+      - run: |
+          set +e
+          B="${{ inputs.base }}"
+          PAGES="/ /trouver-mon-terrain.html /que-puis-je-construire-sur-mon-terrain.html /tarifs.html /agences-immobilieres.html /exemple.html /urbanisme/31/toulouse/ /plu/porto-vecchio/ /guides/ /blog/carte-communale-construire.html"
+          mkdir -p out
+          for p in $PAGES; do
+            n=$(echo "$p" | tr '/.' '__')
+            # Temps réel : 1re visite (cache du CDN contourné) puis page en cache, 3 essais chacun
+            for k in 1 2 3; do curl -s -o /dev/null -H 'Cache-Control: no-cache' -w "$p sanscache ttfb=%{time_starttransfer} total=%{time_total} taille=%{size_download}\n" "$B$p?nc=$RANDOM$k" >> out/curl.txt; done
+            for k in 1 2 3; do curl -s -o /dev/null -w "$p cache ttfb=%{time_starttransfer} total=%{time_total} taille=%{size_download}\n" "$B$p" >> out/curl.txt; done
+            for f in mobile desktop; do
+              if [ $f = desktop ]; then X="--preset=desktop"; else X="--form-factor=mobile"; fi
+              lighthouse "$B$p" $X --only-categories=performance --output=json --output-path=out/$n.$f.json --chrome-flags="--headless=new --no-sandbox" --quiet >/dev/null 2>&1
+            done
+          done
+          cat out/curl.txt
+          python3 - <<'PY'
+          import json, glob, os, collections
+          rows = []
+          for f in sorted(glob.glob('out/*.json')):
+              try: j = json.load(open(f))
+              except Exception: continue
+              a = j['audits']; n = os.path.basename(f)
+              tp = collections.Counter()
+              for it in (a.get('third-party-summary', {}).get('details') or {}).get('items', []) or []:
+                  tp[(it.get('entity') if isinstance(it.get('entity'), str) else (it.get('entity') or {}).get('text', '?'))] += round(it.get('blockingTime', 0))
+              rows.append({'page': n, 'score': round((j['categories']['performance']['score'] or 0) * 100),
+                 'FCP': a['first-contentful-paint']['numericValue'] / 1000, 'LCP': a['largest-contentful-paint']['numericValue'] / 1000,
+                 'TBT': round(a['total-blocking-time']['numericValue']), 'CLS': round(a['cumulative-layout-shift']['numericValue'], 3),
+                 'SI': a['speed-index']['numericValue'] / 1000, 'poids_ko': round(a['total-byte-weight']['numericValue'] / 1024),
+                 'tiers_ms': dict(tp.most_common(4)),
+                 'pistes': [(x, round((a[x].get('details') or {}).get('overallSavingsMs', 0))) for x in ('render-blocking-resources', 'unused-javascript', 'unused-css-rules', 'uses-optimized-images', 'modern-image-formats', 'offscreen-images', 'font-display', 'uses-text-compression', 'uses-long-cache-ttl', 'bootup-time', 'mainthread-work-breakdown', 'lcp-lazy-loaded', 'prioritize-lcp-image') if x in a and a[x].get('score') is not None and a[x]['score'] < 0.9]})
+          for r in rows: print(json.dumps(r, ensure_ascii=False))
+          json.dump(rows, open('out/resume.json', 'w'), ensure_ascii=False, indent=1)
+          PY
+      - run: |
+          git config user.name "TerrenUrbanisme" && git config user.email "contact@terrenurbanisme.com"
+          git fetch -q origin tests-rapports && git checkout -q tests-rapports
+          mkdir -p vitesse/${{ inputs.tag }} && cp out/resume.json out/curl.txt vitesse/${{ inputs.tag }}/ && for f in out/*.json; do [ "$f" = out/resume.json ] || gzip -c "$f" > vitesse/${{ inputs.tag }}/$(basename $f).gz; done
+          git add vitesse && git commit -qm "Mesure de vitesse ${{ inputs.tag }}" && git push -q origin tests-rapports
