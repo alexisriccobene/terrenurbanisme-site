@@ -1,0 +1,45 @@
+name: Vitesse avant / après (sans mise en ligne)
+# Compare la version en ligne (main) et une branche de travail, servies localement : Lighthouse mobile + captures d'écran comparées pixel à pixel.
+on:
+  workflow_dispatch:
+    inputs:
+      branche: { required: true, default: "vitesse" }
+      pages: { required: true, default: "/blog/carte-communale-construire.html /guides/abri-de-jardin-autorisation.html /blog/zone-au-a-urbaniser.html" }
+permissions:
+  contents: read
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, path: avant }
+      - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.branche }}", path: apres }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm i -g lighthouse@12.6.1 http-server@14.1.1 >/dev/null 2>&1; sudo apt-get install -y -q imagemagick >/dev/null 2>&1; true
+      - run: |
+          set +e
+          (cd avant && http-server -p 8081 -s -c-1 &) ; (cd apres && http-server -p 8082 -s -c-1 &) ; sleep 3
+          CH=$(ls ~/.cache/ms-playwright/*/chrome-linux/chrome 2>/dev/null | head -1); [ -z "$CH" ] && CH=$(which google-chrome || which chromium)
+          for p in ${{ inputs.pages }}; do
+            n=$(echo "$p" | tr '/.' '__')
+            for v in 8081 8082; do
+              for k in 1 2 3; do
+                lighthouse "http://localhost:$v$p" --form-factor=mobile --only-categories=performance --output=json --output-path=/tmp/$n.$v.$k.json --chrome-flags="--headless=new --no-sandbox" --quiet >/dev/null 2>&1
+              done
+              for w in 412x2400 1440x2400; do "$CH" --headless=new --no-sandbox --hide-scrollbars --window-size=${w/x/,} --virtual-time-budget=8000 --screenshot=/tmp/$n.$v.$w.png "http://localhost:$v$p" >/dev/null 2>&1; done
+            done
+            for w in 412x2400 1440x2400; do echo "$p $w différence de pixels : $(compare -metric AE -fuzz 2% /tmp/$n.8081.$w.png /tmp/$n.8082.$w.png null: 2>&1)"; done
+            python3 - "$n" <<'PY'
+          import json, sys, statistics
+          n = sys.argv[1]
+          for v, lab in (('8081', 'avant'), ('8082', 'après')):
+              L = []; W = []
+              for k in (1, 2, 3):
+                  try: j = json.load(open('/tmp/%s.%s.%d.json' % (n, v, k))); L.append(j['audits']['largest-contentful-paint']['numericValue']); W.append(j['audits']['total-byte-weight']['numericValue'])
+                  except Exception: pass
+              if L: print(n, lab, 'LCP mobile médian %.2f s' % (statistics.median(L) / 1000), 'poids %d ko' % (statistics.median(W) / 1024))
+          PY
+          done
