@@ -19,7 +19,7 @@ jobs:
           set -e
           mkdir -p d observatoire
           IFS=, read -ra DEPS <<< "${{ inputs.deps }}"
-          for an in 2021 2022 2023 2024 2025; do for d in "${DEPS[@]}"; do
+          for an in 2020 2021 2022 2023 2024 2025; do for d in "${DEPS[@]}"; do
             curl -sSL --fail --retry 4 -A "TerrenUrbanisme/1.0" -o "d/$an-$d.csv.gz" "https://files.data.gouv.fr/geo-dvf/latest/csv/$an/departements/$d.csv.gz" || echo "absent $an $d"
           done; done
           curl -sSL --fail --retry 4 -A "TerrenUrbanisme/1.0" -o brut "https://www.data.gouv.fr/fr/datasets/r/${{ inputs.ressource2026 }}"

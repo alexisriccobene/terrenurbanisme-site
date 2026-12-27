@@ -61,24 +61,29 @@ def resume(v):
 def main():
     dossier, sortie, deps = sys.argv[1], sys.argv[2], sys.argv[3].split(',')
     toutes = []
-    for an in range(2021, 2026):
+    for an in range(2020, 2026):
         for d in deps:
             p = os.path.join(dossier, '%s-%s.csv.gz' % (an, d))
             if os.path.exists(p): toutes += ventes_terrains(lire_geo(p))
     b = os.path.join(dossier, 'brut2026.txt')
     if os.path.exists(b): toutes += ventes_terrains(lire_brut(b, set(deps)))
     res = {'source': 'DVF (DGFiP), ventes de terrains à bâtir seuls, prix entre 5 et 3 000 €/m², surface 100 à 20 000 m²', 'deps': {}}
-    for d in deps:
-        v = [x for x in toutes if x['insee'].startswith(d)]
+    for d in deps + ['ensemble']:
+        v = [x for x in toutes if d == 'ensemble' or x['insee'].startswith(d)]
         par_an = {an: resume([x for x in v if x['date'][:4] == str(an)]) for an in range(2021, 2027)}
         s1 = {an: resume([x for x in v if x['date'][:4] == str(an) and x['date'][5:7] <= '06']) for an in range(2021, 2027)}
-        com = defaultdict(list)
+        com = defaultdict(list); noms = {}
         for x in v:
-            if x['date'] >= '2025-07-01': com[(x['insee'], x['commune'])].append(x)
-        communes = sorted(({'insee': k[0], 'commune': k[1], **resume(w)} for k, w in com.items() if len(w) >= 5), key=lambda c: -c['pm2_median'])
+            n = x['commune']
+            if n and (x['insee'] not in noms or (noms[x['insee']].isupper() and not n.isupper())): noms[x['insee']] = n
+            if x['date'] >= '2025-07-01': com[x['insee']].append(x)
+        communes = sorted(({'insee': k, 'commune': noms.get(k, k), **resume(w)} for k, w in com.items() if len(w) >= 5), key=lambda c: -c['pm2_median'])
+        glis = {'12m_2025_07_2026_06': resume([x for x in v if '2025-07-01' <= x['date'] <= '2026-06-30']),
+                '12m_2024_07_2025_06': resume([x for x in v if '2024-07-01' <= x['date'] <= '2025-06-30']),
+                '12m_2020_07_2021_06': resume([x for x in v if '2020-07-01' <= x['date'] <= '2021-06-30'])}
         der = max((x['date'] for x in v), default='')
-        res['deps'][d] = {'par_annee': par_an, 'premier_semestre': s1, 'communes_12_mois': communes, 'derniere_vente': der}
+        res['deps'][d] = {'glissant': glis, 'par_annee': par_an, 'premier_semestre': s1, 'communes_12_mois': communes, 'derniere_vente': der}
     json.dump(res, open(sortie, 'w'), ensure_ascii=False, indent=1)
-    print(json.dumps({d: {'2025': res['deps'][d]['par_annee'][2025], 'S1': res['deps'][d]['premier_semestre']} for d in deps}, ensure_ascii=False))
+    print(json.dumps({d: res['deps'][d]['glissant'] for d in res['deps']}, ensure_ascii=False))
 
 main()
