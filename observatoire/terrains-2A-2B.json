@@ -2,6 +2,26 @@
  "source": "DVF (DGFiP), ventes de terrains à bâtir seuls, prix entre 5 et 3 000 €/m², surface 100 à 20 000 m²",
  "deps": {
   "2A": {
+   "glissant": {
+    "12m_2025_07_2026_06": {
+     "n": 68,
+     "pm2_median": 255,
+     "prix_median": 312900.0,
+     "surface_mediane": 1475
+    },
+    "12m_2024_07_2025_06": {
+     "n": 64,
+     "pm2_median": 152,
+     "prix_median": 195000.0,
+     "surface_mediane": 1201
+    },
+    "12m_2020_07_2021_06": {
+     "n": 46,
+     "pm2_median": 108,
+     "prix_median": 166000.0,
+     "surface_mediane": 1651
+    }
+   },
    "par_annee": {
     "2021": {
      "n": 110,
@@ -80,33 +100,69 @@
    },
    "communes_12_mois": [
     {
+     "insee": "2A362",
+     "commune": "Zonza",
+     "n": 6,
+     "pm2_median": 685,
+     "prix_median": 1300000.0,
+     "surface_mediane": 1580
+    },
+    {
+     "insee": "2A004",
+     "commune": "Ajaccio",
+     "n": 5,
+     "pm2_median": 497,
+     "prix_median": 300000.0,
+     "surface_mediane": 1003
+    },
+    {
      "insee": "2A247",
      "commune": "Porto-Vecchio",
-     "n": 8,
-     "pm2_median": 353,
+     "n": 11,
+     "pm2_median": 350,
      "prix_median": 210000.0,
-     "surface_mediane": 657
+     "surface_mediane": 1300
     },
     {
      "insee": "2A139",
      "commune": "Lecci",
-     "n": 5,
-     "pm2_median": 116,
-     "prix_median": 91000.0,
-     "surface_mediane": 788
+     "n": 9,
+     "pm2_median": 146,
+     "prix_median": 447700.0,
+     "surface_mediane": 872
     },
     {
      "insee": "2A130",
-     "commune": "GROSSETO-PRUGNA",
-     "n": 5,
-     "pm2_median": 10,
-     "prix_median": 31200.0,
-     "surface_mediane": 2743
+     "commune": "Grosseto-Prugna",
+     "n": 8,
+     "pm2_median": 129,
+     "prix_median": 370000.0,
+     "surface_mediane": 2742
     }
    ],
    "derniere_vente": "2026-06-23"
   },
   "2B": {
+   "glissant": {
+    "12m_2025_07_2026_06": {
+     "n": 249,
+     "pm2_median": 120,
+     "prix_median": 102000.0,
+     "surface_mediane": 879
+    },
+    "12m_2024_07_2025_06": {
+     "n": 205,
+     "pm2_median": 120,
+     "prix_median": 92000.0,
+     "surface_mediane": 875
+    },
+    "12m_2020_07_2021_06": {
+     "n": 115,
+     "pm2_median": 70,
+     "prix_median": 81400.0,
+     "surface_mediane": 1233
+    }
+   },
    "par_annee": {
     "2021": {
      "n": 224,
@@ -195,14 +251,14 @@
     {
      "insee": "2B168",
      "commune": "Monticello",
-     "n": 5,
-     "pm2_median": 347,
+     "n": 7,
+     "pm2_median": 246,
      "prix_median": 215000.0,
      "surface_mediane": 712
     },
     {
      "insee": "2B286",
-     "commune": "SORBO-OCAGNANO",
+     "commune": "Sorbo-Ocagnano",
      "n": 8,
      "pm2_median": 237,
      "prix_median": 235000.0,
@@ -210,128 +266,120 @@
     },
     {
      "insee": "2B148",
-     "commune": "LUCCIANA",
-     "n": 10,
-     "pm2_median": 211,
-     "prix_median": 131500.0,
-     "surface_mediane": 676
+     "commune": "Lucciana",
+     "n": 13,
+     "pm2_median": 236,
+     "prix_median": 135000.0,
+     "surface_mediane": 683
     },
     {
      "insee": "2B207",
      "commune": "Penta-di-Casinca",
-     "n": 8,
+     "n": 16,
      "pm2_median": 170,
-     "prix_median": 85000.0,
-     "surface_mediane": 643
+     "prix_median": 97500.0,
+     "surface_mediane": 604
     },
     {
-     "insee": "2B207",
-     "commune": "PENTA DI CASINCA",
-     "n": 8,
-     "pm2_median": 169,
-     "prix_median": 98500.0,
-     "surface_mediane": 500
-    },
-    {
-     "insee": "2B123",
-     "commune": "GHISONACCIA",
+     "insee": "2B346",
+     "commune": "Vescovato",
      "n": 6,
-     "pm2_median": 166,
-     "prix_median": 80000.0,
-     "surface_mediane": 481
+     "pm2_median": 165,
+     "prix_median": 109000.0,
+     "surface_mediane": 662
     },
     {
      "insee": "2B123",
      "commune": "Ghisonaccia",
-     "n": 7,
+     "n": 13,
      "pm2_median": 161,
-     "prix_median": 172000.0,
-     "surface_mediane": 714
+     "prix_median": 115000.0,
+     "surface_mediane": 606
+    },
+    {
+     "insee": "2B185",
+     "commune": "Oletta",
+     "n": 5,
+     "pm2_median": 158,
+     "prix_median": 243000.0,
+     "surface_mediane": 994
+    },
+    {
+     "insee": "2B037",
+     "commune": "Biguglia",
+     "n": 7,
+     "pm2_median": 130,
+     "prix_median": 130000.0,
+     "surface_mediane": 1000
     },
     {
      "insee": "2B307",
      "commune": "Santa-Lucia-di-Moriani",
-     "n": 6,
-     "pm2_median": 132,
+     "n": 10,
+     "pm2_median": 125,
      "prix_median": 109500.0,
      "surface_mediane": 742
     },
     {
+     "insee": "2B050",
+     "commune": "Calvi",
+     "n": 14,
+     "pm2_median": 124,
+     "prix_median": 182900.0,
+     "surface_mediane": 1183
+    },
+    {
      "insee": "2B096",
-     "commune": "CORTE",
-     "n": 5,
-     "pm2_median": 127,
-     "prix_median": 100000.0,
-     "surface_mediane": 1018
+     "commune": "Corte",
+     "n": 6,
+     "pm2_median": 123,
+     "prix_median": 110000.0,
+     "surface_mediane": 1013
     },
     {
      "insee": "2B251",
      "commune": "Prunelli-di-Fiumorbo",
-     "n": 9,
-     "pm2_median": 126,
-     "prix_median": 85000.0,
-     "surface_mediane": 667
-    },
-    {
-     "insee": "2B251",
-     "commune": "PRUNELLI DI FIUMORBO",
-     "n": 17,
-     "pm2_median": 117,
-     "prix_median": 80000.0,
-     "surface_mediane": 748
+     "n": 26,
+     "pm2_median": 118,
+     "prix_median": 81500.0,
+     "surface_mediane": 708
     },
     {
      "insee": "2B224",
-     "commune": "PIETRACORBARA",
+     "commune": "Pietracorbara",
      "n": 5,
      "pm2_median": 114,
      "prix_median": 120000.0,
      "surface_mediane": 961
     },
     {
-     "insee": "2B050",
-     "commune": "CALVI",
-     "n": 11,
-     "pm2_median": 101,
-     "prix_median": 105400.0,
-     "surface_mediane": 861
-    },
-    {
      "insee": "2B034",
-     "commune": "BELGODERE",
-     "n": 16,
+     "commune": "Belgodère",
+     "n": 17,
      "pm2_median": 75,
-     "prix_median": 37200.0,
-     "surface_mediane": 500
+     "prix_median": 37400.0,
+     "surface_mediane": 501
     },
     {
      "insee": "2B009",
-     "commune": "ALERIA",
-     "n": 5,
-     "pm2_median": 75,
-     "prix_median": 60000.0,
-     "surface_mediane": 775
+     "commune": "Aléria",
+     "n": 8,
+     "pm2_median": 74,
+     "prix_median": 62000.0,
+     "surface_mediane": 1045
     },
     {
      "insee": "2B342",
      "commune": "Ventiseri",
-     "n": 6,
-     "pm2_median": 73,
+     "n": 13,
+     "pm2_median": 69,
      "prix_median": 80000.0,
-     "surface_mediane": 748
-    },
-    {
-     "insee": "2B342",
-     "commune": "VENTISERI",
-     "n": 7,
-     "pm2_median": 67,
-     "prix_median": 99000.0,
-     "surface_mediane": 826
+     "surface_mediane": 784
     },
     {
      "insee": "2B049",
-     "commune": "CALENZANA",
-     "n": 6,
+     "commune": "Calenzana",
+     "n": 10,
      "pm2_median": 63,
      "prix_median": 155400.0,
      "surface_mediane": 3242
@@ -339,7 +387,300 @@
     {
      "insee": "2B165",
      "commune": "Moncale",
+     "n": 11,
+     "pm2_median": 44,
+     "prix_median": 52800.0,
+     "surface_mediane": 1200
+    }
+   ],
+   "derniere_vente": "2026-06-26"
+  },
+  "ensemble": {
+   "glissant": {
+    "12m_2025_07_2026_06": {
+     "n": 317,
+     "pm2_median": 128,
+     "prix_median": 115000.0,
+     "surface_mediane": 965
+    },
+    "12m_2024_07_2025_06": {
+     "n": 269,
+     "pm2_median": 123,
+     "prix_median": 100000.0,
+     "surface_mediane": 1000
+    },
+    "12m_2020_07_2021_06": {
+     "n": 161,
+     "pm2_median": 77,
+     "prix_median": 90000.0,
+     "surface_mediane": 1250
+    }
+   },
+   "par_annee": {
+    "2021": {
+     "n": 334,
+     "pm2_median": 97,
+     "prix_median": 108200.0,
+     "surface_mediane": 1198
+    },
+    "2022": {
+     "n": 344,
+     "pm2_median": 114,
+     "prix_median": 115000.0,
+     "surface_mediane": 1050
+    },
+    "2023": {
+     "n": 281,
+     "pm2_median": 129,
+     "prix_median": 120000.0,
+     "surface_mediane": 972
+    },
+    "2024": {
+     "n": 242,
+     "pm2_median": 118,
+     "prix_median": 100000.0,
+     "surface_mediane": 971
+    },
+    "2025": {
+     "n": 273,
+     "pm2_median": 126,
+     "prix_median": 110000.0,
+     "surface_mediane": 1002
+    },
+    "2026": {
+     "n": 178,
+     "pm2_median": 128,
+     "prix_median": 120000.0,
+     "surface_mediane": 874
+    }
+   },
+   "premier_semestre": {
+    "2021": {
+     "n": 161,
+     "pm2_median": 77,
+     "prix_median": 90000.0,
+     "surface_mediane": 1250
+    },
+    "2022": {
+     "n": 171,
+     "pm2_median": 109,
+     "prix_median": 135000.0,
+     "surface_mediane": 1085
+    },
+    "2023": {
+     "n": 143,
+     "pm2_median": 123,
+     "prix_median": 122000.0,
+     "surface_mediane": 964
+    },
+    "2024": {
+     "n": 107,
+     "pm2_median": 102,
+     "prix_median": 119400.0,
+     "surface_mediane": 964
+    },
+    "2025": {
+     "n": 134,
+     "pm2_median": 120,
+     "prix_median": 100000.0,
+     "surface_mediane": 1001
+    },
+    "2026": {
+     "n": 178,
+     "pm2_median": 128,
+     "prix_median": 120000.0,
+     "surface_mediane": 874
+    }
+   },
+   "communes_12_mois": [
+    {
+     "insee": "2A362",
+     "commune": "Zonza",
+     "n": 6,
+     "pm2_median": 685,
+     "prix_median": 1300000.0,
+     "surface_mediane": 1580
+    },
+    {
+     "insee": "2A004",
+     "commune": "Ajaccio",
+     "n": 5,
+     "pm2_median": 497,
+     "prix_median": 300000.0,
+     "surface_mediane": 1003
+    },
+    {
+     "insee": "2B033",
+     "commune": "Bastia",
+     "n": 5,
+     "pm2_median": 425,
+     "prix_median": 350000.0,
+     "surface_mediane": 1095
+    },
+    {
+     "insee": "2A247",
+     "commune": "Porto-Vecchio",
+     "n": 11,
+     "pm2_median": 350,
+     "prix_median": 210000.0,
+     "surface_mediane": 1300
+    },
+    {
+     "insee": "2B168",
+     "commune": "Monticello",
+     "n": 7,
+     "pm2_median": 246,
+     "prix_median": 215000.0,
+     "surface_mediane": 712
+    },
+    {
+     "insee": "2B286",
+     "commune": "Sorbo-Ocagnano",
+     "n": 8,
+     "pm2_median": 237,
+     "prix_median": 235000.0,
+     "surface_mediane": 870
+    },
+    {
+     "insee": "2B148",
+     "commune": "Lucciana",
+     "n": 13,
+     "pm2_median": 236,
+     "prix_median": 135000.0,
+     "surface_mediane": 683
+    },
+    {
+     "insee": "2B207",
+     "commune": "Penta-di-Casinca",
+     "n": 16,
+     "pm2_median": 170,
+     "prix_median": 97500.0,
+     "surface_mediane": 604
+    },
+    {
+     "insee": "2B346",
+     "commune": "Vescovato",
+     "n": 6,
+     "pm2_median": 165,
+     "prix_median": 109000.0,
+     "surface_mediane": 662
+    },
+    {
+     "insee": "2B123",
+     "commune": "Ghisonaccia",
+     "n": 13,
+     "pm2_median": 161,
+     "prix_median": 115000.0,
+     "surface_mediane": 606
+    },
+    {
+     "insee": "2B185",
+     "commune": "Oletta",
+     "n": 5,
+     "pm2_median": 158,
+     "prix_median": 243000.0,
+     "surface_mediane": 994
+    },
+    {
+     "insee": "2A139",
+     "commune": "Lecci",
+     "n": 9,
+     "pm2_median": 146,
+     "prix_median": 447700.0,
+     "surface_mediane": 872
+    },
+    {
+     "insee": "2B037",
+     "commune": "Biguglia",
+     "n": 7,
+     "pm2_median": 130,
+     "prix_median": 130000.0,
+     "surface_mediane": 1000
+    },
+    {
+     "insee": "2A130",
+     "commune": "Grosseto-Prugna",
+     "n": 8,
+     "pm2_median": 129,
+     "prix_median": 370000.0,
+     "surface_mediane": 2742
+    },
+    {
+     "insee": "2B307",
+     "commune": "Santa-Lucia-di-Moriani",
      "n": 10,
+     "pm2_median": 125,
+     "prix_median": 109500.0,
+     "surface_mediane": 742
+    },
+    {
+     "insee": "2B050",
+     "commune": "Calvi",
+     "n": 14,
+     "pm2_median": 124,
+     "prix_median": 182900.0,
+     "surface_mediane": 1183
+    },
+    {
+     "insee": "2B096",
+     "commune": "Corte",
+     "n": 6,
+     "pm2_median": 123,
+     "prix_median": 110000.0,
+     "surface_mediane": 1013
+    },
+    {
+     "insee": "2B251",
+     "commune": "Prunelli-di-Fiumorbo",
+     "n": 26,
+     "pm2_median": 118,
+     "prix_median": 81500.0,
+     "surface_mediane": 708
+    },
+    {
+     "insee": "2B224",
+     "commune": "Pietracorbara",
+     "n": 5,
+     "pm2_median": 114,
+     "prix_median": 120000.0,
+     "surface_mediane": 961
+    },
+    {
+     "insee": "2B034",
+     "commune": "Belgodère",
+     "n": 17,
+     "pm2_median": 75,
+     "prix_median": 37400.0,
+     "surface_mediane": 501
+    },
+    {
+     "insee": "2B009",
+     "commune": "Aléria",
+     "n": 8,
+     "pm2_median": 74,
+     "prix_median": 62000.0,
+     "surface_mediane": 1045
+    },
+    {
+     "insee": "2B342",
+     "commune": "Ventiseri",
+     "n": 13,
+     "pm2_median": 69,
+     "prix_median": 80000.0,
+     "surface_mediane": 784
+    },
+    {
+     "insee": "2B049",
+     "commune": "Calenzana",
+     "n": 10,
+     "pm2_median": 63,
+     "prix_median": 155400.0,
+     "surface_mediane": 3242
+    },
+    {
+     "insee": "2B165",
+     "commune": "Moncale",
+     "n": 11,
      "pm2_median": 44,
      "prix_median": 52800.0,
      "surface_mediane": 1200
