@@ -20,6 +20,44 @@
      "pm2_median": 108,
      "prix_median": 166000.0,
      "surface_mediane": 1651
+    },
+    "annuel_juillet_juin": {
+     "2020-2021": {
+      "n": 46,
+      "pm2_median": 108,
+      "prix_median": 166000.0,
+      "surface_mediane": 1651
+     },
+     "2021-2022": {
+      "n": 121,
+      "pm2_median": 127,
+      "prix_median": 216000.0,
+      "surface_mediane": 1649
+     },
+     "2022-2023": {
+      "n": 66,
+      "pm2_median": 145,
+      "prix_median": 220000.0,
+      "surface_mediane": 1483
+     },
+     "2023-2024": {
+      "n": 67,
+      "pm2_median": 105,
+      "prix_median": 230000.0,
+      "surface_mediane": 1787
+     },
+     "2024-2025": {
+      "n": 64,
+      "pm2_median": 152,
+      "prix_median": 195000.0,
+      "surface_mediane": 1201
+     },
+     "2025-2026": {
+      "n": 68,
+      "pm2_median": 255,
+      "prix_median": 312900.0,
+      "surface_mediane": 1475
+     }
     }
    },
    "par_annee": {
@@ -161,6 +199,44 @@
      "pm2_median": 70,
      "prix_median": 81400.0,
      "surface_mediane": 1233
+    },
+    "annuel_juillet_juin": {
+     "2020-2021": {
+      "n": 115,
+      "pm2_median": 70,
+      "prix_median": 81400.0,
+      "surface_mediane": 1233
+     },
+     "2021-2022": {
+      "n": 223,
+      "pm2_median": 103,
+      "prix_median": 95000.0,
+      "surface_mediane": 1004
+     },
+     "2022-2023": {
+      "n": 250,
+      "pm2_median": 117,
+      "prix_median": 98500.0,
+      "surface_mediane": 837
+     },
+     "2023-2024": {
+      "n": 178,
+      "pm2_median": 118,
+      "prix_median": 100000.0,
+      "surface_mediane": 848
+     },
+     "2024-2025": {
+      "n": 205,
+      "pm2_median": 120,
+      "prix_median": 92000.0,
+      "surface_mediane": 875
+     },
+     "2025-2026": {
+      "n": 249,
+      "pm2_median": 120,
+      "prix_median": 102000.0,
+      "surface_mediane": 879
+     }
     }
    },
    "par_annee": {
@@ -414,6 +490,44 @@
      "pm2_median": 77,
      "prix_median": 90000.0,
      "surface_mediane": 1250
+    },
+    "annuel_juillet_juin": {
+     "2020-2021": {
+      "n": 161,
+      "pm2_median": 77,
+      "prix_median": 90000.0,
+      "surface_mediane": 1250
+     },
+     "2021-2022": {
+      "n": 344,
+      "pm2_median": 109,
+      "prix_median": 132000.0,
+      "surface_mediane": 1103
+     },
+     "2022-2023": {
+      "n": 316,
+      "pm2_median": 118,
+      "prix_median": 114400.0,
+      "surface_mediane": 1000
+     },
+     "2023-2024": {
+      "n": 245,
+      "pm2_median": 115,
+      "prix_median": 119000.0,
+      "surface_mediane": 978
+     },
+     "2024-2025": {
+      "n": 269,
+      "pm2_median": 123,
+      "prix_median": 100000.0,
+      "surface_mediane": 1000
+     },
+     "2025-2026": {
+      "n": 317,
+      "pm2_median": 128,
+      "prix_median": 115000.0,
+      "surface_mediane": 965
+     }
     }
    },
    "par_annee": {
