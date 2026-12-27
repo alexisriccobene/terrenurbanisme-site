@@ -80,7 +80,8 @@ def main():
         communes = sorted(({'insee': k, 'commune': noms.get(k, k), **resume(w)} for k, w in com.items() if len(w) >= 5), key=lambda c: -c['pm2_median'])
         glis = {'12m_2025_07_2026_06': resume([x for x in v if '2025-07-01' <= x['date'] <= '2026-06-30']),
                 '12m_2024_07_2025_06': resume([x for x in v if '2024-07-01' <= x['date'] <= '2025-06-30']),
-                '12m_2020_07_2021_06': resume([x for x in v if '2020-07-01' <= x['date'] <= '2021-06-30'])}
+                '12m_2020_07_2021_06': resume([x for x in v if '2020-07-01' <= x['date'] <= '2021-06-30']),
+                'annuel_juillet_juin': {'%d-%d' % (y, y + 1): resume([x for x in v if '%d-07-01' % y <= x['date'] <= '%d-06-30' % (y + 1)]) for y in range(2020, 2026)}}
         der = max((x['date'] for x in v), default='')
         res['deps'][d] = {'glissant': glis, 'par_annee': par_an, 'premier_semestre': s1, 'communes_12_mois': communes, 'derniere_vente': der}
     json.dump(res, open(sortie, 'w'), ensure_ascii=False, indent=1)
