@@ -1,4 +1,1 @@
-select json_build_object(
- 'liq_12m', (select json_agg(t) from (select departement, count(*) filter (where date_parution >= date '2025-12-27') recent, count(*) filter (where date_parution < date '2025-12-27') avant from public.bodacc_procedures where code_postal like '20%' and nature in ('Jugement d''ouverture de liquidation judiciaire','Jugement de conversion en liquidation judiciaire','Jugement prononçant la résolution du plan de redressement et la liquidation judiciaire') group by 1 order by 1) t),
- 'rj_12m', (select json_agg(t) from (select departement, count(*) filter (where date_parution >= date '2025-12-27') recent, count(*) filter (where date_parution < date '2025-12-27') avant from public.bodacc_procedures where code_postal like '20%' and nature like 'Jugement d''ouverture d''une procédure de redressement%' group by 1 order by 1) t)
-) r;
+select json_build_object('abonnes',(select json_agg(t) from (select formule, count(*) n from public.comptes where formule is not null or pro group by 1) t)) r;
