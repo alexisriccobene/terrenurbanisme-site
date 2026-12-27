@@ -1,6 +1,4 @@
 select json_build_object(
- 'friches', (select json_agg(t) from (select left(comm_insee,2) dep, site_statut, count(*) n, round(sum(coalesce(unite_fonciere_surface,0))/10000) ha from public.friches where comm_insee like '2A%' or comm_insee like '2B%' group by 1,2 order by 1,3 desc) t),
- 'friches_france', (select json_build_object('n',count(*),'ha',round(sum(coalesce(unite_fonciere_surface,0))/10000)) from public.friches),
- 'bodacc', (select json_agg(t) from (select departement, nature, count(*) n from public.bodacc_procedures where (code_postal like '20%') and date_parution >= date '2025-12-27' group by 1,2 order by 1,3 desc) t),
- 'bodacc_dates', (select json_build_object('min',min(date_parution),'max',max(date_parution),'n',count(*)) from public.bodacc_procedures where code_postal like '20%')
+ 'liq_12m', (select json_agg(t) from (select departement, count(*) filter (where date_parution >= date '2025-12-27') recent, count(*) filter (where date_parution < date '2025-12-27') avant from public.bodacc_procedures where code_postal like '20%' and nature in ('Jugement d''ouverture de liquidation judiciaire','Jugement de conversion en liquidation judiciaire','Jugement prononçant la résolution du plan de redressement et la liquidation judiciaire') group by 1 order by 1) t),
+ 'rj_12m', (select json_agg(t) from (select departement, count(*) filter (where date_parution >= date '2025-12-27') recent, count(*) filter (where date_parution < date '2025-12-27') avant from public.bodacc_procedures where code_postal like '20%' and nature like 'Jugement d''ouverture d''une procédure de redressement%' group by 1 order by 1) t)
 ) r;
