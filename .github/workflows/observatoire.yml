@@ -1,0 +1,29 @@
+name: Observatoire
+on:
+  workflow_dispatch:
+    inputs:
+      deps: { required: true, default: "2A,2B" }
+      ressource2026: { required: true, default: "432a32f6-578a-4e00-96c3-332d6f123f5b" }
+permissions:
+  contents: write
+jobs:
+  o:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: tests-rapports }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: src, sparse-checkout: .github/scripts }
+      - run: |
+          set -e
+          mkdir -p d observatoire
+          IFS=, read -ra DEPS <<< "${{ inputs.deps }}"
+          for an in 2021 2022 2023 2024 2025; do for d in "${DEPS[@]}"; do
+            curl -sSL --fail --retry 4 -A "TerrenUrbanisme/1.0" -o "d/$an-$d.csv.gz" "https://files.data.gouv.fr/geo-dvf/latest/csv/$an/departements/$d.csv.gz" || echo "absent $an $d"
+          done; done
+          curl -sSL --fail --retry 4 -A "TerrenUrbanisme/1.0" -o brut "https://www.data.gouv.fr/fr/datasets/r/${{ inputs.ressource2026 }}"
+          if file brut | grep -qi zip; then unzip -p brut > d/brut2026.txt; else mv brut d/brut2026.txt; fi
+          python3 src/.github/scripts/observatoire.py d "observatoire/terrains-$(echo ${{ inputs.deps }} | tr , -).json" "${{ inputs.deps }}"
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git add observatoire && git commit -qm "observatoire [skip ci]" && git push -q origin tests-rapports || true
