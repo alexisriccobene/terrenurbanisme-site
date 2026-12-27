@@ -21,6 +21,12 @@
 - Trouver un terrain : les 10 meilleurs terrains de sa recherche 19,90 € ; 10 terrains et le rapport complet du terrain choisi 24,90 €. Accès à vie.
 - Professionnels (agences, notaires, géomètres, architectes, diagnostiqueurs) : abonnement mensuel sans engagement de 19,90 € (5 rapports) à 99,90 € (illimité), avec logo et coordonnées sur les rapports. Détail : https://terrenurbanisme.com/tarifs.html
 
+## Observatoire du foncier en Corse (données au 30 juin 2026)
+- Prix médian d'un terrain à bâtir en Corse : 128 €/m² de juillet 2025 à juin 2026 (317 ventes), plus haut niveau depuis cinq ans, +17 % en quatre ans.
+- Corse-du-Sud : 255 €/m² (68 ventes). Haute-Corse : 120 €/m² (249 ventes), stable sur un an.
+- 151 friches recensées en Corse (Cartofriches) ; 284 liquidations judiciaires d'entreprises corses publiées au BODACC en un an.
+- Détail par commune et méthode : https://terrenurbanisme.com/observatoire.html
+
 ## Informations
 - Sources : Géoportail de l'Urbanisme, IGN, cadastre (DGFiP), Géorisques, DVF, Sitadel, Collectivité de Corse.
 - Public : particuliers, agences immobilières, notaires, géomètres, architectes, promoteurs, mairies.
