@@ -1,0 +1,28 @@
+name: Sources foncières (friches et BODACC)
+# Friches Cartofriches (Cerema) chaque lundi ; procédures collectives BODACC chaque jour (7 derniers jours).
+on:
+  schedule:
+    - cron: "41 4 * * *"
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      quoi: { required: true, default: "les-deux" }
+      jours: { required: true, default: "730" }
+permissions:
+  contents: read
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SUPABASE_URL: https://nmoigruxnhsidrhqtzid.supabase.co
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: .github/scripts }
+      - name: BODACC
+        if: github.event_name == 'workflow_dispatch' && inputs.quoi != 'friches' || github.event.schedule == '41 4 * * *'
+        run: python3 .github/scripts/sources_foncieres.py bodacc "${{ inputs.jours || '7' }}"
+      - name: Friches
+        if: github.event_name == 'workflow_dispatch' && inputs.quoi != 'bodacc' || github.event.schedule == '17 5 * * 1'
+        run: python3 .github/scripts/sources_foncieres.py friches
