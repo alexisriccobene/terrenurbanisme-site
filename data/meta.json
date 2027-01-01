@@ -268,12 +268,12 @@
   "Locaux transformés en habitation"
  ],
  "ta_zones": {
-  "Communale": 1147079,
+  "Communale": 1147682,
   "Départementale": 120,
   "Régionale": 8
  },
- "ta_communes": 29737,
- "ta_parcelles": 757435,
+ "ta_communes": 29719,
+ "ta_parcelles": 757450,
  "ta_departements": [
   "01",
   "02",
@@ -447,7 +447,7 @@
    "SAUR",
    "2022-04-01 12:00:00",
    "2031-03-31 12:00:00",
-   "Publié non vérifié",
+   "En attente de vérification",
    "1.0"
   ],
   [
@@ -527,7 +527,7 @@
   "Statut des données de cette entité de gestion",
   "Numéro du département de la DDT gestionnaire"
  ],
- "ac_communes": 25438,
+ "ac_communes": 25455,
  "anc_annee": 2025,
  "anc_colonnes": [
   "Année",
